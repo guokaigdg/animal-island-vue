@@ -270,7 +270,7 @@ function highlight(code: string): Seg[][] {
                     <Typewriter :speed="60">
                         <p
                             class="hero-subtitle"
-                            :style="{ fontSize: isMobile ? '14px' : '17px', color: 'rgb(124, 87, 52)' }"
+                            :style="{ fontSize: isMobile ? '14px' : '17px', color: 'var(--demo-hero-subtitle)' }"
                         >
                             Kawaii 风格的 Vue 3 组件库，基于 TypeScript + Vite + Less 构建，让 Web 应用充满温暖质感
                         </p>
@@ -462,7 +462,7 @@ function highlight(code: string): Seg[][] {
     text-shadow: none;
 }
 .hero-subtitle {
-    color: #7c5734;
+    color: var(--demo-hero-subtitle);
     line-height: 1.7;
     margin: 0 0 28px;
     max-width: 520px;
@@ -507,13 +507,13 @@ function highlight(code: string): Seg[][] {
         sans-serif;
     font-size: 24px;
     font-weight: 700;
-    color: #725d42;
+    color: var(--demo-text-primary);
     margin: 0 0 8px;
     text-align: center;
 }
 .section-desc {
     font-size: 14px;
-    color: #7c5734;
+    color: var(--demo-text-secondary);
     text-align: center;
     margin-bottom: 32px;
 }
@@ -562,7 +562,7 @@ function highlight(code: string): Seg[][] {
 .page-footer {
     text-align: center;
     font-size: 12px;
-    color: #7c5734;
+    color: var(--demo-text-secondary);
     margin-top: 32px;
     position: relative;
     z-index: 1;
@@ -579,7 +579,7 @@ function highlight(code: string): Seg[][] {
     gap: 6px;
     line-height: 1;
     font-size: 13px;
-    color: #7c5734;
+    color: var(--demo-text-secondary);
     cursor: pointer;
 }
 .footer-link-icon {

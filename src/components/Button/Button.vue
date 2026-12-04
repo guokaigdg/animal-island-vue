@@ -56,6 +56,8 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
 <style lang="less" scoped>
 @import '@/styles/variables.less';
 
+// Button deliberately uses compile-time Less variables (not var(--animal-*))
+// so its light appearance stays identical even when the page switches to dark.
 .animal-btn {
     position: relative;
     display: inline-flex;
@@ -194,7 +196,7 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
 
     // ---------- Danger ----------
     &--danger.animal-btn--primary {
-        color: #fff;
+        color: @text-on-error;
         background: @error-color;
         border-color: @error-color;
         box-shadow: 0 5px 0 0 @error-color-active;
@@ -226,10 +228,10 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
     }
     &--danger.animal-btn--text,
     &--danger.animal-btn--link {
-        color: #fff;
+        color: @error-color;
         &:hover:not(:disabled),
         &:active:not(:disabled) {
-            color: #fff;
+            color: @error-color-active;
         }
     }
 
@@ -246,7 +248,7 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
         &:hover:not(:disabled) {
             color: @primary-color-hover;
             border-color: @primary-color-hover;
-            background: rgba(25, 200, 185, 0.08);
+            background: @primary-color-bg;
         }
     }
 

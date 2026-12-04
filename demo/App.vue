@@ -104,6 +104,33 @@ const isMobile = useIsMobile();
 const drawerOpen = ref(false);
 const mainRef = ref<HTMLElement | null>(null);
 
+// ============================================
+// Theme: follows OS by default, manual choice wins and persists.
+// index.html applies the saved value before paint to avoid a flash.
+// ============================================
+type Theme = 'light' | 'dark';
+
+const THEME_KEY = 'animal-island-theme';
+
+function initialTheme(): Theme {
+    const saved = document.documentElement.dataset.theme;
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+const theme = ref<Theme>(initialTheme());
+
+function toggleTheme() {
+    const next: Theme = theme.value === 'dark' ? 'light' : 'dark';
+    theme.value = next;
+    document.documentElement.dataset.theme = next;
+    try {
+        localStorage.setItem(THEME_KEY, next);
+    } catch {
+        // storage may be unavailable (private mode / sandbox)
+    }
+}
+
 const activeKey = computed(() => {
     const v = hash.value;
     return v.startsWith('/') && v.length > 1 ? v.slice(1) : 'home';
@@ -200,6 +227,17 @@ const menuBgImage = `url("${menuBgUrl}")`;
 <template>
     <!-- 与 React 版一致：整个 demo 站点包裹 Cursor（光标全站生效） -->
     <Cursor>
+        <!-- Theme switch: sits above the whole demo shell -->
+        <button
+            class="theme-toggle"
+            type="button"
+            :title="theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'"
+            :aria-label="theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'"
+            @click="toggleTheme"
+        >
+            {{ theme === 'dark' ? '☀' : '☾' }}
+        </button>
+
         <!-- 首页「开始使用」的圆形揭幕遮罩：position: fixed，铺满视口 -->
         <Loading
             v-if="revealVisible"
@@ -350,13 +388,13 @@ const menuBgImage = `url("${menuBgUrl}")`;
         'Hiragino Sans GB',
         'Microsoft YaHei',
         sans-serif;
-    background: #88c9a1;
+    background: var(--demo-page-bg);
 }
 
 .home-bg {
     background:
-        radial-gradient(circle, rgba(90, 160, 105, 0.4) 1.5px, transparent 1.5px),
-        radial-gradient(circle, rgba(110, 180, 125, 0.3) 1px, transparent 1px), #88c9a1;
+        radial-gradient(circle, var(--demo-dot-a) 1.5px, transparent 1.5px),
+        radial-gradient(circle, var(--demo-dot-b) 1px, transparent 1px), var(--demo-page-bg);
     background-size:
         28px 28px,
         20px 20px,
@@ -369,6 +407,8 @@ const menuBgImage = `url("${menuBgUrl}")`;
     width: 220px;
     min-width: 220px;
     background-image: v-bind(menuBgImage);
+    background-color: var(--demo-sidebar-bg);
+    background-blend-mode: var(--demo-sidebar-blend);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -379,10 +419,10 @@ const menuBgImage = `url("${menuBgUrl}")`;
 
 .sidebar-header {
     padding: 20px 16px 12px;
-    border-bottom: 1px solid #e8e2d6;
+    border-bottom: 1px solid var(--demo-sidebar-border);
     font-weight: 700;
     font-size: 15px;
-    color: #725d42;
+    color: var(--demo-sidebar-text);
     letter-spacing: -0.3px;
     display: flex;
     align-items: center;
@@ -406,7 +446,7 @@ const menuBgImage = `url("${menuBgUrl}")`;
 .cat-label {
     padding: 12px 16px 4px;
     font-size: 11px;
-    color: #a0936e;
+    color: var(--demo-cat-text);
     font-weight: 600;
     letter-spacing: 0.5px;
 }
@@ -421,7 +461,7 @@ const menuBgImage = `url("${menuBgUrl}")`;
     padding: 0 12px 0 26px;
     font-weight: 600;
     font-size: 14px;
-    color: #8a7b66;
+    color: var(--demo-menu-text);
     background: transparent;
     border-radius: 12px;
     transition: all 0.15s;
@@ -429,16 +469,16 @@ const menuBgImage = `url("${menuBgUrl}")`;
 }
 
 .menu-item:hover {
-    background: #d6dff0;
+    background: var(--demo-menu-hover);
 }
 
 .menu-item.active {
-    background: #b7c6e5;
-    color: #fff;
+    background: var(--demo-menu-active-bg);
+    color: var(--demo-menu-active-text);
 }
 
 .menu-item.active span {
-    color: #fff;
+    color: var(--demo-menu-active-text);
 }
 
 .menu-badge {
@@ -482,8 +522,8 @@ const menuBgImage = `url("${menuBgUrl}")`;
     position: relative;
     z-index: 1;
     background:
-        radial-gradient(circle, rgba(90, 160, 105, 0.4) 1.5px, transparent 1.5px),
-        radial-gradient(circle, rgba(110, 180, 125, 0.3) 1px, transparent 1px), #88c9a1;
+        radial-gradient(circle, var(--demo-dot-a) 1.5px, transparent 1.5px),
+        radial-gradient(circle, var(--demo-dot-b) 1px, transparent 1px), var(--demo-page-bg);
     background-size:
         28px 28px,
         20px 20px,
@@ -500,9 +540,9 @@ const menuBgImage = `url("${menuBgUrl}")`;
     align-items: center;
     justify-content: space-between;
     padding: 0 12px;
-    background: rgba(255, 252, 244, 0.92);
+    background: var(--demo-mobile-bg);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid #e8e2d6;
+    border-bottom: 1px solid var(--demo-sidebar-border);
     z-index: 50;
 }
 
@@ -510,7 +550,7 @@ const menuBgImage = `url("${menuBgUrl}")`;
     background: none;
     border: none;
     font-size: 20px;
-    color: #725d42;
+    color: var(--demo-sidebar-text);
     padding: 4px 8px;
     border-radius: 8px;
     line-height: 1;
@@ -520,13 +560,13 @@ const menuBgImage = `url("${menuBgUrl}")`;
 .mobile-title {
     font-weight: 700;
     font-size: 15px;
-    color: #725d42;
+    color: var(--demo-sidebar-text);
 }
 
 .drawer-mask {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--demo-mask);
     z-index: 98;
 }
 
@@ -547,7 +587,7 @@ const menuBgImage = `url("${menuBgUrl}")`;
     bottom: 0;
     width: calc(100% - 220px);
     height: 14px;
-    background: #82d5bb;
+    background: var(--demo-guide);
     border-radius: 14px 14px 0 0;
     pointer-events: none;
     z-index: 0;
@@ -574,5 +614,88 @@ main.main.demo-raindrop-page,
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 6s-9 12-9 16a9 9 0 0 0 18 0c0-4-9-16-9-16z' fill='%2374ccff' stroke='%232e86ab' stroke-width='1.5'/%3E%3Cellipse cx='12.5' cy='19' rx='2' ry='3.2' fill='%23dff4ff' transform='rotate(-18 12.5 19)'/%3E%3C/svg%3E")
             16 6,
         default !important;
+}
+</style>
+
+<style lang="less">
+// Demo shell tokens. Light keeps the original green island look; dark goes deep forest.
+// Component tokens come from src/styles/themes/default.less — these only cover the site chrome.
+.demo-dark-tokens() {
+    --demo-page-bg: #1c2a24;
+    --demo-dot-a: rgba(120, 190, 150, 0.16);
+    --demo-dot-b: rgba(140, 200, 160, 0.12);
+    --demo-sidebar-text: #e8dcc4;
+    --demo-sidebar-border: #3d372f;
+    --demo-cat-text: #a89a80;
+    --demo-menu-text: #c2b49b;
+    --demo-menu-hover: #33463d;
+    --demo-menu-active-bg: #2f6b5b;
+    --demo-menu-active-text: #f4f0e4;
+    --demo-mobile-bg: rgba(33, 42, 36, 0.92);
+    --demo-guide: #2ad4c4;
+    --demo-mask: rgba(0, 0, 0, 0.62);
+    --demo-sidebar-bg: #241f1a;
+    --demo-sidebar-blend: multiply;
+    --demo-hero-subtitle: #e8dcc4;
+    --demo-text-primary: #e8dcc4;
+    --demo-text-secondary: #c2b49b;
+}
+
+:root {
+    --demo-page-bg: #88c9a1;
+    --demo-dot-a: rgba(90, 160, 105, 0.4);
+    --demo-dot-b: rgba(110, 180, 125, 0.3);
+    --demo-sidebar-text: #725d42;
+    --demo-sidebar-border: #e8e2d6;
+    --demo-cat-text: #a0936e;
+    --demo-menu-text: #8a7b66;
+    --demo-menu-hover: #d6dff0;
+    --demo-menu-active-bg: #b7c6e5;
+    --demo-menu-active-text: #fff;
+    --demo-mobile-bg: rgba(255, 252, 244, 0.92);
+    --demo-guide: #82d5bb;
+    --demo-mask: rgba(0, 0, 0, 0.35);
+    --demo-sidebar-bg: transparent;
+    --demo-sidebar-blend: normal;
+    --demo-hero-subtitle: rgb(124, 87, 52);
+    --demo-text-primary: #725d42;
+    --demo-text-secondary: #7c5734;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        .demo-dark-tokens();
+    }
+}
+
+:root[data-theme='dark'] {
+    .demo-dark-tokens();
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 200;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--animal-text-color);
+    background: var(--animal-bg-elevated);
+    border: 1px solid var(--animal-border-color);
+    border-radius: 50%;
+    box-shadow: var(--animal-shadow-base);
+    cursor: pointer;
+    transition: all var(--animal-motion-duration-base) var(--animal-motion-ease);
+
+    &:hover {
+        color: var(--animal-primary-color);
+        border-color: var(--animal-primary-color);
+        transform: rotate(20deg);
+    }
 }
 </style>

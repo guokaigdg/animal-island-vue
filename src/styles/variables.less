@@ -35,8 +35,14 @@
 
 @bg-color: #f8f8f0;
 @bg-color-secondary: #f0e8d8;
+@bg-color-secondary-active: darken(@bg-color-secondary, 5%);
 @bg-color-disabled: #f0ece2;
 @bg-color-input: #fffbe7;
+
+// Semantic extras for theming
+@bg-elevated: #fffdf5;
+@text-on-error: #fff;
+@overlay: rgba(0, 0, 0, 0.35);
 
 // Cream / warm-brown extras
 @cream-color: #f8f8f0;
@@ -46,6 +52,63 @@
 @shadow-soft: #d4c9b4;
 @shadow-soft-hover: #c4b89e;
 @shadow-soft-strong: #a89878;
+
+// ============================================
+// Theme Seeds — design intent origins
+// --------------------------------------------
+// A handful of seed colors capture the design
+// intent. The dark palette below is DERIVED from
+// them: edit a seed and the whole dark theme is
+// re-computed (same idea as antd's darkAlgorithm).
+// The curated light palette above stays untouched.
+// ============================================
+@seed-primary: #19c8b9;
+@seed-success: #6fba2c;
+@seed-warning: #f5c31c;
+@seed-error: #e05a5a;
+@seed-dark-bg: #26221d;
+@seed-dark-text: #f0e6d2;
+
+// ---------- Dark Map Tokens (derived from seeds) ----------
+// Brand accents: lifted one step for dark surfaces
+@dark-primary: lighten(@seed-primary, 5%);
+@dark-primary-hover: lighten(@seed-primary, 11%);
+@dark-primary-active: darken(@seed-primary, 5%);
+@dark-primary-bg: mix(@seed-dark-bg, @seed-primary, 80%);
+
+@dark-success: lighten(@seed-success, 12%);
+@dark-success-hover: lighten(@seed-success, 19%);
+@dark-success-active: lighten(@seed-success, 5%);
+
+@dark-warning: lighten(@seed-warning, 7%);
+@dark-warning-hover: lighten(@seed-warning, 13%);
+@dark-warning-active: darken(@seed-warning, 3%);
+
+@dark-error: lighten(@seed-error, 8%);
+@dark-error-hover: lighten(@seed-error, 14%);
+@dark-error-active: darken(@seed-error, 4%);
+
+// Neutrals: cream text on deep warm charcoal
+@dark-text: @seed-dark-text;
+@dark-text-secondary: mix(@seed-dark-bg, @seed-dark-text, 30%);
+@dark-text-disabled: mix(@seed-dark-bg, @seed-dark-text, 68%);
+
+@dark-bg: @seed-dark-bg;
+@dark-bg-secondary: lighten(@seed-dark-bg, 4%);
+@dark-bg-secondary-active: lighten(@seed-dark-bg, 7%);
+@dark-bg-disabled: lighten(@seed-dark-bg, 3%);
+@dark-bg-input: mix(@seed-dark-bg, @seed-dark-text, 94%);
+@dark-bg-elevated: lighten(@seed-dark-bg, 4%);
+
+@dark-border: mix(@seed-dark-bg, @seed-dark-text, 74%);
+@dark-border-hover: mix(@seed-dark-bg, @seed-dark-text, 53%);
+@dark-border-light: lighten(@seed-dark-bg, 6%);
+
+@dark-shadow-warm: darken(@seed-dark-bg, 7%);
+@dark-shadow-soft: lighten(@seed-dark-bg, 14%);
+@dark-shadow-soft-hover: lighten(@seed-dark-bg, 20%);
+@dark-shadow-soft-strong: lighten(@seed-dark-bg, 26%);
+@dark-text-on-error: mix(@seed-dark-bg, @seed-error, 85%);
 
 // ---------- Typography ----------
 @font-family:

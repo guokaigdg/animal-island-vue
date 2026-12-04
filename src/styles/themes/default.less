@@ -2,6 +2,12 @@
 // animal-island-vue Default Theme
 // Maps Less variables → CSS Custom Properties
 // Consumers can override CSS variables at runtime
+//
+// Theme resolution order:
+//   1. :root                                  → light (default)
+//   2. @media (prefers-color-scheme: dark)    → follow OS, unless opted out
+//   3. [data-theme='dark']                    → force dark
+//   4. [data-theme='light']                   → force light (via :not() above)
 // ============================================
 @import '../variables.less';
 
@@ -35,6 +41,7 @@
 
     --animal-bg-color: @bg-color;
     --animal-bg-color-secondary: @bg-color-secondary;
+    --animal-bg-color-secondary-active: @bg-color-secondary-active;
     --animal-bg-color-disabled: @bg-color-disabled;
     --animal-bg-color-input: @bg-color-input;
 
@@ -43,6 +50,11 @@
     --animal-shadow-soft: @shadow-soft;
     --animal-shadow-soft-hover: @shadow-soft-hover;
     --animal-shadow-soft-strong: @shadow-soft-strong;
+
+    // Semantic extras
+    --animal-bg-elevated: @bg-elevated;
+    --animal-text-on-error: @text-on-error;
+    --animal-overlay: @overlay;
 
     // Typography
     --animal-font-family: @font-family;
@@ -79,4 +91,63 @@
     --animal-height-sm: @height-sm;
     --animal-height-base: @height-base;
     --animal-height-lg: @height-lg;
+}
+
+// Dark Alias Tokens — every value comes from a derived Map Token above.
+// No literal colors here: change a seed in variables.less and this updates.
+.dark-tokens() {
+    --animal-primary-color: @dark-primary;
+    --animal-primary-color-hover: @dark-primary-hover;
+    --animal-primary-color-active: @dark-primary-active;
+    --animal-primary-color-bg: @dark-primary-bg;
+
+    --animal-success-color: @dark-success;
+    --animal-success-color-hover: @dark-success-hover;
+    --animal-success-color-active: @dark-success-active;
+
+    --animal-warning-color: @dark-warning;
+    --animal-warning-color-hover: @dark-warning-hover;
+    --animal-warning-color-active: @dark-warning-active;
+
+    --animal-error-color: @dark-error;
+    --animal-error-color-hover: @dark-error-hover;
+    --animal-error-color-active: @dark-error-active;
+
+    --animal-text-color: @dark-text;
+    --animal-text-color-secondary: @dark-text-secondary;
+    --animal-text-color-disabled: @dark-text-disabled;
+
+    --animal-border-color: @dark-border;
+    --animal-border-color-hover: @dark-border-hover;
+    --animal-border-color-light: @dark-border-light;
+
+    --animal-bg-color: @dark-bg;
+    --animal-bg-color-secondary: @dark-bg-secondary;
+    --animal-bg-color-secondary-active: @dark-bg-secondary-active;
+    --animal-bg-color-disabled: @dark-bg-disabled;
+    --animal-bg-color-input: @dark-bg-input;
+
+    --animal-shadow-color-light: rgba(0, 0, 0, 0.28);
+    --animal-shadow-warm: @dark-shadow-warm;
+    --animal-shadow-soft: @dark-shadow-soft;
+    --animal-shadow-soft-hover: @dark-shadow-soft-hover;
+    --animal-shadow-soft-strong: @dark-shadow-soft-strong;
+
+    --animal-shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+    --animal-shadow-base: 0 3px 10px 0 rgba(0, 0, 0, 0.4);
+    --animal-shadow-lg: 0 8px 24px 0 rgba(0, 0, 0, 0.5);
+
+    --animal-bg-elevated: @dark-bg-elevated;
+    --animal-text-on-error: @dark-text-on-error;
+    --animal-overlay: rgba(0, 0, 0, 0.62);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        .dark-tokens();
+    }
+}
+
+:root[data-theme='dark'] {
+    .dark-tokens();
 }

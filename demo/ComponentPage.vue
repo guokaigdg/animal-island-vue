@@ -140,13 +140,13 @@ const PageComponent = computed(() => PAGES[props.activeKey] ?? null);
 <style scoped>
 .page-desc {
     font-size: 14px;
-    color: #794f27;
+    color: var(--animal-text-color);
     margin-bottom: 20px;
     min-height: 40px;
 }
 .not-found {
     padding: 48px;
     text-align: center;
-    color: #7c5734;
+    color: var(--animal-text-color-secondary);
 }
 </style>
