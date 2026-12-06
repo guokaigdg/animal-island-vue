@@ -11,6 +11,10 @@ import starUrl from './img/star.svg';
 import paintbrushUrl from './img/paintbrush.svg';
 import giftUrl from './img/gift.svg';
 
+import pkg from '../package.json';
+
+const version = pkg.version;
+
 const emit = defineEmits<{ navigate: [path: string, reveal?: boolean] }>();
 const isMobile = useIsMobile();
 const showScrollHint = ref(true);
@@ -265,7 +269,7 @@ function highlight(code: string): Seg[][] {
                             Animal <br />
                             Island Vue
                         </template>
-                        <span class="hero-version">v1.3.1</span>
+                        <span class="hero-version">v{{ version }}</span>
                     </h1>
                     <Typewriter :speed="60">
                         <p
