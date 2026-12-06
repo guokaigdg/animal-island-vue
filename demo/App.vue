@@ -105,7 +105,7 @@ const drawerOpen = ref(false);
 const mainRef = ref<HTMLElement | null>(null);
 
 // ============================================
-// Theme: follows OS by default, manual choice wins and persists.
+// Theme: light by default, manual choice wins and persists.
 // index.html applies the saved value before paint to avoid a flash.
 // ============================================
 type Theme = 'light' | 'dark';
@@ -114,8 +114,7 @@ const THEME_KEY = 'animal-island-theme';
 
 function initialTheme(): Theme {
     const saved = document.documentElement.dataset.theme;
-    if (saved === 'dark' || saved === 'light') return saved;
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return saved === 'dark' ? 'dark' : 'light';
 }
 
 const theme = ref<Theme>(initialTheme());
@@ -660,12 +659,6 @@ main.main.demo-raindrop-page,
     --demo-hero-subtitle: rgb(124, 87, 52);
     --demo-text-primary: #725d42;
     --demo-text-secondary: #7c5734;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-        .demo-dark-tokens();
-    }
 }
 
 :root[data-theme='dark'] {

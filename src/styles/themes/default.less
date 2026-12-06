@@ -4,10 +4,9 @@
 // Consumers can override CSS variables at runtime
 //
 // Theme resolution order:
-//   1. :root                                  → light (default)
-//   2. @media (prefers-color-scheme: dark)    → follow OS, unless opted out
-//   3. [data-theme='dark']                    → force dark
-//   4. [data-theme='light']                   → force light (via :not() above)
+//   1. :root                  → light (default)
+//   2. [data-theme='dark']    → force dark
+//   3. [data-theme='light']   → force light (back to :root values)
 // ============================================
 @import '../variables.less';
 
@@ -140,12 +139,6 @@
     --animal-bg-elevated: @dark-bg-elevated;
     --animal-text-on-error: @dark-text-on-error;
     --animal-overlay: rgba(0, 0, 0, 0.62);
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-        .dark-tokens();
-    }
 }
 
 :root[data-theme='dark'] {
