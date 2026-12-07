@@ -165,7 +165,7 @@ export type { TimePickerProps, TimePickerSize, TimePickerStatus, TimePart } from
 
 // Phase 9 — 轮播与倒计时
 export { Time } from './components/Time';
-export type { TimeProps } from './components/Time';
+export type { TimeProps, TimeVariant, TimeLocale } from './components/Time';
 
 export { Loading } from './components/Loading';
 export type { LoadingProps, LoadingType } from './components/Loading';
