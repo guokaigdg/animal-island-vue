@@ -372,7 +372,7 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
 .animal-image__preview-img {
     max-width: min(88vw, 1100px);
     max-height: 86vh;
-    border-radius: 20px;
+    border-radius: 12px;
     box-shadow: 0 12px 40px rgba(43, 33, 24, 0.55);
     object-fit: contain;
     animation: animal-image-zoom-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -463,12 +463,12 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
 }
 
 // ---------- Frame variant（相框类型） ----------
-// default：无边框、无内边距、图片撑满，卡片大阴影 + 12px 大圆角
+// default：无边框、无内边距、图片撑满，卡片大阴影 + 8px 圆角
 .animal-image--variant-default {
     border: none;
     padding: 0;
     background: transparent;
-    border-radius: 12px;
+    border-radius: 8px;
     box-shadow:
         0 13px 27px -5px rgba(50, 50, 93, 0.25),
         0 8px 16px -8px rgba(0, 0, 0, 0.3),
