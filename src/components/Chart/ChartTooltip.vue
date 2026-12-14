@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-/** 提示位置使用绘图坐标，横向边界同时考虑局部滚动位置。 */
+/** 提示位置使用绘图坐标，横向边界按可见宽度夹紧。 */
 const props = withDefaults(
     defineProps<{
         /** 无障碍关联标识 */
@@ -14,8 +14,6 @@ const props = withDefaults(
         height: number;
         /** 当前可视宽度 */
         viewportWidth: number;
-        /** 绘图区横向滚动距离 */
-        scrollLeft: number;
         /** 锁定后才接收指针，防止悬浮提示抢先遮住待点击的数据点 */
         locked: boolean;
     }>(),
@@ -65,16 +63,18 @@ export default {
         role="tooltip"
         :class="['animal-chart__tooltip', props.locked && 'animal-chart__tooltip--locked']"
         :style="{
-            left: Math.max(
-                props.scrollLeft + 8,
-                Math.min(
-                    props.x + 16 + Math.min(260, Math.max(1, props.viewportWidth - 16)) <=
-                        props.scrollLeft + props.viewportWidth - 8
-                        ? props.x + 16
-                        : props.x - Math.min(260, Math.max(1, props.viewportWidth - 16)) - 16,
-                    props.scrollLeft + props.viewportWidth - Math.min(260, Math.max(1, props.viewportWidth - 16)) - 8
-                )
-            ) + 'px',
+            // 视口不再滚动，横向始终以 0 为起点，夹在 8px 内边距之内。
+            left:
+                Math.max(
+                    8,
+                    Math.min(
+                        props.x + 16 + Math.min(260, Math.max(1, props.viewportWidth - 16)) <=
+                            props.viewportWidth - 8
+                            ? props.x + 16
+                            : props.x - Math.min(260, Math.max(1, props.viewportWidth - 16)) - 16,
+                        props.viewportWidth - Math.min(260, Math.max(1, props.viewportWidth - 16)) - 8
+                    )
+                ) + 'px',
             top:
                 Math.max(
                     8,

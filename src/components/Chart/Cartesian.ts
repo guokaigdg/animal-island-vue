@@ -1,6 +1,10 @@
 import { h, type VNodeChild } from 'vue';
+import { CANDLE_MA_COLOR, movingAverageLine, volumeAxes, volumeBar, volumePane } from './CandleStudies';
 import {
     axisTicks,
+    CANDLE_FALLING,
+    CANDLE_RISING,
+    CHART_REFERENCE_WIDTH,
     extent,
     linePath,
     shortLabel,
@@ -11,7 +15,7 @@ import {
 import { formatHHmm } from './time';
 
 /** 绘制共用分类轴/数值轴的图表，保留零基线、缺测断点和正负堆叠。 */
-export function cartesianScene({ props, points, width, height, format }: SceneContext): ChartScene {
+export function cartesianScene({ props, points, width, height, format, candleFeatures }: SceneContext): ChartScene {
     const {
         type = 'column',
         categories = [],
@@ -23,10 +27,16 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
     } = props;
     const horizontal = type === 'bar';
     const numericX = ['scatter', 'bubble', 'time'].includes(type);
-    const left = horizontal ? 90 : 62,
-        right = width - 24,
+    // 窄画布按比例收缩边距；固定边距会在容器宽度接近 86px 时把绘图区压到零并反转分类顺序。
+    const marginScale = Math.min(1, width / CHART_REFERENCE_WIDTH);
+    const left = (horizontal ? 90 : 62) * marginScale,
+        right = width - 24 * marginScale,
         top = 28,
-        bottom = height - 44;
+        axisBottom = height - 44;
+    const volume =
+        type === 'candle' && candleFeatures?.includes('volume') ? volumePane(points, top, axisBottom) : undefined;
+    const showMA = type === 'candle' && candleFeatures?.includes('movingAverage');
+    const bottom = volume?.priceBottom ?? axisBottom;
     const plotWidth = right - left,
         plotHeight = bottom - top;
     const groups = [...new Set(points.map((p) => p.seriesIndex))];
@@ -63,17 +73,50 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
     /** 横向条形图的数值映射。 */
     const barX = (value: number) => left + ratio(value) * plotWidth;
     const base = yAt(0);
+    const growsFromBaseline = type === 'column' || type === 'bar' || type === 'mount';
+    const growsFromCenter = type === 'scatter' || type === 'bubble';
+    const baselineEntry = growsFromBaseline
+        ? {
+              class: horizontal ? 'animal-chart__entry-horizontal' : 'animal-chart__entry-vertical',
+              style: { transformOrigin: horizontal ? `${barX(0)}px 0` : `0 ${base}px` },
+          }
+        : undefined;
+    const labelClass =
+        growsFromBaseline || growsFromCenter
+            ? 'chart-value-label animal-chart__entry-label'
+            : 'chart-value-label';
     const scene: ChartScene = {
         background: [],
         marks: [],
         layers: [],
-        plot: { left, right, top, bottom, horizontal },
+        plot: { left, right, top, bottom: axisBottom, horizontal },
+        candlePlot: type === 'candle' ? { left, right, top, bottom, min: low, max: high, count } : undefined,
     };
     const background: VNodeChild[] = [];
+    if (volume) background.push(volumeAxes(volume, left, right, showAxes));
+    if (showMA) {
+        background.push(
+            h('g', { key: 'moving-average-key' }, [
+                h('line', { x1: left, x2: left + 16, y1: top - 14, y2: top - 14, stroke: CANDLE_MA_COLOR, 'stroke-width': 2 }),
+                h('text', { x: left + 22, y: top - 10, class: 'chart-axis-label' }, 'MA5'),
+            ])
+        );
+    }
     if (showAxes) {
+        // 纵轴刻度右对齐画在 left-10，可用宽度就是 x 本身；按 11px 字号决定能放几个全角字符，
+        // 放不下就截断并为省略号预留一个字符，连一个字符都放不下时不再画刻度文字。
+        const tickMaxChars = horizontal ? 10 : Math.floor((left - 10) / 11);
         for (const [i, value] of ticks.entries()) {
             const x = left + ratio(value) * plotWidth,
                 y = yAt(value);
+            const raw = format(value),
+                label = horizontal
+                    ? shortLabel(raw, 10)
+                    : Array.from(raw).length <= tickMaxChars
+                      ? raw
+                      : tickMaxChars > 1
+                        ? shortLabel(raw, tickMaxChars - 1)
+                        : '';
             background.push(
                 h('g', { key: `grid-${i}`, class: 'chart-grid' }, [
                     h('line', {
@@ -82,15 +125,17 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                         y1: horizontal ? top : y,
                         y2: horizontal ? bottom : y,
                     }),
-                    h(
-                        'text',
-                        {
-                            x: horizontal ? x : left - 10,
-                            y: horizontal ? bottom + 23 : y + 4,
-                            'text-anchor': horizontal ? 'middle' : 'end',
-                        },
-                        shortLabel(format(value), 10)
-                    ),
+                    label
+                        ? h(
+                              'text',
+                              {
+                                  x: horizontal ? x : left - 10,
+                                  y: horizontal ? bottom + 23 : y + 4,
+                                  'text-anchor': horizontal ? 'middle' : 'end',
+                              },
+                              label
+                          )
+                        : null,
                 ])
             );
         }
@@ -125,6 +170,7 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                 );
             }
         } else {
+            const categoryMaxChars = horizontal ? Math.floor((left - 12) / 11) - 1 : 8;
             const step = Math.max(
                 1,
                 Math.ceil(
@@ -132,6 +178,7 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                 )
             );
             for (let i = 0; i < count; i += step) {
+                if (categoryMaxChars <= 0) continue;
                 const label = categories[i] ?? points.find((p) => p.dataIndex === i)?.name ?? String(i + 1);
                 background.push(
                     h(
@@ -140,10 +187,10 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                             key: `category-${i}`,
                             class: 'chart-axis-label',
                             x: horizontal ? left - 12 : left + ((i + 0.5) * plotWidth) / count,
-                            y: horizontal ? top + ((i + 0.5) * plotHeight) / count + 4 : bottom + 24,
+                            y: horizontal ? top + ((i + 0.5) * plotHeight) / count + 4 : axisBottom + 24,
                             'text-anchor': horizontal ? 'end' : 'middle',
                         },
-                        shortLabel(label, horizontal ? 7 : 8)
+                        shortLabel(label, categoryMaxChars)
                     )
                 );
             }
@@ -157,6 +204,9 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
         const data = points
             .filter((p) => p.seriesIndex === seriesIndex)
             .sort((a, b) => (numericX ? a.x - b.x : a.dataIndex - b.dataIndex));
+        const candleBreadth = Math.min(24, (plotWidth / count / groups.length) * 0.6);
+        const candleOffset = (groups.indexOf(seriesIndex) - (groups.length - 1) / 2) * candleBreadth;
+        if (showMA) layer.push(...movingAverageLine(data, (p) => xAt(p) + candleOffset, yAt));
         if (['line', 'area', 'time'].includes(mode)) {
             const segments: DataPoint[][] = [];
             data.forEach((p) => {
@@ -168,6 +218,7 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
             });
             segments.forEach((segment, i) => {
                 const coords = segment.map((p): [number, number] => [xAt(p), yAt(p.value)]);
+                // 单个点连不成线段，路径只剩起点 M、不产生笔画；可见性由每个数据点自带的圆点保证。
                 const path = linePath(coords, smooth);
                 if (mode === 'area')
                     layer.push(
@@ -214,6 +265,7 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                     anchorX = barX(end);
                     anchorY = top + (p.dataIndex + 0.5) * slot + offset;
                     node = h('rect', {
+                        ...baselineEntry,
                         x: Math.min(barX(start), anchorX),
                         y: anchorY - breadth * 0.43,
                         width: Math.abs(anchorX - barX(start)),
@@ -225,6 +277,7 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                     anchorX = x + offset;
                     anchorY = yAt(end);
                     node = h('rect', {
+                        ...baselineEntry,
                         x: anchorX - breadth * 0.43,
                         y: Math.min(yAt(start), anchorY),
                         width: breadth * 0.86,
@@ -239,12 +292,19 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                 const outline = smooth
                     ? `M${x - half},${base} C${x - half * 0.5},${base} ${x - half * 0.5},${y} ${x},${y} C${x + half * 0.5},${y} ${x + half * 0.5},${base} ${x + half},${base} Z`
                     : `M${x - half},${base} Q${x - half * 0.4},${base} ${x},${y} Q${x + half * 0.4},${base} ${x + half},${base} Z`;
-                node = h('path', { d: outline, fill: p.color, 'fill-opacity': 0.75, stroke: p.color, 'stroke-width': 2 });
+                node = h('path', {
+                    ...baselineEntry,
+                    d: outline,
+                    fill: p.color,
+                    'fill-opacity': 0.75,
+                    stroke: p.color,
+                    'stroke-width': 2,
+                });
             } else if (mode === 'candle' && p.candle) {
-                const c = p.candle,
-                    breadth = Math.max(2, Math.min(24, (plotWidth / count / groups.length) * 0.6));
-                anchorX += (groups.indexOf(seriesIndex) - (groups.length - 1) / 2) * breadth;
-                const color = c.close >= c.open ? '#dc7367' : '#3b9d85';
+                const c = p.candle;
+                anchorX += candleOffset;
+                // 默认按涨跌配色；调用方显式指定系列色或单点色时覆盖，与图例色块保持一致。
+                const color = p.customColor ?? (c.close >= c.open ? CANDLE_RISING : CANDLE_FALLING);
                 node = h('g', [
                     h('line', {
                         x1: anchorX,
@@ -255,17 +315,19 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                         'stroke-width': 2,
                     }),
                     h('rect', {
-                        x: anchorX - breadth / 2,
+                        x: anchorX - candleBreadth / 2,
                         y: Math.min(yAt(c.open), yAt(c.close)),
-                        width: breadth,
+                        width: candleBreadth,
                         height: Math.max(2, Math.abs(yAt(c.open) - yAt(c.close))),
                         rx: 2,
                         fill: color,
                     }),
+                    volume && volumeBar(volume, c.volume, anchorX, candleBreadth, color),
                 ]);
             } else {
                 const radius = mode === 'bubble' ? Math.sqrt(p.size / maxBubbleSize) * 22 : mode === 'scatter' ? 6 : 4;
                 node = h('circle', {
+                    class: growsFromCenter ? 'animal-chart__entry-point' : undefined,
                     cx: x,
                     cy: y,
                     r: radius,
@@ -286,7 +348,7 @@ export function cartesianScene({ props, points, width, height, format }: SceneCo
                     showLabels
                         ? h(
                               'text',
-                              { class: 'chart-value-label', x: anchorX, y: anchorY - 12, 'text-anchor': 'middle' },
+                              { class: labelClass, x: anchorX, y: anchorY - 12, 'text-anchor': 'middle' },
                               shortLabel(format(p.value))
                           )
                         : null,

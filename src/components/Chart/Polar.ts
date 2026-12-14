@@ -1,14 +1,32 @@
 import { h } from 'vue';
-import { arc, extent, polar, sector, shortLabel, type ChartScene, type SceneContext } from './geometry';
+import {
+    arc,
+    CHART_REFERENCE_WIDTH,
+    extent,
+    polar,
+    sector,
+    shortLabel,
+    type ChartScene,
+    type SceneContext,
+} from './geometry';
 
 /** 饼、环形、玫瑰图采用同一扇区模型，零值不生成虚假的面积。 */
-export function pieScene({ props, points, width, height, format }: SceneContext): ChartScene {
+export function pieScene({ props, points, width, height, format, entryId }: SceneContext): ChartScene {
     const { type = 'pie', showLabels = false } = props;
     const data = points.filter((p) => p.value > 0);
     const total = data.reduce((sum, p) => sum + p.value, 0);
     const radius = Math.max(20, Math.min(width / 2 - 70, height / 2 - 26));
+    // 标签画在外圈之外 15px，半径公式已为左右各留 (width/2 - radius) 的空间；
+    // 按最坏角度估算画布余量，装不下就截断或整条隐藏，避免文字被 viewBox 裁掉。
+    const LABEL_FONT_SIZE = 12;
+    const labelRoom = Math.max(0, width / 2 - radius - 15),
+        labelMaxChars = Math.min(7, Math.floor(labelRoom / LABEL_FONT_SIZE) - 1);
     const cx = width / 2,
         cy = height / 2;
+    const maskId = entryId ? `${entryId}-sweep` : undefined;
+    const maskStyle = maskId ? { '--chart-sector-mask': `url("#${maskId}")` } : undefined;
+    // 扫过整个画布，才能同时显现外圈之外的标签。
+    const sweepRadius = Math.hypot(cx, cy) / 2;
     let angle = 0;
     const max = data.reduce((largest, point) => Math.max(largest, point.value), 0) || 1;
     const marks = data.map((p) => {
@@ -19,7 +37,7 @@ export function pieScene({ props, points, width, height, format }: SceneContext)
         const center = (angle + end) / 2;
         const [x, y] = polar(cx, cy, (inner + outer) / 2, center);
         const label = polar(cx, cy, outer + 15, center);
-        const node = [
+        const node = h('g', { class: 'animal-chart__entry-sector', style: maskStyle }, [
             h('path', {
                 d: sector(cx, cy, outer, Math.min(inner, outer * 0.9), angle, end),
                 fill: p.color,
@@ -27,22 +45,42 @@ export function pieScene({ props, points, width, height, format }: SceneContext)
                 'stroke-width': 3,
                 'stroke-linejoin': 'round',
             }),
-            showLabels
+            showLabels && labelMaxChars > 0
                 ? h(
                       'text',
                       { class: 'chart-value-label', x: label[0], y: label[1], 'text-anchor': label[0] < cx ? 'end' : 'start' },
-                      shortLabel(p.name, 7)
+                      shortLabel(p.name, labelMaxChars)
                   )
                 : null,
-        ];
+        ]);
         angle = end;
         return { key: `slice-${p.dataIndex}`, point: p, x, y, node };
     });
     return {
         marks,
-        background:
+        background: [
+            maskId
+                ? h('defs', { key: 'sweep-mask' }, [
+                      h(
+                          'mask',
+                          { id: maskId, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width, height },
+                          h('circle', {
+                              class: 'animal-chart__entry-sweep',
+                              cx,
+                              cy,
+                              r: sweepRadius,
+                              transform: `rotate(-90 ${cx} ${cy})`,
+                              fill: 'none',
+                              stroke: 'white',
+                              'stroke-width': 2 * sweepRadius,
+                              pathLength: 1,
+                              'stroke-dasharray': '1 2',
+                          })
+                      ),
+                  ])
+                : null,
             type === 'ring' && total > 0
-                ? h('g', { class: 'chart-center' }, [
+                ? h('g', { key: 'center', class: 'chart-center' }, [
                       h(
                           'text',
                           {
@@ -57,6 +95,7 @@ export function pieScene({ props, points, width, height, format }: SceneContext)
                       h('text', { x: cx, y: cy + 16, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, '合计'),
                   ])
                 : null,
+        ],
     };
 }
 
@@ -64,9 +103,16 @@ export function pieScene({ props, points, width, height, format }: SceneContext)
 export function radarScene({ props, points, width, height }: SceneContext): ChartScene {
     const count = Math.max(props.categories?.length ?? 0, ...props.series.map((s) => s.data.length));
     if (count < 3) return { background: null, marks: [] };
+    // 维度名居中于半径外 20px；按 11px 字号和省略号估算可用字符数，避免窄画布裁切。
+    const LABEL_GAP = 20;
+    const FONT_SIZE = 11;
     const cx = width / 2,
         cy = height / 2,
-        radius = Math.min(width / 2 - 72, height / 2 - 40);
+        // 半径随窄画布收缩，但至少为维度名预留 64px（间距、半宽与内边距）。
+        horizontalInset = Math.max(64, 72 * Math.min(1, width / CHART_REFERENCE_WIDTH)),
+        radius = Math.max(1, Math.min(width / 2 - horizontalInset, height / 2 - 40)),
+        // 连一个字符加省略号都放不下时不画标签，避免文字被 SVG 裁切。
+        labelMaxChars = Math.min(7, Math.floor((width / 2 - radius - LABEL_GAP) / (FONT_SIZE / 2)) - 1);
     const [low, high] = extent(
         points.map((p) => p.value),
         props.min ?? 0,
@@ -75,6 +121,7 @@ export function radarScene({ props, points, width, height }: SceneContext): Char
     /** 在共同雷达值域上定位每个指标。 */
     const at = (index: number, value: number) =>
         polar(cx, cy, radius * Math.max(0, Math.min(1, (value - low) / (high - low))), (Math.PI * 2 * index) / count);
+    const radarOrigin = { transformOrigin: `${cx}px ${cy}px` };
     const background: ReturnType<typeof h>[] = [];
     const layers: NonNullable<ChartScene['layers']> = [];
     for (let level = 1; level <= 4; level++)
@@ -89,18 +136,20 @@ export function radarScene({ props, points, width, height }: SceneContext): Char
         );
     for (let i = 0; i < count; i++) {
         const [x, y] = polar(cx, cy, radius, (Math.PI * 2 * i) / count);
-        const [lx, ly] = polar(cx, cy, radius + 20, (Math.PI * 2 * i) / count);
+        const [lx, ly] = polar(cx, cy, radius + LABEL_GAP, (Math.PI * 2 * i) / count);
         background.push(
             h('g', { key: `axis-${i}` }, [
                 h('line', { x1: cx, y1: cy, x2: x, y2: y, class: 'chart-grid-line' }),
-                h(
-                    'text',
-                    { x: lx, y: ly + 4, 'text-anchor': 'middle', class: 'chart-axis-label' },
-                    shortLabel(
-                        props.categories?.[i] ?? points.find((p) => p.dataIndex === i)?.name ?? String(i + 1),
-                        7
-                    )
-                ),
+                labelMaxChars > 0
+                    ? h(
+                          'text',
+                          { x: lx, y: ly + 4, 'text-anchor': 'middle', class: 'chart-axis-label' },
+                          shortLabel(
+                              props.categories?.[i] ?? points.find((p) => p.dataIndex === i)?.name ?? String(i + 1),
+                              labelMaxChars
+                          )
+                      )
+                    : null,
             ])
         );
     }
@@ -111,6 +160,8 @@ export function radarScene({ props, points, width, height }: SceneContext): Char
             layers.push({
                 seriesIndex,
                 node: h('polygon', {
+                    class: 'animal-chart__entry-radar',
+                    style: radarOrigin,
                     points: data.map((p) => at(p.dataIndex, p.value).join(',')).join(' '),
                     fill: data[0].color,
                     'fill-opacity': 0.16,
@@ -130,7 +181,16 @@ export function radarScene({ props, points, width, height }: SceneContext): Char
                 point: p,
                 x,
                 y,
-                node: h('circle', { cx: x, cy: y, r: 5, fill: p.color, stroke: '#fffdf7', 'stroke-width': 2 }),
+                node: h('circle', {
+                    class: 'animal-chart__entry-radar',
+                    style: radarOrigin,
+                    cx: x,
+                    cy: y,
+                    r: 5,
+                    fill: p.color,
+                    stroke: '#fffdf7',
+                    'stroke-width': 2,
+                }),
             };
         }),
     };
@@ -144,6 +204,8 @@ export function gaugeScene({ props, points, width, height, format }: SceneContex
         .filter((p, i) => points.findIndex((item) => item.seriesIndex === p.seriesIndex) === i)
         .slice(0, gauge ? 1 : undefined);
     const [low, high] = extent([], props.min ?? 0, props.max ?? 100);
+    const progressAt = (value: number) => Math.max(0, Math.min(1, (value - low) / (high - low)));
+    const initialProgress = gauge ? progressAt(0) : 0;
     const background: ReturnType<typeof h>[] = [];
     const marks = data.map((p, i) => {
         const space = width / Math.max(1, data.length);
@@ -152,11 +214,12 @@ export function gaugeScene({ props, points, width, height, format }: SceneContex
         const radius = Math.max(20, Math.min(space / 2 - 22, height / 2 - 38));
         const start = -Math.PI * 0.75,
             end = Math.PI * 0.75;
-        const fraction = Math.max(0, Math.min(1, (p.value - low) / (high - low)));
+        const fraction = progressAt(p.value);
+        const trackPath = arc(cx, cy, radius, start, end);
         background.push(
             h('path', {
                 key: `track-${i}`,
-                d: arc(cx, cy, radius, start, end),
+                d: trackPath,
                 fill: 'none',
                 stroke: '#eae2ce',
                 'stroke-width': gauge ? 18 : 14,
@@ -164,21 +227,25 @@ export function gaugeScene({ props, points, width, height, format }: SceneContex
             })
         );
         if (gauge) {
-            for (let tick = 0; tick <= 8; tick++) {
-                const angle = start + ((end - start) * tick) / 8;
-                const a = polar(cx, cy, radius - 20, angle),
-                    b = polar(cx, cy, radius - 27, angle);
-                background.push(
-                    h('line', {
-                        key: `tick-${tick}`,
-                        x1: a[0],
-                        y1: a[1],
-                        x2: b[0],
-                        y2: b[1],
-                        stroke: '#b6a184',
-                        'stroke-width': 2,
-                    })
-                );
+            // 极窄容器下半径会被压到下限 20px，内侧刻度线与指针长度会变成负数而画到对面；空间不够时省略刻度线，指针保底 6px。
+            const hasTickRoom = radius >= 34;
+            if (hasTickRoom) {
+                for (let tick = 0; tick <= 8; tick++) {
+                    const angle = start + ((end - start) * tick) / 8;
+                    const a = polar(cx, cy, radius - 20, angle),
+                        b = polar(cx, cy, radius - 27, angle);
+                    background.push(
+                        h('line', {
+                            key: `tick-${tick}`,
+                            x1: a[0],
+                            y1: a[1],
+                            x2: b[0],
+                            y2: b[1],
+                            stroke: '#b6a184',
+                            'stroke-width': 2,
+                        })
+                    );
+                }
             }
             [low, (low + high) / 2, high].forEach((value, index) => {
                 const [x, y] = polar(cx, cy, radius + 16, start + ((end - start) * index) / 2);
@@ -191,29 +258,44 @@ export function gaugeScene({ props, points, width, height, format }: SceneContex
                 );
             });
         }
-        const needle = polar(cx, cy, radius - 34, start + fraction * (end - start));
         return {
             key: `gauge-${p.seriesIndex}`,
             point: p,
             x: cx,
             y: cy,
             node: h('g', [
-                fraction > 0
-                    ? h('path', {
-                          d: arc(cx, cy, radius, start, start + fraction * (end - start)),
-                          fill: 'none',
-                          stroke: p.color,
-                          'stroke-width': gauge ? 18 : 14,
-                          'stroke-linecap': 'round',
-                      })
-                    : null,
+                h('path', {
+                    class: gauge ? 'animal-chart__gauge-progress' : 'animal-chart__arcbar-progress',
+                    d: trackPath,
+                    fill: 'none',
+                    stroke: p.color,
+                    'stroke-width': gauge ? 18 : 14,
+                    'stroke-linecap': 'round',
+                    pathLength: 1,
+                    'stroke-dasharray': '1 2',
+                    'stroke-dashoffset': 1 - fraction,
+                    visibility: fraction > 0 ? 'visible' : 'hidden',
+                    style:
+                        initialProgress > 0
+                            ? {
+                                  '--arc-start-offset': 1 - initialProgress,
+                                  '--arc-start-visibility': 'visible',
+                              }
+                            : undefined,
+                }),
                 gauge
                     ? [
                           h('line', {
+                              class: 'animal-chart__gauge-needle',
                               x1: cx,
                               y1: cy,
-                              x2: needle[0],
-                              y2: needle[1],
+                              x2: cx,
+                              y2: cy - Math.max(6, radius - 34),
+                              style: {
+                                  transformOrigin: `${cx}px ${cy}px`,
+                                  '--gauge-needle-start-angle': `${start + initialProgress * (end - start)}rad`,
+                                  '--gauge-needle-angle': `${start + fraction * (end - start)}rad`,
+                              },
                               stroke: '#725d42',
                               'stroke-width': 4,
                               'stroke-linecap': 'round',

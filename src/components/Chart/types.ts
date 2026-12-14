@@ -50,7 +50,12 @@ export interface ChartCandle {
     low: number;
     /** 最高值 */
     high: number;
+    /** 成交量，有限非负数；缺省表示未提供 */
+    volume?: number;
 }
+
+export type ChartCandleFeature = 'volume' | 'movingAverage' | 'drawing';
+export type ChartCandleFeatures = 'advanced' | readonly ChartCandleFeature[];
 
 /** null 表示缺测；非有限数和不完整坐标也按缺测处理。 */
 export type ChartDatum = number | null | ChartPoint | ChartCandle;
@@ -132,6 +137,16 @@ export interface ChartTooltipOptions {
     render?: ChartTooltipRender;
 }
 
+export interface ChartGaugeNeedleAnimationOptions {
+    /** 指针更新时长（毫秒），默认 350；显式设置时也作为未指定 entryDuration 的入场时长 */
+    duration?: number;
+}
+
+export interface ChartArcbarAnimationOptions {
+    /** 进度更新时长（毫秒），默认 350；显式设置时也作为未指定 entryDuration 的入场时长 */
+    duration?: number;
+}
+
 /** 海岛风统计图，共用图例、数据提示、键盘访问与空态。 */
 export interface ChartProps {
     /** 图表类型，默认 column */
@@ -164,6 +179,10 @@ export interface ChartProps {
     showAxes?: boolean;
     /** 显示扇区、漏斗或数据点标签，默认 false */
     showLabels?: boolean;
+    /** 受控 K 线工具，可独立选择；advanced 开启全部工具 */
+    candleFeatures?: ChartCandleFeatures;
+    /** K 线初始工具，默认空数组 */
+    defaultCandleFeatures?: ChartCandleFeatures;
     /** 数值轴/雷达/仪表盘最小值；圆弧与仪表盘默认 0 */
     min?: number;
     /** 数值轴/雷达/仪表盘最大值；圆弧与仪表盘默认 100 */
@@ -178,6 +197,12 @@ export interface ChartProps {
     loading?: boolean;
     /** 空态内容 */
     emptyText?: string | VNode;
-    /** 入场淡入，默认 true；遵循减少动态效果设置 */
+    /** arcbar 从空轨道过渡到当前进度，默认 true */
+    arcbarAnimation?: boolean | ChartArcbarAnimationOptions;
+    /** gauge 指针首次从零刻度转到目标，之后随读数平滑转动，默认 true */
+    gaugeNeedleAnimation?: boolean | ChartGaugeNeedleAnimationOptions;
+    /** 全部图表首次进入视口时播放绘制动画，并控制圆弧与指针过渡；默认 true，遵循减少动态效果设置 */
     animated?: boolean;
+    /** 首次绘制的时长（毫秒），默认 800；0 跳过入场动画，优先于指针和圆弧的时长配置 */
+    entryDuration?: number;
 }

@@ -1,5 +1,10 @@
 import { h } from 'vue';
-import { extent, finite, shortLabel, type ChartScene, type SceneContext } from './geometry';
+import { CHART_REFERENCE_WIDTH, extent, finite, shortLabel, type ChartScene, type SceneContext } from './geometry';
+
+/** 入场错峰：按序号把过渡延迟分摊到 0~0.3 倍时长。 */
+function entryStyle(index: number, count: number) {
+    return { '--entry-stagger': (0.3 * index) / Math.max(1, count - 1) };
+}
 
 /** 漏斗保留输入阶段顺序，宽度按数值比例计算，不强制重排成递减序列。 */
 export function funnelScene({ props, points, width, height, format }: SceneContext): ChartScene {
@@ -20,7 +25,7 @@ export function funnelScene({ props, points, width, height, format }: SceneConte
                 point: p,
                 x: cx,
                 y: y + step / 2,
-                node: h('g', [
+                node: h('g', { class: 'animal-chart__entry-funnel-stage', style: entryStyle(i, points.length) }, [
                     h('path', {
                         d: `M${cx - upper / 2},${y} H${cx + upper / 2} L${cx + lower / 2},${y + step - 5} H${cx - lower / 2} Z`,
                         fill: p.color,
@@ -81,6 +86,8 @@ export function wordScene({ points, width, height }: SceneContext): ChartScene {
                 node: h(
                     'text',
                     {
+                        class: 'animal-chart__entry-word',
+                        style: entryStyle(marks.length, points.length),
                         x,
                         y,
                         'text-anchor': 'middle',
@@ -120,7 +127,12 @@ export function mapScene({ props, points, width, height }: SceneContext): ChartS
         undefined,
         false
     );
-    const scale = Math.min((width - 48) / (xMax - xMin), (height - 40) / (yMax - yMin));
+    // 四周留白随容器收缩；固定 48px 留白在容器窄于 48px 时会让缩放系数变负，地区左右镜像。
+    const marginScale = Math.min(1, width / CHART_REFERENCE_WIDTH);
+    const scale = Math.max(
+        0,
+        Math.min((width - 48 * marginScale) / (xMax - xMin || 1), (height - 40) / (yMax - yMin || 1))
+    );
     /** 平面坐标纵轴朝上，与 SVG 的纵轴方向相反。 */
     const project = ([x, y]: readonly [number, number]) => [
         width / 2 + (x - (xMin + xMax) / 2) * scale,
@@ -138,20 +150,27 @@ export function mapScene({ props, points, width, height }: SceneContext): ChartS
         const x = vertices.reduce((sum, p) => sum + p[0], 0) / vertices.length;
         const y = vertices.reduce((sum, p) => sum + p[1], 0) / vertices.length;
         const point = points.find((p) => p.name === region.name);
-        const node = h('g', [
-            h('path', {
-                d: path,
-                fill: point?.color ?? '#eae2ce',
-                'fill-opacity': point ? 0.3 + Math.max(0, Math.min(1, (point.value - low) / (high - low))) * 0.65 : 1,
-                'fill-rule': 'evenodd',
-                stroke: '#fffdf7',
-                'stroke-width': 3,
-                'stroke-linejoin': 'round',
-            }),
-            props.showLabels
-                ? h('text', { x, y, 'text-anchor': 'middle', class: 'chart-value-label' }, shortLabel(region.name, 8))
-                : null,
-        ]);
+        const node = h(
+            'g',
+            {
+                class: point ? 'animal-chart__entry-region' : undefined,
+                style: point ? entryStyle(i, regions.length) : undefined,
+            },
+            [
+                h('path', {
+                    d: path,
+                    fill: point?.color ?? '#eae2ce',
+                    'fill-opacity': point ? 0.3 + Math.max(0, Math.min(1, (point.value - low) / (high - low))) * 0.65 : 1,
+                    'fill-rule': 'evenodd',
+                    stroke: '#fffdf7',
+                    'stroke-width': 3,
+                    'stroke-linejoin': 'round',
+                }),
+                props.showLabels
+                    ? h('text', { x, y, 'text-anchor': 'middle', class: 'chart-value-label' }, shortLabel(region.name, 8))
+                    : null,
+            ]
+        );
         if (point) marks.push({ key: `region-${i}`, point, x, y, node });
         else
             background.push(

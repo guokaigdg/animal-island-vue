@@ -1,8 +1,15 @@
 import type { VNodeChild } from 'vue';
-import type { ChartCandle, ChartDataEvent, ChartDatum, ChartProps } from './types';
+import type { ChartCandle, ChartCandleFeature, ChartDataEvent, ChartDatum, ChartProps } from './types';
 
 /** 默认岛屿数据色，与 Card/Tag 的薄荷、蜜桃、草绿、紫、黄保持同色系。 */
 export const CHART_COLORS = ['#19b7a7', '#e59266', '#8ac68a', '#b38ad3', '#e4b84f', '#7e9fc4', '#dc8c9e', '#9a835a'];
+/** 边距设计的参考画布宽度；更窄时按比例收缩，避免绘图区宽度或雷达半径归零。 */
+export const CHART_REFERENCE_WIDTH = 280;
+/** K 线默认涨跌配色；调用方显式指定系列色或单点色时两者都被覆盖。 */
+export const CANDLE_RISING = '#dc7367';
+export const CANDLE_FALLING = '#3b9d85';
+const MA_PERIOD = 5;
+const volumeFormatter = new Intl.NumberFormat('zh-CN', { notation: 'compact', maximumSignificantDigits: 4 });
 /** 以数据项为图例的类型，其余类型以系列为图例。 */
 export const ITEM_TYPES = new Set(['pie', 'ring', 'rose', 'funnel', 'word', 'map']);
 /** 采用笛卡尔坐标轴的类型。 */
@@ -23,12 +30,16 @@ export const AXIS_TYPES = new Set([
 export interface DataPoint extends ChartDataEvent {
     /** 图形填充色 */
     color: string;
+    /** 调用方显式指定的系列色或单点色；未指定时为空，由图形自行决定默认配色 */
+    customColor?: string;
     /** 横坐标 */
     x: number;
     /** 气泡权重 */
     size: number;
     /** K 线完整数据 */
     candle?: ChartCandle;
+    /** 连续五期收盘均价，缺测后重新累计 */
+    candleAverage?: number;
 }
 /** 可聚焦的数据图形及对应提示位置（SVG 坐标）。 */
 export interface ChartMark {
@@ -57,6 +68,19 @@ export interface SceneContext {
     height: number;
     /** 数值文本格式化 */
     format: (value: number) => string;
+    /** 当前启用的 K 线工具；仅 candle 类型传入 */
+    candleFeatures?: readonly ChartCandleFeature[];
+    /** 入场动画唯一标识；用于扇区遮罩等需要唯一 id 的图形 */
+    entryId?: string;
+}
+export interface CandlePlot {
+    left: number;
+    right: number;
+    top: number;
+    bottom: number;
+    count: number;
+    min: number;
+    max: number;
 }
 /** 图形场景，辅助线与数据点分离以保持正确的交互语义。 */
 export interface ChartScene {
@@ -68,6 +92,8 @@ export interface ChartScene {
     layers?: { seriesIndex: number; node: VNodeChild }[];
     /** 坐标绘图区；辅助线与指针命中共用同一边界 */
     plot?: { left: number; right: number; top: number; bottom: number; horizontal: boolean };
+    /** 标注使用价格坐标，成交量副图不在此范围内 */
+    candlePlot?: CandlePlot;
     /** 雷达圆形命中边界与维度数量；独立于笛卡尔辅助线区域 */
     polarPlot?: { cx: number; cy: number; radius: number; count: number };
 }
@@ -76,6 +102,16 @@ export interface ChartScene {
 export function finite(value: unknown): value is number {
     // 所有几何计算在入口过滤 NaN/Infinity。
     return typeof value === 'number' && Number.isFinite(value);
+}
+
+/** 成交量必须是有限非负数；缺省或非法值按未提供处理。 */
+export function isChartVolume(value: unknown): value is number {
+    return finite(value) && value >= 0;
+}
+
+/** 成交量刻度使用紧凑记数，避免长数字挤占副图宽度。 */
+export function formatChartVolume(value: number): string {
+    return volumeFormatter.format(value);
 }
 
 /** 将输入标准化；无效点保留原下标，但不参与绘制和数值范围计算。 */
@@ -104,6 +140,7 @@ export function normalize(props: ChartProps): DataPoint[] {
             )
                 return;
             if (((ITEM_TYPES.has(type) && type !== 'map') || type === 'radar') && value < 0) return;
+            const customColor = point?.color ?? entry.color;
             points.push({
                 type,
                 seriesIndex,
@@ -113,15 +150,30 @@ export function normalize(props: ChartProps): DataPoint[] {
                 value: ['scatter', 'bubble', 'time'].includes(type) ? point!.y! : value,
                 datum,
                 color:
-                    point?.color ??
-                    entry.color ??
-                    palette[(ITEM_TYPES.has(type) ? dataIndex : seriesIndex) % palette.length],
+                    customColor ??
+                    // K 线图例与高亮圆环只有一个颜色位，默认取上涨色，与默认涨跌配色同系。
+                    (type === 'candle'
+                        ? CANDLE_RISING
+                        : palette[(ITEM_TYPES.has(type) ? dataIndex : seriesIndex) % palette.length]),
+                customColor,
                 x,
                 size: finite(point?.size) && point.size > 0 ? point.size : 1,
                 candle,
             });
         })
     );
+    if (type === 'candle') {
+        for (let i = MA_PERIOD - 1; i < points.length; i++) {
+            const first = points[i - MA_PERIOD + 1];
+            const point = points[i];
+            // 同一系列按源下标升序进入 points，首尾距离能同时排除跨系列与缺测窗口。
+            if (first.seriesIndex === point.seriesIndex && point.dataIndex - first.dataIndex === MA_PERIOD - 1) {
+                let average = 0;
+                for (let j = i - MA_PERIOD + 1; j <= i; j++) average += points[j].value / MA_PERIOD;
+                point.candleAverage = average;
+            }
+        }
+    }
     return ITEM_TYPES.has(type) ? points.filter((point) => point.seriesIndex === 0) : points;
 }
 
@@ -142,17 +194,28 @@ export function extent(values: number[], min?: number, max?: number, zero = true
     return [low, high];
 }
 
-/** 自动数值轴采用易读刻度；显式上下限保持调用方指定的范围。 */
+/** 自动数值轴采用易读刻度；两端都显式时等分，只给一边时另一边仍取易读步长。 */
 export function axisTicks(values: number[], min?: number, max?: number): number[] {
+    if (finite(min) && finite(max)) {
+        const [low, high] = extent(values, min, max);
+        return Array.from({ length: 5 }, (_, i) => low + ((high - low) * i) / 4);
+    }
+    // 显式的边界并入自动范围，刻度不会落到调用方指定的范围之外。
     const [low, high] = extent(values, min, max);
-    if (finite(min) || finite(max)) return Array.from({ length: 5 }, (_, i) => low + ((high - low) * i) / 4);
     // 采用 1/2/2.5/5 的十进制步长，避免自动轴出现 19.75 一类无意义刻度。
     const target = (high - low) / 4;
     const magnitude = 10 ** Math.floor(Math.log10(target));
     const step = ([1, 2, 2.5, 5, 10].find((value) => value * magnitude >= target) ?? 10) * magnitude;
-    const start = Math.floor(low / step);
-    const end = Math.ceil(high / step);
-    return Array.from({ length: end - start + 1 }, (_, i) => Number(((start + i) * step).toPrecision(12)));
+    // 自动的一端向外取整到步长；显式的一端不能被向外扩展，只能向内收。
+    const start = finite(min) ? Math.ceil(low / step - 1e-9) : Math.floor(low / step);
+    const end = finite(max) ? Math.floor(high / step + 1e-9) : Math.ceil(high / step);
+    const ticks = Array.from({ length: Math.max(0, end - start + 1) }, (_, i) =>
+        Number(((start + i) * step).toPrecision(12))
+    );
+    // 显式边界不在步长网格上时（如 min=5、步长 10）保留为首个/末个刻度，范围与调用方指定的一致。
+    if (finite(min) && (ticks[0] ?? low) > low + 1e-9) ticks.unshift(low);
+    if (finite(max) && (ticks[ticks.length - 1] ?? high) < high - 1e-9) ticks.push(high);
+    return ticks;
 }
 
 /** 截断长标签；完整名称仍保留在数据提示与无障碍名称内。 */

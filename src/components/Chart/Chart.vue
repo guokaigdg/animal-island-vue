@@ -3,13 +3,36 @@ import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch, t
 import { NoData } from '../NoData';
 import { Button } from '../Button';
 import ChartTooltip from './ChartTooltip.vue';
-import { interactionKey, nearestMark, relatedMarks, SHARED_TYPES } from './interaction';
+import ChartCanvas from './ChartCanvas.vue';
+import CandleToolbar from './CandleToolbar.vue';
+import { CANDLE_FEATURES, interactionKey, nearestMark, relatedMarks, SHARED_TYPES } from './interaction';
+import { useCandleDrawing } from './useCandleDrawing';
 import { cartesianScene } from './Cartesian';
 import { gaugeScene, pieScene, radarScene } from './Polar';
 import { funnelScene, mapScene, wordScene } from './Specialty';
-import { AXIS_TYPES, ITEM_TYPES, CHART_COLORS, finite, normalize, type ChartMark, type SceneContext } from './geometry';
+import {
+    AXIS_TYPES,
+    CANDLE_RISING,
+    formatChartVolume,
+    isChartVolume,
+    ITEM_TYPES,
+    CHART_COLORS,
+    finite,
+    normalize,
+    type ChartMark,
+    type DataPoint,
+    type SceneContext,
+} from './geometry';
 import { formatFull } from './time';
-import type { ChartDataEvent, ChartProps, ChartTooltipContext, ChartTooltipOptions, ChartType } from './types';
+import type {
+    ChartCandleFeature,
+    ChartCandleFeatures,
+    ChartDataEvent,
+    ChartProps,
+    ChartTooltipContext,
+    ChartTooltipOptions,
+    ChartType,
+} from './types';
 
 let uid = 0;
 
@@ -25,6 +48,11 @@ function defaultFormat(value: number): string {
 function renderNode(value: string | VNodeChild | undefined | null): VNodeChild {
     if (value === undefined || value === null) return null;
     return value as VNodeChild;
+}
+
+/** 只接受非负有限时长；其余按未指定处理。 */
+function validDuration(value: number | undefined): number | undefined {
+    return finite(value) && value >= 0 ? value : undefined;
 }
 
 /** 统一图表外壳：尺寸测量、图例、可聚焦数据点、提示、数据明细与空态。 */
@@ -46,6 +74,8 @@ export default defineComponent({
         smooth: { type: Boolean, default: false },
         showAxes: { type: Boolean, default: true },
         showLabels: { type: Boolean, default: false },
+        candleFeatures: { type: [String, Array] as PropType<ChartCandleFeatures>, default: undefined },
+        defaultCandleFeatures: { type: [String, Array] as PropType<ChartCandleFeatures>, default: undefined },
         min: { type: Number, default: undefined },
         max: { type: Number, default: undefined },
         valueFormatter: { type: Function as PropType<ChartProps['valueFormatter']>, default: undefined },
@@ -53,19 +83,27 @@ export default defineComponent({
         regions: { type: Array as PropType<ChartProps['regions']>, default: undefined },
         loading: { type: Boolean, default: false },
         emptyText: { type: [String, Object] as PropType<ChartProps['emptyText']>, default: undefined },
+        arcbarAnimation: { type: [Boolean, Object] as PropType<ChartProps['arcbarAnimation']>, default: true },
+        gaugeNeedleAnimation: {
+            type: [Boolean, Object] as PropType<ChartProps['gaugeNeedleAnimation']>,
+            default: true,
+        },
         animated: { type: Boolean, default: true },
+        entryDuration: { type: Number, default: undefined },
     },
     emits: {
         /** 点击、Enter 或 Space 触发，携带原数据与下标（对齐 React onDataClick）。 */
         dataClick: (_event: ChartDataEvent) => true,
+        /** K 线工具变更；受控时仅通知，非受控时同时更新内部状态（对齐 React onCandleFeaturesChange）。 */
+        candleFeaturesChange: (_features: ChartCandleFeature[]) => true,
     },
     setup(props, { emit, attrs }) {
         const instanceId = `animal-chart-${++uid}`;
         const tooltipId = `${instanceId}-tooltip`;
+        const entryId = `${instanceId}-entry`;
         const viewport = ref<HTMLElement | null>(null);
         const width = ref(640);
-        const viewportWidth = ref(640);
-        const scrollLeft = ref(0);
+        const localFeatures = ref<ChartCandleFeatures>(props.defaultCandleFeatures ?? []);
         const hidden = ref<string[]>([]);
         const activeKey = ref<string | null>(null);
         const focusedKey = ref<string | null>(null);
@@ -84,14 +122,19 @@ export default defineComponent({
         const itemLegend = computed(() => ITEM_TYPES.has(props.type));
         const chartHeight = computed(() => (finite(props.height) ? Math.max(180, props.height) : 300));
         const valueFormat = computed(() => props.valueFormatter ?? defaultFormat);
+        /** 受控优先于内部状态；'advanced' 展开为全部工具。 */
+        const requestedFeatures = computed<ChartCandleFeatures>(() => props.candleFeatures ?? localFeatures.value);
+        const features = computed<readonly ChartCandleFeature[]>(() =>
+            requestedFeatures.value === 'advanced' ? CANDLE_FEATURES : requestedFeatures.value
+        );
+        const visibleCandleFeatures = computed(() => (props.type === 'candle' ? features.value : undefined));
 
         const measure = () => {
             const node = viewport.value;
             if (!node) return;
-            // 极窄容器保留可读坐标字，通过局部横向滚动查看。
+            // 绘图宽度就是可见宽度；保留最小画布宽度会让窄容器多出横向滚动条。
             if (node.clientWidth > 0) {
-                width.value = Math.max(280, node.clientWidth);
-                viewportWidth.value = node.clientWidth;
+                width.value = node.clientWidth;
             }
         };
         let observer: ResizeObserver | undefined;
@@ -135,7 +178,13 @@ export default defineComponent({
                 : props.series.map((s, i) => ({
                       key: legendKey(i, s.name),
                       name: s.name,
-                      color: s.color ?? (props.colors.length ? props.colors : CHART_COLORS)[i % (props.colors.length || CHART_COLORS.length)],
+                      // K 线默认红涨绿跌，图例色块取上涨色，避免显示一个图上根本不存在的调色板颜色。
+                      color:
+                          s.color ??
+                          (props.type === 'candle'
+                              ? CANDLE_RISING
+                              : (props.colors.length ? props.colors : CHART_COLORS)[i %
+                                    (props.colors.length || CHART_COLORS.length)]),
                   }))
         );
         const visiblePoints = computed(() =>
@@ -149,6 +198,8 @@ export default defineComponent({
                 width: width.value,
                 height: chartHeight.value,
                 format: valueFormat.value,
+                entryId,
+                candleFeatures: visibleCandleFeatures.value,
             };
             const type = props.type;
             return AXIS_TYPES.has(type)
@@ -165,11 +216,23 @@ export default defineComponent({
                           ? wordScene(context)
                           : mapScene(context);
         });
+        const drawing = useCandleDrawing({
+            enabled: () => Boolean(visibleCandleFeatures.value?.includes('drawing')),
+            plot: () => (!props.loading && scene.value.marks.length ? scene.value.candlePlot : undefined),
+            format: valueFormat.value,
+            series: () => props.series,
+            categories: () => props.categories,
+        });
         const selected = computed(() =>
-            props.selectable ? scene.value.marks.find((mark) => interactionKey(mark) === selectedKey.value) : undefined
+            props.selectable && !drawing.active.value
+                ? scene.value.marks.find((mark) => interactionKey(mark) === selectedKey.value)
+                : undefined
         );
-        const active = computed(
-            () => selected.value ?? scene.value.marks.find((mark) => interactionKey(mark) === (activeKey.value ?? focusedKey.value))
+        const active = computed(() =>
+            drawing.active.value
+                ? undefined
+                : (selected.value ??
+                  scene.value.marks.find((mark) => interactionKey(mark) === (activeKey.value ?? focusedKey.value)))
         );
         const related = computed(() => (active.value ? relatedMarks(scene.value.marks, active.value, shared.value) : []));
         const relatedKeys = computed(() => new Set(related.value.map((mark) => mark.key)));
@@ -181,11 +244,11 @@ export default defineComponent({
             pointerFrame.value = null;
             pendingPointer.value = null;
         };
-        watch([scene, () => props.loading, selectedKey, shared], cancelPointer);
+        watch([scene, () => props.loading, selectedKey, shared, drawing.active], cancelPointer);
 
         /** 同一绘制帧只处理最后一次指针位置，命中及布局测量也随帧合并。 */
         const movePointer = (event: PointerEvent) => {
-            if (event.pointerType === 'touch' || selected.value) return;
+            if (event.pointerType === 'touch' || selected.value || drawing.active.value) return;
             const target = (event.target as Element).closest('[data-chart-mark]');
             pendingPointer.value = {
                 node: event.currentTarget as SVGSVGElement,
@@ -240,15 +303,25 @@ export default defineComponent({
             () => (attrs['aria-label'] as string) ?? (typeof props.title === 'string' ? props.title : '统计图表')
         );
 
-        /** 提示与屏幕阅读器使用同一份数值描述，保留二维坐标和 OHLC 信息。 */
-        const describe = (mark: ChartMark) => {
-            const p = mark.point;
+        const showVolume = computed(() => visibleCandleFeatures.value?.includes('volume'));
+        const showAverage = computed(() => visibleCandleFeatures.value?.includes('movingAverage'));
+
+        /** 仅数值描述，不含工具附加列；数据明细表与读数共用。 */
+        const describeValue = (p: DataPoint) => {
             // K 线不能仅报收盘价，否则用户无法读取蜡烛的上下影线含义。
             if (p.candle)
                 return `开 ${valueFormat.value(p.candle.open)} / 收 ${valueFormat.value(p.candle.close)} / 低 ${valueFormat.value(p.candle.low)} / 高 ${valueFormat.value(p.candle.high)}`;
             if (['scatter', 'bubble', 'time'].includes(props.type))
                 return `${props.xFormatter?.(p.x) ?? (props.type === 'time' ? formatFull(p.x) : valueFormat.value(p.x))} · ${valueFormat.value(p.value)}${props.type === 'bubble' ? ` · 权重 ${valueFormat.value(p.size)}` : ''}`;
             return valueFormat.value(p.value);
+        };
+        /** 提示与屏幕阅读器使用同一份数值描述，保留二维坐标、OHLC 与工具列。 */
+        const describe = (p: DataPoint) => {
+            const values = [describeValue(p)];
+            if (showVolume.value)
+                values.push(`成交量 ${isChartVolume(p.candle?.volume) ? formatChartVolume(p.candle.volume) : '—'}`);
+            if (showAverage.value) values.push(`MA5 ${p.candleAverage === undefined ? '—' : valueFormat.value(p.candleAverage)}`);
+            return values.join(' · ');
         };
 
         /** 清理临时和锁定状态，Escape、恢复图例与关闭按钮保持一致。 */
@@ -295,7 +368,7 @@ export default defineComponent({
                     const denominator = props.type === 'funnel' ? first : total.value;
                     return {
                         ...mark.point,
-                        formattedValue: describe(mark),
+                        formattedValue: describe(mark.point),
                         percentage:
                             ['pie', 'ring', 'rose', 'funnel'].includes(props.type) && denominator > 0
                                 ? (mark.point.value / denominator) * 100
@@ -339,7 +412,10 @@ export default defineComponent({
         );
 
         const handleKeydown = (event: KeyboardEvent) => {
-            if (!event.defaultPrevented && event.key === 'Escape') clearActive();
+            if (event.defaultPrevented || event.key !== 'Escape') return;
+            // 绘制趋势线时 Escape 先退出绘制态，第二次才清理读数。
+            if (drawing.active.value) drawing.cancel();
+            else clearActive();
         };
         const onMarkKeydown = (event: KeyboardEvent, mark: ChartMark, index: number) => {
             if (event.key === 'Enter' || event.key === ' ') {
@@ -362,13 +438,45 @@ export default defineComponent({
             }
         };
 
+        /** 图层只在 K 线场景下后置，其余类型保持在前。 */
+        const renderLayers = () =>
+            (scene.value.layers ?? []).map((layer) =>
+                h(
+                    'g',
+                    {
+                        key: layer.seriesIndex,
+                        'aria-hidden': 'true',
+                        class: [
+                            'animal-chart__layer',
+                            props.highlight &&
+                                focusedLegend.value &&
+                                legendKey(layer.seriesIndex, '') !== focusedLegend.value.key &&
+                                'animal-chart__muted',
+                        ]
+                            .filter(Boolean)
+                            .join(' '),
+                    },
+                    [layer.node]
+                )
+            );
+
         return () => {
-            const chartClass = ['animal-chart', props.animated && 'animal-chart--animated'].filter(Boolean).join(' ');
+            const animation =
+                props.type === 'gauge' ? props.gaugeNeedleAnimation : props.type === 'arcbar' ? props.arcbarAnimation : true;
+            const motionEnabled = props.animated && animation !== false;
+            const indicatorDuration = typeof animation === 'object' ? validDuration(animation?.duration) : undefined;
+            const entryMs = motionEnabled ? (validDuration(props.entryDuration) ?? indicatorDuration ?? 800) : 0;
+            const updateMs = motionEnabled ? (indicatorDuration ?? 350) : 0;
+            const durationProperty =
+                props.type === 'gauge' ? '--gauge-needle-duration' : props.type === 'arcbar' ? '--arcbar-duration' : undefined;
+            const wipe = ['line', 'area', 'mix', 'time', 'candle'].includes(props.type);
+            const wipeId = `${entryId}-wipe`;
             return h(
                 'div',
                 {
                     role: 'figure',
-                    class: chartClass,
+                    class: 'animal-chart',
+                    style: durationProperty ? { [durationProperty]: `${updateMs}ms` } : undefined,
                     'aria-label': label.value,
                     'aria-busy': props.loading || undefined,
                     onKeydown: handleKeydown,
@@ -382,13 +490,26 @@ export default defineComponent({
                                   : null,
                           ])
                         : null,
+                    visibleCandleFeatures.value
+                        ? h(
+                              CandleToolbar,
+                              {
+                                  features: visibleCandleFeatures.value,
+                                  onChange: (next: ChartCandleFeature[]) => {
+                                      // 受控时不写内部状态，只通知调用方。
+                                      if (props.candleFeatures === undefined) localFeatures.value = next;
+                                      emit('candleFeaturesChange', [...next]);
+                                  },
+                              },
+                              { default: () => drawing.controls.value }
+                          )
+                        : null,
                     h(
                         'div',
                         {
                             ref: viewport,
                             class: 'animal-chart__viewport',
                             style: { minHeight: `${chartHeight.value}px` },
-                            onScroll: (event: Event) => (scrollLeft.value = (event.currentTarget as HTMLElement).scrollLeft),
                             onPointerleave: () => {
                                 cancelPointer();
                                 activeKey.value = null;
@@ -399,8 +520,14 @@ export default defineComponent({
                                 ? h('div', { class: 'animal-chart__state', style: { height: `${chartHeight.value}px` }, role: 'status' }, '正在整理数据…')
                                 : [
                                       h(
-                                          'svg',
+                                          ChartCanvas,
                                           {
+                                              key: props.type,
+                                              ready: !empty.value,
+                                              duration: entryMs,
+                                              indicatorReading: durationProperty
+                                                  ? scene.value.marks.map((mark) => mark.point.value).join(',')
+                                                  : undefined,
                                               width: width.value,
                                               height: chartHeight.value,
                                               viewBox: `0 0 ${width.value} ${chartHeight.value}`,
@@ -409,32 +536,28 @@ export default defineComponent({
                                               'aria-label': label.value,
                                               onPointermove: movePointer,
                                               onClick: (event: MouseEvent) => {
-                                                  if (!(event.target as Element).closest('[data-chart-mark]')) clearActive();
+                                                  if (!drawing.active.value && !(event.target as Element).closest('[data-chart-mark]'))
+                                                      clearActive();
                                               },
                                           },
-                                          [
-                                              h('g', { 'aria-hidden': 'true' }, [
-                                                  empty.value ? null : scene.value.background,
-                                              ]),
-                                              ...(scene.value.layers ?? []).map((layer) =>
-                                                  h(
-                                                      'g',
-                                                      {
-                                                          key: layer.seriesIndex,
-                                                          'aria-hidden': 'true',
-                                                          class: [
-                                                              'animal-chart__layer',
-                                                              props.highlight &&
-                                                                  focusedLegend.value &&
-                                                                  legendKey(layer.seriesIndex, '') !== focusedLegend.value.key &&
-                                                                  'animal-chart__muted',
-                                                          ]
-                                                              .filter(Boolean)
-                                                              .join(' '),
-                                                      },
-                                                      [layer.node]
-                                                  )
-                                              ),
+                                          {
+                                              default: () => [
+                                                  h('g', { 'aria-hidden': 'true' }, [
+                                                      empty.value ? null : scene.value.background,
+                                                  ]),
+                                                  wipe
+                                                      ? h('defs', { key: 'wipe' }, [
+                                                            h('clipPath', { id: wipeId }, [
+                                                                h('rect', {
+                                                                    class: 'animal-chart__entry-wipe',
+                                                                    width: width.value,
+                                                                    height: chartHeight.value,
+                                                                }),
+                                                            ]),
+                                                        ])
+                                                      : null,
+                                                  h('g', { 'clip-path': wipe ? `url(#${wipeId})` : undefined }, [
+                                              props.type !== 'candle' && renderLayers(),
                                               props.tooltip && tooltipOptions.value.crosshair !== false && active.value && scene.value.plot
                                                   ? h('g', { class: 'animal-chart__crosshair', 'aria-hidden': 'true' }, [
                                                         scene.value.plot.horizontal
@@ -479,19 +602,24 @@ export default defineComponent({
                                                               .join(' '),
                                                           'data-chart-mark': interactionKey(mark),
                                                           role: 'button',
-                                                          tabIndex: validFocus.value
-                                                              ? focusedKey.value === interactionKey(mark)
+                                                          // 绘制趋势线时数据点让出指针与焦点，避免点击读数抢走绘制操作。
+                                                          // SVG 属性名区分大小写，clip-path / pointer-events / tabindex 必须写小写连字符形式。
+                                                          'pointer-events': drawing.active.value ? 'none' : undefined,
+                                                          'aria-hidden': drawing.active.value || undefined,
+                                                          'tabindex':
+                                                              !drawing.active.value &&
+                                                              (validFocus.value
+                                                                  ? focusedKey.value === interactionKey(mark)
+                                                                  : index === 0)
                                                                   ? 0
-                                                                  : -1
-                                                              : index === 0
-                                                                ? 0
-                                                                : -1,
+                                                                  : -1,
                                                           'aria-pressed': props.selectable ? selected.value === mark : undefined,
                                                           'aria-describedby': hasTooltip.value && active.value === mark ? tooltipId : undefined,
-                                                          'aria-label': `${mark.point.seriesName}，${mark.point.name}，${describe(mark)}`,
+                                                          'aria-label': `${mark.point.seriesName}，${mark.point.name}，${describe(mark.point)}`,
                                                           onPointerenter: (event: PointerEvent) => {
                                                               cancelPointer();
-                                                              if (event.pointerType !== 'touch') activeKey.value = interactionKey(mark);
+                                                              if (!drawing.active.value && event.pointerType !== 'touch')
+                                                                  activeKey.value = interactionKey(mark);
                                                           },
                                                           onFocus: () => {
                                                               cancelPointer();
@@ -499,8 +627,13 @@ export default defineComponent({
                                                               focusedKey.value = interactionKey(mark);
                                                           },
                                                           onBlur: () => (focusedKey.value = null),
-                                                          onClick: () => activate(mark),
-                                                          onKeydown: (event: KeyboardEvent) => onMarkKeydown(event, mark, index),
+                                                          onClick: () => {
+                                                              if (!drawing.active.value) activate(mark);
+                                                          },
+                                                          onKeydown: (event: KeyboardEvent) => {
+                                                              if (drawing.active.value) return;
+                                                              onMarkKeydown(event, mark, index);
+                                                          },
                                                       },
                                                       [
                                                           mark.point.value === 0 ||
@@ -518,6 +651,7 @@ export default defineComponent({
                                                       ]
                                                   )
                                               ),
+                                              props.type === 'candle' && renderLayers(),
                                               props.highlight && active.value && (scene.value.plot || props.type === 'radar')
                                                   ? h('g', { class: 'animal-chart__indicators', 'aria-hidden': 'true' },
                                                         related.value.map((mark) =>
@@ -533,7 +667,10 @@ export default defineComponent({
                                                         )
                                                     )
                                                   : null,
-                                          ]
+                                                  ]),
+                                                  ...drawing.overlay.value,
+                                              ],
+                                          }
                                       ),
                                       empty.value
                                           ? h('div', { class: 'animal-chart__empty', role: 'status' }, [
@@ -562,8 +699,7 @@ export default defineComponent({
                                                     x: active.value.x,
                                                     y: active.value.y,
                                                     height: chartHeight.value,
-                                                    viewportWidth: viewportWidth.value,
-                                                    scrollLeft: scrollLeft.value,
+                                                    viewportWidth: width.value,
                                                     locked: Boolean(selected.value),
                                                 },
                                                 { default: () => tooltipContent.value }
@@ -626,12 +762,20 @@ export default defineComponent({
                                           h('th', { scope: 'col' }, '系列'),
                                           h('th', { scope: 'col' }, '项目'),
                                           h('th', { scope: 'col' }, '数值'),
+                                          showVolume.value ? h('th', { scope: 'col' }, '成交量') : null,
+                                          showAverage.value ? h('th', { scope: 'col' }, 'MA5') : null,
                                       ])]),
                                       h('tbody', null, allPoints.value.map((p) =>
                                           h('tr', { key: `${p.seriesIndex}-${p.dataIndex}` }, [
                                               h('td', null, p.seriesName),
                                               h('td', null, p.name),
-                                              h('td', null, describe({ key: '', point: p, node: null, x: 0, y: 0 })),
+                                              h('td', null, describeValue(p)),
+                                              showVolume.value
+                                                  ? h('td', null, isChartVolume(p.candle?.volume) ? p.candle.volume : '—')
+                                                  : null,
+                                              showAverage.value
+                                                  ? h('td', null, p.candleAverage === undefined ? '—' : valueFormat.value(p.candleAverage))
+                                                  : null,
                                           ])
                                       )),
                                   ]),
@@ -684,9 +828,11 @@ function isVNodeValue(value: unknown): boolean {
 .animal-chart__viewport {
     position: relative;
     width: 100%;
-    overflow: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--animal-text-color-disabled, #c8bba3) transparent;
+    // 画布宽度由 ResizeObserver 跟随容器，天然滞后一帧；auto 会让这一帧的宽度差冒出横向滚动条，
+    // 拖动改宽时滚动条就会闪烁。clip 不建立滚动容器，滞后帧直接被裁掉。
+    // 旧浏览器回退到 hidden：稳态下画布与容器等宽，同样不会出现滚动条。
+    overflow: hidden;
+    overflow: clip;
 }
 .animal-chart__canvas {
     display: block;
@@ -906,21 +1052,169 @@ function isVNodeValue(value: unknown): boolean {
     scrollbar-color: var(--animal-text-color-disabled, #c8bba3) transparent;
     font-variant-numeric: tabular-nums;
 }
-.animal-chart--animated .animal-chart__canvas {
-    animation: animal-chart-appear 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+.animal-chart__gauge-needle {
+    transform-box: view-box;
+    transform: rotate(var(--gauge-needle-angle));
 }
-@keyframes animal-chart-appear {
-    from {
-        opacity: 0;
+@media screen and (prefers-reduced-motion: no-preference) {
+    .animal-chart__gauge-needle {
+        transition: transform var(--gauge-needle-duration) var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
     }
-    to {
-        opacity: 1;
+    .animal-chart__gauge-progress {
+        --arc-duration: var(--gauge-needle-duration);
+    }
+    .animal-chart__arcbar-progress {
+        --arc-duration: var(--arcbar-duration);
+    }
+    .animal-chart__gauge-progress,
+    .animal-chart__arcbar-progress {
+        transition:
+            stroke-dashoffset var(--arc-duration) var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+            visibility var(--arc-duration) linear;
+    }
+
+    // 笛卡尔入场：柱/条/山峰从基线生长，散点与气泡从中心弹出，数值标签淡入。
+    .animal-chart__entry-vertical,
+    .animal-chart__entry-horizontal {
+        transform-box: view-box;
+    }
+    .animal-chart__entry-point {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+    svg[data-entry='pending'] {
+        .animal-chart__entry-vertical {
+            transform: scaleY(0);
+        }
+        .animal-chart__entry-horizontal {
+            transform: scaleX(0);
+        }
+        .animal-chart__entry-point {
+            transform: scale(0);
+        }
+        .animal-chart__entry-label {
+            opacity: 0;
+        }
+    }
+    svg[data-entry='running'] {
+        .animal-chart__entry-vertical,
+        .animal-chart__entry-horizontal,
+        .animal-chart__entry-point {
+            transition: transform var(--chart-entry-duration) var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+        }
+        .animal-chart__entry-label {
+            transition: opacity var(--chart-entry-duration) var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+        }
+    }
+
+    // 极坐标入场：扇区用遮罩扫掠显现，雷达从中心放大。
+    svg[data-entry='pending'] .animal-chart__entry-sector,
+    svg[data-entry='running'] .animal-chart__entry-sector {
+        mask: var(--chart-sector-mask, none);
+    }
+    svg[data-entry='pending'] {
+        .animal-chart__entry-sweep {
+            stroke-dashoffset: 1;
+        }
+        .animal-chart__entry-radar {
+            transform: scale(0);
+        }
+    }
+    svg[data-entry='running'] {
+        .animal-chart__entry-sweep {
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset var(--chart-entry-duration)
+                var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+        }
+        .animal-chart__entry-radar {
+            transform: scale(1);
+            transition: transform var(--chart-entry-duration) var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+        }
+    }
+
+    // 特殊图形入场：漏斗逐级展开，词云弹出，地图区域由灰变彩色。
+    .animal-chart__entry-funnel-stage > path {
+        transform-box: fill-box;
+        transform-origin: center top;
+    }
+    .animal-chart__entry-word {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+    svg[data-entry='pending'] {
+        .animal-chart__entry-funnel-stage > path {
+            transform: scaleY(0);
+        }
+        .animal-chart__entry-word {
+            transform: scale(0.55);
+        }
+        .animal-chart__entry-funnel-stage > text,
+        .animal-chart__entry-word,
+        .animal-chart__entry-region > text {
+            opacity: 0;
+        }
+        .animal-chart__entry-region > path {
+            fill: var(--animal-border-color-light, #eae2ce);
+            fill-opacity: 1;
+        }
+    }
+    svg[data-entry='running'] {
+        .animal-chart__entry-funnel-stage > path,
+        .animal-chart__entry-funnel-stage > text,
+        .animal-chart__entry-word,
+        .animal-chart__entry-region > path,
+        .animal-chart__entry-region > text {
+            transition-duration: calc(var(--chart-entry-duration) * 0.7);
+            transition-delay: calc(var(--chart-entry-duration) * var(--entry-stagger));
+            transition-timing-function: var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+        }
+        .animal-chart__entry-funnel-stage > path {
+            transition-property: transform;
+        }
+        .animal-chart__entry-funnel-stage > text,
+        .animal-chart__entry-region > text {
+            transition-property: opacity;
+        }
+        .animal-chart__entry-word {
+            transition-property: transform, opacity;
+        }
+        .animal-chart__entry-region > path {
+            transition-property: fill, fill-opacity;
+        }
+    }
+
+    // 画布擦除与指针/圆弧的入场起始状态。
+    .animal-chart__canvas[data-entry='pending'] {
+        .animal-chart__entry-wipe {
+            transform: scaleX(0);
+        }
+        .animal-chart__gauge-needle {
+            transform: rotate(var(--gauge-needle-start-angle));
+            transition: none;
+        }
+        .animal-chart__gauge-progress,
+        .animal-chart__arcbar-progress {
+            stroke-dashoffset: var(--arc-start-offset, 1);
+            visibility: var(--arc-start-visibility, hidden);
+            transition: none;
+        }
+    }
+    .animal-chart__entry-wipe {
+        transform-origin: 0 0;
+        transform-box: view-box;
+    }
+    .animal-chart__canvas[data-entry='running'] {
+        .animal-chart__entry-wipe {
+            transition: transform var(--chart-entry-duration) var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+        }
+        .animal-chart__gauge-needle,
+        .animal-chart__gauge-progress,
+        .animal-chart__arcbar-progress {
+            transition-duration: var(--chart-entry-duration);
+        }
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .animal-chart--animated .animal-chart__canvas {
-        animation: none;
-    }
     .animal-chart__mark,
     .animal-chart__layer,
     .animal-chart__legend button {
@@ -933,6 +1227,83 @@ function isVNodeValue(value: unknown): boolean {
 @media (max-width: 480px) {
     .animal-chart {
         padding: 12px;
+    }
+}
+
+// K 线工具栏：高级模式开关、功能按钮与趋势线工具共用一条横栏。
+.animal-chart__candle-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 0;
+    margin-bottom: 4px;
+    border-block: 1px solid var(--animal-border-color-light, #e8e2d6);
+}
+.animal-chart__advanced-switch,
+.animal-chart__feature-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.animal-chart__advanced-switch {
+    gap: 10px;
+    color: var(--animal-text-color, #794f27);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.animal-chart__candle-toolbar .animal-chart__feature-toggle {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--animal-border-color-light, #e8e2d6);
+    border-radius: 50px;
+
+    &[aria-pressed='true'] {
+        color: var(--animal-text-color, #794f27);
+        background: var(--animal-primary-color-bg, #d8f4e8);
+        border-color: var(--animal-primary-color, #19c8b9);
+    }
+}
+
+// 趋势线绘制：工具按钮、提示、已画线条与绘制中的游标。
+.animal-chart__drawing-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    button {
+        border-radius: 50px;
+        padding-inline: 12px;
+    }
+}
+.animal-chart__drawing-hint {
+    color: var(--animal-text-color, #794f27);
+    font-size: 12px;
+}
+.animal-chart__drawing-line,
+.animal-chart__drawing-preview,
+.animal-chart__drawing-cursor {
+    pointer-events: none;
+    stroke: var(--animal-text-color, #794f27);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+.animal-chart__drawing-preview line {
+    stroke-dasharray: 4 4;
+}
+.animal-chart__drawing-cursor,
+.animal-chart__drawing-preview circle {
+    fill: var(--animal-bg-color, #f8f8f0);
+}
+.animal-chart__drawing-surface {
+    fill: transparent;
+    cursor: crosshair;
+    touch-action: manipulation;
+    &:focus-visible {
+        outline: 2px dashed var(--animal-primary-color, #19c8b9);
+        outline-offset: -2px;
     }
 }
 </style>
