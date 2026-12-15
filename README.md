@@ -2,10 +2,8 @@
 
 <br/>
 <div align="center">
-    <img src="./docs/img/readme-logo.png" alt="animal-island-vue" style="border-radius: 24px; width: 125px; display: block; margin: 0 auto 24px;" />
+    <img src="./docs/img/logo.png" alt="animal-island-vue" style="border-radius: 24px; width: 220px; display: block; margin: 0 auto -18px;" />
 </div>
-<br/>
-
 <div align="center">
 A Vue 3 UI component library with a natural, cute island style
 </div>
@@ -15,6 +13,10 @@ A Vue 3 UI component library with a natural, cute island style
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/npm/dm/animal-island-vue.svg?style=flat-square" alt=""></a>
     <a href="https://github.com/guokaigdg/animal-island-vue/releases"><img src="https://img.shields.io/github/v/tag/guokaigdg/animal-island-vue?label=version&style=flat-square" alt="Version"></a>
+    <br/>
+    <img src="https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vue.js&logoColor=white" alt="Vue 3">
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+    <img src="https://img.shields.io/badge/a11y-WAI--ARIA%20APG-brightgreen?style=flat-square" alt="Accessibility">
 </div>
 <br/>
 <div align="center">
