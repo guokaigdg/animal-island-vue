@@ -82,9 +82,7 @@ export function cartesianScene({ props, points, width, height, format, candleFea
           }
         : undefined;
     const labelClass =
-        growsFromBaseline || growsFromCenter
-            ? 'chart-value-label animal-chart__entry-label'
-            : 'chart-value-label';
+        growsFromBaseline || growsFromCenter ? 'chart-value-label animal-chart__entry-label' : 'chart-value-label';
     const scene: ChartScene = {
         background: [],
         marks: [],
@@ -97,7 +95,14 @@ export function cartesianScene({ props, points, width, height, format, candleFea
     if (showMA) {
         background.push(
             h('g', { key: 'moving-average-key' }, [
-                h('line', { x1: left, x2: left + 16, y1: top - 14, y2: top - 14, stroke: CANDLE_MA_COLOR, 'stroke-width': 2 }),
+                h('line', {
+                    x1: left,
+                    x2: left + 16,
+                    y1: top - 14,
+                    y2: top - 14,
+                    stroke: CANDLE_MA_COLOR,
+                    'stroke-width': 2,
+                }),
                 h('text', { x: left + 22, y: top - 10, class: 'chart-axis-label' }, 'MA5'),
             ])
         );
@@ -153,8 +158,7 @@ export function cartesianScene({ props, points, width, height, format, candleFea
         if (numericX) {
             for (let i = 0; i <= 4; i++) {
                 const value = xLow + ((xHigh - xLow) * i) / 4;
-                const label =
-                    props.xFormatter?.(value) ?? (type === 'time' ? formatHHmm(value) : format(value));
+                const label = props.xFormatter?.(value) ?? (type === 'time' ? formatHHmm(value) : format(value));
                 background.push(
                     h(
                         'text',

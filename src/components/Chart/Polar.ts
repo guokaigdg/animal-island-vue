@@ -48,7 +48,12 @@ export function pieScene({ props, points, width, height, format, entryId }: Scen
             showLabels && labelMaxChars > 0
                 ? h(
                       'text',
-                      { class: 'chart-value-label', x: label[0], y: label[1], 'text-anchor': label[0] < cx ? 'end' : 'start' },
+                      {
+                          class: 'chart-value-label',
+                          x: label[0],
+                          y: label[1],
+                          'text-anchor': label[0] < cx ? 'end' : 'start',
+                      },
                       shortLabel(p.name, labelMaxChars)
                   )
                 : null,

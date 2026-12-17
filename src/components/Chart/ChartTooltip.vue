@@ -44,10 +44,13 @@ onMounted(() => {
 
 onBeforeUnmount(() => observer?.disconnect());
 
-watch(() => [props.x, props.y, props.height, props.viewportWidth, props.locked], () => {
-    // 内容或位置变化后重新测量，限制提示始终位于绘图区内。
-    measure();
-});
+watch(
+    () => [props.x, props.y, props.height, props.viewportWidth, props.locked],
+    () => {
+        // 内容或位置变化后重新测量，限制提示始终位于绘图区内。
+        measure();
+    }
+);
 </script>
 
 <script lang="ts">
@@ -68,8 +71,7 @@ export default {
                 Math.max(
                     8,
                     Math.min(
-                        props.x + 16 + Math.min(260, Math.max(1, props.viewportWidth - 16)) <=
-                            props.viewportWidth - 8
+                        props.x + 16 + Math.min(260, Math.max(1, props.viewportWidth - 16)) <= props.viewportWidth - 8
                             ? props.x + 16
                             : props.x - Math.min(260, Math.max(1, props.viewportWidth - 16)) - 16,
                         props.viewportWidth - Math.min(260, Math.max(1, props.viewportWidth - 16)) - 8

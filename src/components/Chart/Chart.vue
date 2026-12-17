@@ -1,5 +1,15 @@
 <script lang="ts">
-import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch, type PropType, type VNodeChild } from 'vue';
+import {
+    computed,
+    defineComponent,
+    h,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    watch,
+    type PropType,
+    type VNodeChild,
+} from 'vue';
 import { NoData } from '../NoData';
 import { Button } from '../Button';
 import ChartTooltip from './ChartTooltip.vue';
@@ -116,9 +126,7 @@ export default defineComponent({
         const tooltipOptions = computed<ChartTooltipOptions>(() =>
             props.tooltip && typeof props.tooltip === 'object' ? props.tooltip : {}
         );
-        const shared = computed(
-            () => tooltipOptions.value.trigger !== 'item' && SHARED_TYPES.has(props.type)
-        );
+        const shared = computed(() => tooltipOptions.value.trigger !== 'item' && SHARED_TYPES.has(props.type));
         const itemLegend = computed(() => ITEM_TYPES.has(props.type));
         const chartHeight = computed(() => (finite(props.height) ? Math.max(180, props.height) : 300));
         const valueFormat = computed(() => props.valueFormatter ?? defaultFormat);
@@ -174,7 +182,11 @@ export default defineComponent({
 
         const entries = computed(() =>
             itemLegend.value
-                ? allPoints.value.map((p) => ({ key: legendKey(p.seriesIndex, p.name, p.dataIndex), name: p.name, color: p.color }))
+                ? allPoints.value.map((p) => ({
+                      key: legendKey(p.seriesIndex, p.name, p.dataIndex),
+                      name: p.name,
+                      color: p.color,
+                  }))
                 : props.series.map((s, i) => ({
                       key: legendKey(i, s.name),
                       name: s.name,
@@ -183,8 +195,9 @@ export default defineComponent({
                           s.color ??
                           (props.type === 'candle'
                               ? CANDLE_RISING
-                              : (props.colors.length ? props.colors : CHART_COLORS)[i %
-                                    (props.colors.length || CHART_COLORS.length)]),
+                              : (props.colors.length ? props.colors : CHART_COLORS)[
+                                    i % (props.colors.length || CHART_COLORS.length)
+                                ]),
                   }))
         );
         const visiblePoints = computed(() =>
@@ -234,7 +247,9 @@ export default defineComponent({
                 : (selected.value ??
                   scene.value.marks.find((mark) => interactionKey(mark) === (activeKey.value ?? focusedKey.value)))
         );
-        const related = computed(() => (active.value ? relatedMarks(scene.value.marks, active.value, shared.value) : []));
+        const related = computed(() =>
+            active.value ? relatedMarks(scene.value.marks, active.value, shared.value) : []
+        );
         const relatedKeys = computed(() => new Set(related.value.map((mark) => mark.key)));
 
         /** 丢弃未提交的悬停，避免离开、锁定或切换数据后旧帧重新弹出提示。 */
@@ -281,7 +296,9 @@ export default defineComponent({
             });
         };
 
-        const focusedLegend = computed(() => entries.value.find((entry) => entry.key === legendFocus.value && !hidden.value.includes(entry.key)));
+        const focusedLegend = computed(() =>
+            entries.value.find((entry) => entry.key === legendFocus.value && !hidden.value.includes(entry.key))
+        );
         const validFocus = computed(() => scene.value.marks.some((mark) => interactionKey(mark) === focusedKey.value));
         const hiddenCount = computed(() => entries.value.filter((entry) => hidden.value.includes(entry.key)).length);
 
@@ -292,7 +309,11 @@ export default defineComponent({
                 focusedKey.value = null;
                 legendFocus.value = null;
             }
-            if (props.loading || !props.selectable || !scene.value.marks.some((mark) => interactionKey(mark) === selectedKey.value))
+            if (
+                props.loading ||
+                !props.selectable ||
+                !scene.value.marks.some((mark) => interactionKey(mark) === selectedKey.value)
+            )
                 selectedKey.value = null;
         });
 
@@ -320,7 +341,8 @@ export default defineComponent({
             const values = [describeValue(p)];
             if (showVolume.value)
                 values.push(`成交量 ${isChartVolume(p.candle?.volume) ? formatChartVolume(p.candle.volume) : '—'}`);
-            if (showAverage.value) values.push(`MA5 ${p.candleAverage === undefined ? '—' : valueFormat.value(p.candleAverage)}`);
+            if (showAverage.value)
+                values.push(`MA5 ${p.candleAverage === undefined ? '—' : valueFormat.value(p.candleAverage)}`);
             return values.join(' · ');
         };
 
@@ -346,7 +368,9 @@ export default defineComponent({
             if (!props.highlight) return false;
             // 不把未匹配或已隐藏的图例当作激活对象，避免整个图面被淡化。
             if (focusedLegend.value)
-                return legendKey(mark.point.seriesIndex, mark.point.name, mark.point.dataIndex) !== focusedLegend.value.key;
+                return (
+                    legendKey(mark.point.seriesIndex, mark.point.name, mark.point.dataIndex) !== focusedLegend.value.key
+                );
             return Boolean(active.value && !relatedKeys.value.has(mark.key));
         };
 
@@ -373,7 +397,8 @@ export default defineComponent({
                             ['pie', 'ring', 'rose', 'funnel'].includes(props.type) && denominator > 0
                                 ? (mark.point.value / denominator) * 100
                                 : undefined,
-                        conversion: props.type === 'funnel' && previous > 0 ? (mark.point.value / previous) * 100 : undefined,
+                        conversion:
+                            props.type === 'funnel' && previous > 0 ? (mark.point.value / previous) * 100 : undefined,
                     };
                 }),
             };
@@ -389,12 +414,20 @@ export default defineComponent({
                 ]),
                 ...context.items.map((item) =>
                     h('div', { class: 'animal-chart__tooltip-row', key: `${item.seriesIndex}-${item.dataIndex}` }, [
-                        h('span', { class: 'animal-chart__swatch', style: { background: item.color }, 'aria-hidden': 'true' }),
+                        h('span', {
+                            class: 'animal-chart__swatch',
+                            style: { background: item.color },
+                            'aria-hidden': 'true',
+                        }),
                         h('div', { class: 'animal-chart__tooltip-value' }, [
                             h('span', null, item.seriesName),
                             h('strong', null, item.formattedValue),
                             tooltipOptions.value.showPercentage !== false && item.percentage !== undefined
-                                ? h('small', null, `${props.type === 'funnel' ? '较首阶段' : '占比'} ${defaultFormat(item.percentage)}%`)
+                                ? h(
+                                      'small',
+                                      null,
+                                      `${props.type === 'funnel' ? '较首阶段' : '占比'} ${defaultFormat(item.percentage)}%`
+                                  )
                                 : null,
                             tooltipOptions.value.showPercentage !== false && item.conversion !== undefined
                                 ? h('small', null, `较上阶段 ${defaultFormat(item.conversion)}%`)
@@ -403,12 +436,20 @@ export default defineComponent({
                     ])
                 ),
                 props.selectable
-                    ? h('div', { class: 'animal-chart__tooltip-hint' }, selected.value ? '再次点击或按 Esc 解除锁定' : '点击锁定读数')
+                    ? h(
+                          'div',
+                          { class: 'animal-chart__tooltip-hint' },
+                          selected.value ? '再次点击或按 Esc 解除锁定' : '点击锁定读数'
+                      )
                     : null,
             ];
         });
         const hasTooltip = computed(
-            () => Boolean(props.tooltip) && tooltipContent.value !== null && tooltipContent.value !== undefined && tooltipContent.value !== false
+            () =>
+                Boolean(props.tooltip) &&
+                tooltipContent.value !== null &&
+                tooltipContent.value !== undefined &&
+                tooltipContent.value !== false
         );
 
         const handleKeydown = (event: KeyboardEvent) => {
@@ -430,7 +471,9 @@ export default defineComponent({
                         ? 0
                         : event.key === 'End'
                           ? scene.value.marks.length - 1
-                          : (index + (['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1) + scene.value.marks.length) %
+                          : (index +
+                                (['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1) +
+                                scene.value.marks.length) %
                             scene.value.marks.length;
                 marksRef.value.get(scene.value.marks[next].key)?.focus();
                 // Home/End 可能仍停留在同一节点，此时浏览器不会再次触发 focus。
@@ -462,13 +505,21 @@ export default defineComponent({
 
         return () => {
             const animation =
-                props.type === 'gauge' ? props.gaugeNeedleAnimation : props.type === 'arcbar' ? props.arcbarAnimation : true;
+                props.type === 'gauge'
+                    ? props.gaugeNeedleAnimation
+                    : props.type === 'arcbar'
+                      ? props.arcbarAnimation
+                      : true;
             const motionEnabled = props.animated && animation !== false;
             const indicatorDuration = typeof animation === 'object' ? validDuration(animation?.duration) : undefined;
             const entryMs = motionEnabled ? (validDuration(props.entryDuration) ?? indicatorDuration ?? 800) : 0;
             const updateMs = motionEnabled ? (indicatorDuration ?? 350) : 0;
             const durationProperty =
-                props.type === 'gauge' ? '--gauge-needle-duration' : props.type === 'arcbar' ? '--arcbar-duration' : undefined;
+                props.type === 'gauge'
+                    ? '--gauge-needle-duration'
+                    : props.type === 'arcbar'
+                      ? '--arcbar-duration'
+                      : undefined;
             const wipe = ['line', 'area', 'mix', 'time', 'candle'].includes(props.type);
             const wipeId = `${entryId}-wipe`;
             return h(
@@ -484,7 +535,9 @@ export default defineComponent({
                 [
                     props.title || props.description
                         ? h('div', { class: 'animal-chart__header' }, [
-                              props.title ? h('div', { class: 'animal-chart__title' }, [renderNode(props.title)]) : null,
+                              props.title
+                                  ? h('div', { class: 'animal-chart__title' }, [renderNode(props.title)])
+                                  : null,
                               props.description
                                   ? h('div', { class: 'animal-chart__description' }, [renderNode(props.description)])
                                   : null,
@@ -517,7 +570,15 @@ export default defineComponent({
                         },
                         [
                             props.loading
-                                ? h('div', { class: 'animal-chart__state', style: { height: `${chartHeight.value}px` }, role: 'status' }, '正在整理数据…')
+                                ? h(
+                                      'div',
+                                      {
+                                          class: 'animal-chart__state',
+                                          style: { height: `${chartHeight.value}px` },
+                                          role: 'status',
+                                      },
+                                      '正在整理数据…'
+                                  )
                                 : [
                                       h(
                                           ChartCanvas,
@@ -536,7 +597,10 @@ export default defineComponent({
                                               'aria-label': label.value,
                                               onPointermove: movePointer,
                                               onClick: (event: MouseEvent) => {
-                                                  if (!drawing.active.value && !(event.target as Element).closest('[data-chart-mark]'))
+                                                  if (
+                                                      !drawing.active.value &&
+                                                      !(event.target as Element).closest('[data-chart-mark]')
+                                                  )
                                                       clearActive();
                                               },
                                           },
@@ -557,116 +621,164 @@ export default defineComponent({
                                                         ])
                                                       : null,
                                                   h('g', { 'clip-path': wipe ? `url(#${wipeId})` : undefined }, [
-                                              props.type !== 'candle' && renderLayers(),
-                                              props.tooltip && tooltipOptions.value.crosshair !== false && active.value && scene.value.plot
-                                                  ? h('g', { class: 'animal-chart__crosshair', 'aria-hidden': 'true' }, [
-                                                        scene.value.plot.horizontal
-                                                            ? h('line', {
-                                                                  x1: scene.value.plot.left,
-                                                                  x2: scene.value.plot.right,
-                                                                  y1: active.value.axisPosition ?? active.value.y,
-                                                                  y2: active.value.axisPosition ?? active.value.y,
-                                                              })
-                                                            : h('line', {
-                                                                  x1: active.value.axisPosition ?? active.value.x,
-                                                                  x2: active.value.axisPosition ?? active.value.x,
-                                                                  y1: scene.value.plot.top,
-                                                                  y2: scene.value.plot.bottom,
-                                                              }),
-                                                        !shared.value && !scene.value.plot.horizontal
-                                                            ? h('line', {
-                                                                  x1: scene.value.plot.left,
-                                                                  x2: scene.value.plot.right,
-                                                                  y1: active.value.y,
-                                                                  y2: active.value.y,
-                                                              })
-                                                            : null,
-                                                    ])
-                                                  : null,
-                                              ...scene.value.marks.map((mark, index) =>
-                                                  h(
-                                                      'g',
-                                                      {
-                                                          key: mark.key,
-                                                          ref: (node: unknown) => {
-                                                              const el = node as SVGGElement | null;
-                                                              if (el) marksRef.value.set(mark.key, el);
-                                                              else marksRef.value.delete(mark.key);
-                                                          },
-                                                          class: [
-                                                              'animal-chart__mark',
-                                                              muted(mark) && 'animal-chart__muted',
-                                                              props.highlight && active.value && relatedKeys.value.has(mark.key) && 'animal-chart__mark-active',
-                                                          ]
-                                                              .filter(Boolean)
-                                                              .join(' '),
-                                                          'data-chart-mark': interactionKey(mark),
-                                                          role: 'button',
-                                                          // 绘制趋势线时数据点让出指针与焦点，避免点击读数抢走绘制操作。
-                                                          // SVG 属性名区分大小写，clip-path / pointer-events / tabindex 必须写小写连字符形式。
-                                                          'pointer-events': drawing.active.value ? 'none' : undefined,
-                                                          'aria-hidden': drawing.active.value || undefined,
-                                                          'tabindex':
-                                                              !drawing.active.value &&
-                                                              (validFocus.value
-                                                                  ? focusedKey.value === interactionKey(mark)
-                                                                  : index === 0)
-                                                                  ? 0
-                                                                  : -1,
-                                                          'aria-pressed': props.selectable ? selected.value === mark : undefined,
-                                                          'aria-describedby': hasTooltip.value && active.value === mark ? tooltipId : undefined,
-                                                          'aria-label': `${mark.point.seriesName}，${mark.point.name}，${describe(mark.point)}`,
-                                                          onPointerenter: (event: PointerEvent) => {
-                                                              cancelPointer();
-                                                              if (!drawing.active.value && event.pointerType !== 'touch')
-                                                                  activeKey.value = interactionKey(mark);
-                                                          },
-                                                          onFocus: () => {
-                                                              cancelPointer();
-                                                              activeKey.value = null;
-                                                              focusedKey.value = interactionKey(mark);
-                                                          },
-                                                          onBlur: () => (focusedKey.value = null),
-                                                          onClick: () => {
-                                                              if (!drawing.active.value) activate(mark);
-                                                          },
-                                                          onKeydown: (event: KeyboardEvent) => {
-                                                              if (drawing.active.value) return;
-                                                              onMarkKeydown(event, mark, index);
-                                                          },
-                                                      },
-                                                      [
-                                                          mark.point.value === 0 ||
-                                                          ['line', 'area', 'mix', 'time', 'scatter', 'bubble', 'radar'].includes(props.type)
-                                                              ? h('ellipse', {
-                                                                    cx: mark.x,
-                                                                    cy: mark.y,
-                                                                    rx: 12,
-                                                                    ry: 12,
-                                                                    fill: 'transparent',
+                                                      props.type !== 'candle' && renderLayers(),
+                                                      props.tooltip &&
+                                                      tooltipOptions.value.crosshair !== false &&
+                                                      active.value &&
+                                                      scene.value.plot
+                                                          ? h(
+                                                                'g',
+                                                                {
+                                                                    class: 'animal-chart__crosshair',
                                                                     'aria-hidden': 'true',
-                                                                })
-                                                              : null,
-                                                          ...(Array.isArray(mark.node) ? mark.node : [mark.node]),
-                                                      ]
-                                                  )
-                                              ),
-                                              props.type === 'candle' && renderLayers(),
-                                              props.highlight && active.value && (scene.value.plot || props.type === 'radar')
-                                                  ? h('g', { class: 'animal-chart__indicators', 'aria-hidden': 'true' },
-                                                        related.value.map((mark) =>
-                                                            h('circle', {
-                                                                key: mark.key,
-                                                                cx: mark.x,
-                                                                cy: mark.y,
-                                                                r: 7,
-                                                                fill: 'var(--animal-bg-color, #f8f8f0)',
-                                                                stroke: mark.point.color,
-                                                                'stroke-width': 2.5,
-                                                            })
-                                                        )
-                                                    )
-                                                  : null,
+                                                                },
+                                                                [
+                                                                    scene.value.plot.horizontal
+                                                                        ? h('line', {
+                                                                              x1: scene.value.plot.left,
+                                                                              x2: scene.value.plot.right,
+                                                                              y1:
+                                                                                  active.value.axisPosition ??
+                                                                                  active.value.y,
+                                                                              y2:
+                                                                                  active.value.axisPosition ??
+                                                                                  active.value.y,
+                                                                          })
+                                                                        : h('line', {
+                                                                              x1:
+                                                                                  active.value.axisPosition ??
+                                                                                  active.value.x,
+                                                                              x2:
+                                                                                  active.value.axisPosition ??
+                                                                                  active.value.x,
+                                                                              y1: scene.value.plot.top,
+                                                                              y2: scene.value.plot.bottom,
+                                                                          }),
+                                                                    !shared.value && !scene.value.plot.horizontal
+                                                                        ? h('line', {
+                                                                              x1: scene.value.plot.left,
+                                                                              x2: scene.value.plot.right,
+                                                                              y1: active.value.y,
+                                                                              y2: active.value.y,
+                                                                          })
+                                                                        : null,
+                                                                ]
+                                                            )
+                                                          : null,
+                                                      ...scene.value.marks.map((mark, index) =>
+                                                          h(
+                                                              'g',
+                                                              {
+                                                                  key: mark.key,
+                                                                  ref: (node: unknown) => {
+                                                                      const el = node as SVGGElement | null;
+                                                                      if (el) marksRef.value.set(mark.key, el);
+                                                                      else marksRef.value.delete(mark.key);
+                                                                  },
+                                                                  class: [
+                                                                      'animal-chart__mark',
+                                                                      muted(mark) && 'animal-chart__muted',
+                                                                      props.highlight &&
+                                                                          active.value &&
+                                                                          relatedKeys.value.has(mark.key) &&
+                                                                          'animal-chart__mark-active',
+                                                                  ]
+                                                                      .filter(Boolean)
+                                                                      .join(' '),
+                                                                  'data-chart-mark': interactionKey(mark),
+                                                                  role: 'button',
+                                                                  // 绘制趋势线时数据点让出指针与焦点，避免点击读数抢走绘制操作。
+                                                                  // SVG 属性名区分大小写，clip-path / pointer-events / tabindex 必须写小写连字符形式。
+                                                                  'pointer-events': drawing.active.value
+                                                                      ? 'none'
+                                                                      : undefined,
+                                                                  'aria-hidden': drawing.active.value || undefined,
+                                                                  tabindex:
+                                                                      !drawing.active.value &&
+                                                                      (validFocus.value
+                                                                          ? focusedKey.value === interactionKey(mark)
+                                                                          : index === 0)
+                                                                          ? 0
+                                                                          : -1,
+                                                                  'aria-pressed': props.selectable
+                                                                      ? selected.value === mark
+                                                                      : undefined,
+                                                                  'aria-describedby':
+                                                                      hasTooltip.value && active.value === mark
+                                                                          ? tooltipId
+                                                                          : undefined,
+                                                                  'aria-label': `${mark.point.seriesName}，${mark.point.name}，${describe(mark.point)}`,
+                                                                  onPointerenter: (event: PointerEvent) => {
+                                                                      cancelPointer();
+                                                                      if (
+                                                                          !drawing.active.value &&
+                                                                          event.pointerType !== 'touch'
+                                                                      )
+                                                                          activeKey.value = interactionKey(mark);
+                                                                  },
+                                                                  onFocus: () => {
+                                                                      cancelPointer();
+                                                                      activeKey.value = null;
+                                                                      focusedKey.value = interactionKey(mark);
+                                                                  },
+                                                                  onBlur: () => (focusedKey.value = null),
+                                                                  onClick: () => {
+                                                                      if (!drawing.active.value) activate(mark);
+                                                                  },
+                                                                  onKeydown: (event: KeyboardEvent) => {
+                                                                      if (drawing.active.value) return;
+                                                                      onMarkKeydown(event, mark, index);
+                                                                  },
+                                                              },
+                                                              [
+                                                                  mark.point.value === 0 ||
+                                                                  [
+                                                                      'line',
+                                                                      'area',
+                                                                      'mix',
+                                                                      'time',
+                                                                      'scatter',
+                                                                      'bubble',
+                                                                      'radar',
+                                                                  ].includes(props.type)
+                                                                      ? h('ellipse', {
+                                                                            cx: mark.x,
+                                                                            cy: mark.y,
+                                                                            rx: 12,
+                                                                            ry: 12,
+                                                                            fill: 'transparent',
+                                                                            'aria-hidden': 'true',
+                                                                        })
+                                                                      : null,
+                                                                  ...(Array.isArray(mark.node)
+                                                                      ? mark.node
+                                                                      : [mark.node]),
+                                                              ]
+                                                          )
+                                                      ),
+                                                      props.type === 'candle' && renderLayers(),
+                                                      props.highlight &&
+                                                      active.value &&
+                                                      (scene.value.plot || props.type === 'radar')
+                                                          ? h(
+                                                                'g',
+                                                                {
+                                                                    class: 'animal-chart__indicators',
+                                                                    'aria-hidden': 'true',
+                                                                },
+                                                                related.value.map((mark) =>
+                                                                    h('circle', {
+                                                                        key: mark.key,
+                                                                        cx: mark.x,
+                                                                        cy: mark.y,
+                                                                        r: 7,
+                                                                        fill: 'var(--animal-bg-color, #f8f8f0)',
+                                                                        stroke: mark.point.color,
+                                                                        'stroke-width': 2.5,
+                                                                    })
+                                                                )
+                                                            )
+                                                          : null,
                                                   ]),
                                                   ...drawing.overlay.value,
                                               ],
@@ -683,10 +795,22 @@ export default defineComponent({
                                                               : missingMap.value
                                                                 ? '请提供地图区域轮廓'
                                                                 : (props.emptyText as string) || '暂无数据',
-                                                          description: allHidden.value ? '恢复图例后，即可继续查看统计。' : undefined,
+                                                          description: allHidden.value
+                                                              ? '恢复图例后，即可继续查看统计。'
+                                                              : undefined,
                                                           extra:
                                                               hiddenCount.value > 0
-                                                                  ? h(Button, { size: 'small', onClick: () => { hidden.value = []; clearActive(); } }, { default: () => '恢复全部图例' })
+                                                                  ? h(
+                                                                        Button,
+                                                                        {
+                                                                            size: 'small',
+                                                                            onClick: () => {
+                                                                                hidden.value = [];
+                                                                                clearActive();
+                                                                            },
+                                                                        },
+                                                                        { default: () => '恢复全部图例' }
+                                                                    )
                                                                   : undefined,
                                                       }),
                                             ])
@@ -739,10 +863,17 @@ export default defineComponent({
                                   )
                               ),
                               hiddenCount.value > 0 && !empty.value
-                                  ? h('button', {
-                                        type: 'button',
-                                        onClick: () => { hidden.value = []; clearActive(); },
-                                    }, '恢复全部图例')
+                                  ? h(
+                                        'button',
+                                        {
+                                            type: 'button',
+                                            onClick: () => {
+                                                hidden.value = [];
+                                                clearActive();
+                                            },
+                                        },
+                                        '恢复全部图例'
+                                    )
                                   : null,
                           ])
                         : null,
@@ -758,32 +889,53 @@ export default defineComponent({
                               h('div', { class: 'animal-chart__table-scroll' }, [
                                   h('table', null, [
                                       h('caption', null, `${label.value}数据明细`),
-                                      h('thead', null, [h('tr', null, [
-                                          h('th', { scope: 'col' }, '系列'),
-                                          h('th', { scope: 'col' }, '项目'),
-                                          h('th', { scope: 'col' }, '数值'),
-                                          showVolume.value ? h('th', { scope: 'col' }, '成交量') : null,
-                                          showAverage.value ? h('th', { scope: 'col' }, 'MA5') : null,
-                                      ])]),
-                                      h('tbody', null, allPoints.value.map((p) =>
-                                          h('tr', { key: `${p.seriesIndex}-${p.dataIndex}` }, [
-                                              h('td', null, p.seriesName),
-                                              h('td', null, p.name),
-                                              h('td', null, describeValue(p)),
-                                              showVolume.value
-                                                  ? h('td', null, isChartVolume(p.candle?.volume) ? p.candle.volume : '—')
-                                                  : null,
-                                              showAverage.value
-                                                  ? h('td', null, p.candleAverage === undefined ? '—' : valueFormat.value(p.candleAverage))
-                                                  : null,
-                                          ])
-                                      )),
+                                      h('thead', null, [
+                                          h('tr', null, [
+                                              h('th', { scope: 'col' }, '系列'),
+                                              h('th', { scope: 'col' }, '项目'),
+                                              h('th', { scope: 'col' }, '数值'),
+                                              showVolume.value ? h('th', { scope: 'col' }, '成交量') : null,
+                                              showAverage.value ? h('th', { scope: 'col' }, 'MA5') : null,
+                                          ]),
+                                      ]),
+                                      h(
+                                          'tbody',
+                                          null,
+                                          allPoints.value.map((p) =>
+                                              h('tr', { key: `${p.seriesIndex}-${p.dataIndex}` }, [
+                                                  h('td', null, p.seriesName),
+                                                  h('td', null, p.name),
+                                                  h('td', null, describeValue(p)),
+                                                  showVolume.value
+                                                      ? h(
+                                                            'td',
+                                                            null,
+                                                            isChartVolume(p.candle?.volume) ? p.candle.volume : '—'
+                                                        )
+                                                      : null,
+                                                  showAverage.value
+                                                      ? h(
+                                                            'td',
+                                                            null,
+                                                            p.candleAverage === undefined
+                                                                ? '—'
+                                                                : valueFormat.value(p.candleAverage)
+                                                        )
+                                                      : null,
+                                              ])
+                                          )
+                                      ),
                                   ]),
                               ]),
                           ])
                         : null,
-                    props.type === 'word' && scene.value.marks.length < visiblePoints.value.filter((p) => p.value > 0).length
-                        ? h('div', { class: 'animal-chart__description' }, '部分词条未能放入当前绘图区，完整数值可展开查看数据。')
+                    props.type === 'word' &&
+                    scene.value.marks.length < visiblePoints.value.filter((p) => p.value > 0).length
+                        ? h(
+                              'div',
+                              { class: 'animal-chart__description' },
+                              '部分词条未能放入当前绘图区，完整数值可展开查看数据。'
+                          )
                         : null,
                 ]
             );

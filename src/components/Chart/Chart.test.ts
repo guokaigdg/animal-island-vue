@@ -283,8 +283,26 @@ describe('Chart', () => {
                 },
             ],
             regions: [
-                { name: '甲', polygons: [[[0, 0], [1, 0], [1, 1]]] },
-                { name: '乙', polygons: [[[1, 0], [2, 0], [2, 1]]] },
+                {
+                    name: '甲',
+                    polygons: [
+                        [
+                            [0, 0],
+                            [1, 0],
+                            [1, 1],
+                        ],
+                    ],
+                },
+                {
+                    name: '乙',
+                    polygons: [
+                        [
+                            [1, 0],
+                            [2, 0],
+                            [2, 1],
+                        ],
+                    ],
+                },
             ],
         });
         const mark = markByName(wrapper, '人数，甲，4')!;
@@ -305,17 +323,34 @@ describe('Chart', () => {
         const wrapper = mountChart({ type: 'ring', series });
         await markByName(wrapper, '区域，果园，30')!.trigger('click');
         expect(tooltip(wrapper).text()).toContain('占比 30%');
-        await wrapper.findAll('button').find((b) => b.text() === '海岸')!.trigger('click');
+        await wrapper
+            .findAll('button')
+            .find((b) => b.text() === '海岸')!
+            .trigger('click');
         await markByName(wrapper, '区域，果园，30')!.trigger('click');
         expect(tooltip(wrapper).text()).toContain('占比 100%');
-        await wrapper.findAll('button').find((b) => b.text() === '果园')!.trigger('click');
+        await wrapper
+            .findAll('button')
+            .find((b) => b.text() === '果园')!
+            .trigger('click');
         expect(wrapper.find('[role="status"]').text()).toContain('所有图例已隐藏');
-        await wrapper.findAll('button').find((b) => b.text() === '恢复全部图例')!.trigger('click');
-        expect(wrapper.findAll('button').find((b) => b.text() === '海岸')!.attributes('aria-pressed')).toBe('true');
+        await wrapper
+            .findAll('button')
+            .find((b) => b.text() === '恢复全部图例')!
+            .trigger('click');
+        expect(
+            wrapper
+                .findAll('button')
+                .find((b) => b.text() === '海岸')!
+                .attributes('aria-pressed')
+        ).toBe('true');
 
         await wrapper.setProps({
             selectable: false,
-            tooltip: { render: ({ items }: { items: { percentage?: number }[] }) => h('span', `自定义：${items[0].percentage}%`) },
+            tooltip: {
+                render: ({ items }: { items: { percentage?: number }[] }) =>
+                    h('span', `自定义：${items[0].percentage}%`),
+            },
         });
         await markByName(wrapper, '区域，海岸，70')!.trigger('pointerenter');
         expect(tooltip(wrapper).text()).toContain('自定义：70%');

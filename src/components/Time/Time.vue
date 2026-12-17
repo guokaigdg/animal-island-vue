@@ -59,9 +59,7 @@ const rootClass = computed(() => ['animal-time', isGame.value && 'animal-time--g
 
 <template>
     <div :class="rootClass" role="timer" aria-live="off" v-bind="attrs">
-        <div class="animal-time__clock">
-            {{ hour }}<span class="animal-time__colon">:</span>{{ minute }}
-        </div>
+        <div class="animal-time__clock">{{ hour }}<span class="animal-time__colon">:</span>{{ minute }}</div>
         <template v-if="isGame">
             <div class="animal-time__divider" aria-hidden="true" />
             <div class="animal-time__game-date">

@@ -160,22 +160,26 @@ export function mapScene({ props, points, width, height }: SceneContext): ChartS
                 h('path', {
                     d: path,
                     fill: point?.color ?? '#eae2ce',
-                    'fill-opacity': point ? 0.3 + Math.max(0, Math.min(1, (point.value - low) / (high - low))) * 0.65 : 1,
+                    'fill-opacity': point
+                        ? 0.3 + Math.max(0, Math.min(1, (point.value - low) / (high - low))) * 0.65
+                        : 1,
                     'fill-rule': 'evenodd',
                     stroke: '#fffdf7',
                     'stroke-width': 3,
                     'stroke-linejoin': 'round',
                 }),
                 props.showLabels
-                    ? h('text', { x, y, 'text-anchor': 'middle', class: 'chart-value-label' }, shortLabel(region.name, 8))
+                    ? h(
+                          'text',
+                          { x, y, 'text-anchor': 'middle', class: 'chart-value-label' },
+                          shortLabel(region.name, 8)
+                      )
                     : null,
             ]
         );
         if (point) marks.push({ key: `region-${i}`, point, x, y, node });
         else
-            background.push(
-                h('g', { key: `empty-region-${i}` }, [node, h('title', null, `${region.name}：暂无数据`)])
-            );
+            background.push(h('g', { key: `empty-region-${i}` }, [node, h('title', null, `${region.name}：暂无数据`)]));
     });
     return { background, marks };
 }

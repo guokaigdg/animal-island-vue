@@ -3145,8 +3145,25 @@ NoData Props：`variant`（'default' | 'search' | 'simple'，默认 'default'）
 ### Chart
 
 ```vue
-<Chart type="column" title="一周到访趋势" :categories="['周一','周二','周三']" :series="[{ name: '本周', data: [12, 25, 18] }]" @data-click="onClick" />
-<Chart type="ring" :series="[{ name: '占比', data: [{ name: '果园', value: 38 }, { name: '海岸', value: 27 }] }]" />
+<Chart
+    type="column"
+    title="一周到访趋势"
+    :categories="['周一', '周二', '周三']"
+    :series="[{ name: '本周', data: [12, 25, 18] }]"
+    @data-click="onClick"
+/>
+<Chart
+    type="ring"
+    :series="[
+        {
+            name: '占比',
+            data: [
+                { name: '果园', value: 38 },
+                { name: '海岸', value: 27 },
+            ],
+        },
+    ]"
+/>
 <Chart type="map" :series="series" :regions="regions" showLabels />
 <Chart :series="series" loading />
 <Chart :series="[]" emptyText="尚无访客" />

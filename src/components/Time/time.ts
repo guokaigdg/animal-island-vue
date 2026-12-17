@@ -16,8 +16,18 @@ const WEEKDAYS_ZH_SHORT = ['周日', '周一', '周二', '周三', '周四', '�
 const WEEKDAYS_ZH_MIN = ['日', '一', '二', '三', '四', '五', '六'];
 
 const MONTHS_EN = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
 ];
 const MONTHS_EN_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
