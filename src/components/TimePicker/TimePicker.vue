@@ -428,14 +428,14 @@ const handleBlur = (e: FocusEvent) => {
 
         .animal-time-picker__trigger,
         .animal-time-picker__trigger:hover {
-            background: #ece8dc;
+            background: var(--animal-bg-color-input-disabled);
             box-shadow: none;
             cursor: not-allowed;
         }
 
         .animal-time-picker__value,
         .animal-time-picker__value--placeholder {
-            color: #c4b89e;
+            color: var(--animal-text-color-disabled);
         }
     }
 
@@ -445,7 +445,7 @@ const handleBlur = (e: FocusEvent) => {
         width: 100%;
         align-items: center;
         gap: 8px;
-        background: #fffbe7;
+        background: var(--animal-time-picker-background);
         border-radius: 50px;
         cursor: pointer;
         transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -469,32 +469,32 @@ const handleBlur = (e: FocusEvent) => {
         }
 
         &:hover {
-            box-shadow: 0 3px 0 0 #c4b89e;
+            box-shadow: 0 3px 0 0 var(--animal-text-color-disabled);
         }
 
         &--open {
             box-shadow:
-                0 3px 0 0 #e0b800,
+                0 3px 0 0 var(--animal-focus-border),
                 0 0 0 3px rgba(255, 204, 0, 0.15);
         }
 
         &--error {
-            box-shadow: 0 3px 0 0 #c94444;
+            box-shadow: 0 3px 0 0 var(--animal-error-color-active);
         }
 
         &--warning {
-            box-shadow: 0 3px 0 0 #dba90e;
+            box-shadow: 0 3px 0 0 var(--animal-warning-color-active);
         }
     }
 
     &__value {
         flex: 1;
-        color: #8a7b66;
+        color: var(--animal-text-color-muted);
         font-weight: 500;
         letter-spacing: 0.01em;
 
         &--placeholder {
-            color: #c4b89e;
+            color: var(--animal-input-placeholder);
             font-weight: 400;
         }
     }
@@ -502,7 +502,7 @@ const handleBlur = (e: FocusEvent) => {
     &__clock-icon {
         display: flex;
         align-items: center;
-        color: #a0936e;
+        color: var(--animal-text-color-icon);
     }
 
     &__clear {
@@ -515,7 +515,7 @@ const handleBlur = (e: FocusEvent) => {
         border: none;
         background: transparent;
         border-radius: 50%;
-        color: #c4b89e;
+        color: var(--animal-text-color-disabled);
         font-size: 13px;
         font-weight: 700;
         line-height: 1;
@@ -523,8 +523,8 @@ const handleBlur = (e: FocusEvent) => {
         transition: all 0.15s;
 
         &:hover {
-            color: #725d42;
-            background: rgba(114, 93, 66, 0.1);
+            color: var(--animal-text-color-container);
+            background: var(--animal-bg-hover);
         }
     }
 
@@ -533,10 +533,10 @@ const handleBlur = (e: FocusEvent) => {
         position: absolute;
         width: 248px;
         padding: 14px 14px 14px;
-        background: #fffdf7;
-        border: 1.5px solid #e8dcc8;
+        background: var(--animal-time-picker-popup-bg);
+        border: 1.5px solid var(--animal-border-color-container);
         border-radius: 20px;
-        box-shadow: 0 6px 18px rgba(61, 52, 40, 0.12);
+        box-shadow: var(--animal-shadow-popup);
         z-index: 1000;
         opacity: 0;
         transform: translateY(-6px);
@@ -575,7 +575,7 @@ const handleBlur = (e: FocusEvent) => {
     &__column-title {
         margin-bottom: 6px;
         text-align: center;
-        color: #a09080;
+        color: var(--animal-text-color-placeholder);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 1px;
@@ -602,7 +602,7 @@ const handleBlur = (e: FocusEvent) => {
         background: transparent;
         border-radius: 16px;
         appearance: none;
-        color: #725d42;
+        color: var(--animal-text-color-container);
         font-family: inherit;
         font-size: 13px;
         font-weight: 500;
@@ -610,14 +610,14 @@ const handleBlur = (e: FocusEvent) => {
         transition: all 0.15s;
 
         &:hover {
-            background: #ffd54f;
-            color: #725d42;
+            background: var(--animal-amber-hover);
+            color: var(--animal-text-on-yellow);
         }
 
         &--selected,
         &--selected:hover {
-            background: #ffb400;
-            color: #fff;
+            background: var(--animal-amber-active);
+            color: var(--animal-text-on-accent);
             font-weight: 700;
         }
     }
@@ -629,7 +629,7 @@ const handleBlur = (e: FocusEvent) => {
         gap: 6px;
         margin-top: 10px;
         padding-top: 10px;
-        border-top: 1px solid #f0e8d8;
+        border-top: 1px solid var(--animal-bg-color-secondary);
     }
 
     &__footer-btn {
@@ -637,7 +637,7 @@ const handleBlur = (e: FocusEvent) => {
         border: none;
         background: transparent;
         border-radius: 10px;
-        color: #8a7b66;
+        color: var(--animal-text-color-muted);
         font-family: inherit;
         font-size: 12px;
         font-weight: 700;
@@ -645,17 +645,17 @@ const handleBlur = (e: FocusEvent) => {
         transition: all 0.15s;
 
         &:hover {
-            background: rgba(114, 93, 66, 0.1);
-            color: #725d42;
+            background: var(--animal-bg-hover);
+            color: var(--animal-text-color-container);
         }
     }
 
     &__confirm-btn {
         padding: 6px 16px;
         border: none;
-        background: rgba(114, 93, 66, 0.1);
+        background: var(--animal-bg-hover);
         border-radius: 12px;
-        color: #8a7b66;
+        color: var(--animal-text-color-muted);
         font-family: inherit;
         font-size: 12px;
         font-weight: 700;
@@ -663,8 +663,8 @@ const handleBlur = (e: FocusEvent) => {
         transition: all 0.15s;
 
         &:hover {
-            background: #8a7b66;
-            color: #fff;
+            background: var(--animal-time-picker-confirm-bg);
+            color: var(--animal-text-on-accent);
         }
     }
 }

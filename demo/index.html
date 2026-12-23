@@ -9,7 +9,7 @@
             (function () {
                 try {
                     var saved = localStorage.getItem('animal-island-theme');
-                    if (saved === 'dark' || saved === 'light') {
+                    if (saved === 'dark' || saved === 'light' || saved === 'system') {
                         document.documentElement.dataset.theme = saved;
                     }
                 } catch (e) {}

@@ -1,24 +1,9 @@
 <script setup lang="ts" generic="T extends TableRecord">
 import { computed, ref, useAttrs, isVNode, type CSSProperties, type VNode } from 'vue';
 import Pagination from '../Pagination/Pagination.vue';
-import type { TableColumn, TableRecord, TableRowAttributes } from './types';
+import type { TableColumn, TableRecord, TableRowAttributes, TablePagination } from './types';
 
 const attrs = useAttrs();
-
-// 分页配置类型必须内联声明（不可从 '../Pagination/types' 导入），
-// 否则 dev server（root=demo）下跨文件类型无法解析，运行时 props 声明会丢失字段
-interface TablePaginationConfig {
-    current?: number;
-    defaultCurrent?: number;
-    pageSize?: number;
-    defaultPageSize?: number;
-    showSizeChanger?: boolean;
-    pageSizeOptions?: number[];
-    showQuickJumper?: boolean;
-    showTotal?: boolean;
-    disabled?: boolean;
-    variant?: 'orange' | 'teal';
-}
 
 const props = withDefaults(
     defineProps<{
@@ -33,7 +18,7 @@ const props = withDefaults(
         emptyText?: string;
         scroll?: { x?: number | string; y?: number | string };
         /** 分页配置；传入对象开启客户端分页，false 或缺省不分页（total 由 Table 内部按数据量计算，无需传入） */
-        pagination?: false | TablePaginationConfig;
+        pagination?: false | TablePagination;
         /** 额外的 class（React 端为 className，作用于 <table> 元素） */
         className?: string;
         /** 透传到最外层滚动容器的内联样式 */
@@ -102,7 +87,7 @@ const wrapperClass = computed(() =>
 // ---------- 客户端分页 ----------
 // pagination.current / pagination.pageSize 受控时优先，否则走内部状态（初值取 default*）
 const paginated = computed(() => props.pagination !== false && props.pagination !== undefined);
-const paginationConfig = computed<TablePaginationConfig>(() => (props.pagination ? props.pagination : {}));
+const paginationConfig = computed<TablePagination>(() => (props.pagination ? props.pagination : {}));
 const innerPage = ref(props.pagination ? (props.pagination.defaultCurrent ?? 1) : 1);
 const innerPageSize = ref(props.pagination ? (props.pagination.defaultPageSize ?? 10) : 10);
 const pageSize = computed(() =>
@@ -232,7 +217,7 @@ function handlePaginationChange(page: number, size: number) {
 .animal-table-wrapper {
     position: relative;
     width: 100%;
-    background: rgb(247, 243, 223);
+    background: var(--animal-table-background);
     border-radius: 20px;
     padding: 6px;
     box-sizing: border-box;
@@ -256,7 +241,7 @@ function handlePaginationChange(page: number, size: number) {
     }
 
     &__head {
-        background: rgb(247, 243, 223);
+        background: var(--animal-table-background);
     }
 
     &__head-row {
@@ -267,14 +252,14 @@ function handlePaginationChange(page: number, size: number) {
         padding: 16px 20px;
         font-size: @font-size-base;
         font-weight: 700;
-        color: #725d42;
+        color: var(--animal-table-color);
         white-space: nowrap;
         letter-spacing: 0.02em;
         background: transparent;
     }
 
     &__body {
-        background: rgb(247, 243, 223);
+        background: var(--animal-table-background);
     }
 
     &__empty-cell {
@@ -287,7 +272,7 @@ function handlePaginationChange(page: number, size: number) {
         flex-direction: column;
         align-items: center;
         gap: 16px;
-        color: #9f927d;
+        color: var(--animal-text-color-secondary);
         font-size: @font-size-base;
     }
 
@@ -299,12 +284,11 @@ function handlePaginationChange(page: number, size: number) {
         position: relative;
 
         &--striped {
-            background: rgba(248, 248, 240, 0.6);
+            background: color-mix(in srgb, var(--animal-bg-color) 60%, transparent);
         }
 
-        // hover 背景为纯色浅青，深棕文字无需换色即可读，避免字色切换闪烁（同 React）
         &:hover {
-            background-color: #d6f0ea;
+            background-color: var(--animal-table-row-hover);
             border-radius: 30px;
         }
     }
@@ -319,8 +303,8 @@ function handlePaginationChange(page: number, size: number) {
         height: 1px;
         background: repeating-linear-gradient(
             90deg,
-            rgb(240, 232, 216) 0,
-            rgb(240, 232, 216) 6px,
+            var(--animal-bg-color-secondary) 0,
+            var(--animal-bg-color-secondary) 6px,
             transparent 6px,
             transparent 12px
         );
@@ -338,7 +322,7 @@ function handlePaginationChange(page: number, size: number) {
         padding: 14px 20px;
         font-size: @font-size-base;
         font-weight: 500;
-        color: #725d42;
+        color: var(--animal-table-color);
         line-height: 1.6;
         transition: all 0.25s @motion-ease;
     }
@@ -355,7 +339,7 @@ function handlePaginationChange(page: number, size: number) {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(247, 243, 223, 0.8);
+        background: color-mix(in srgb, var(--animal-table-background) 80%, transparent);
         backdrop-filter: blur(2px);
     }
 

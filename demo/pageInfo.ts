@@ -1,4 +1,8 @@
 export const PAGE_INFO: Record<string, { title: string; desc: string }> = {
+    theme: {
+        title: 'Theme 主题',
+        desc: '切换全站外观，或用 ConfigProvider 为单个区域设置配色。弹窗也会沿用所在区域的主题。',
+    },
     title: {
         title: 'Title 标题',
         desc: '装饰性标题组件 — ribbon 飘带风格，三种尺寸，13 种配色，适用于游戏化页面、活动 Banner 与场景分组',
@@ -17,7 +21,7 @@ export const PAGE_INFO: Record<string, { title: string; desc: string }> = {
     },
     card: {
         title: 'Card 卡片',
-        desc: '卡片容器组件 — 支持 default / title 两种类型，13 种背景颜色',
+        desc: '卡片容器组件 — 支持 default / dashed 两种类型，13 种背景颜色',
     },
     collapse: {
         title: 'Collapse 折叠面板',

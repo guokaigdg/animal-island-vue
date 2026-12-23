@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Light, dark and system themes, scoped `ConfigProvider`, `useTheme()` and typed customization with OKLCH color scales.
+- A standalone `animal-island-vue/theme` entry for Node.js and SSR.
+- Theme previews and a three-way appearance switch in the documentation site.
+
+### Changed
+
+- Component colors follow the active theme. The original appearance remains the default light theme.
+- The Table declaration now references the exported `TablePagination` type.
+
 ## [2.0.0] - 2026-11-13
 
 ### Removed

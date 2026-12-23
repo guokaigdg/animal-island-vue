@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useThemeScope } from '../../theme/context';
 import { ref, watch, onUnmounted, nextTick, computed, useSlots } from 'vue';
 import Cursor from '../Cursor/Cursor.vue';
 import type { DrawerProps } from './types';
@@ -50,6 +51,7 @@ function getFocusable(root: HTMLElement): HTMLElement[] {
 watch(
     () => props.open,
     (open) => {
+        if (typeof document === 'undefined') return;
         if (open) {
             previouslyFocused.value = (document.activeElement as HTMLElement) ?? null;
             const id = window.setTimeout(() => {
@@ -129,6 +131,7 @@ const pendingCleanup = ref<(() => void) | null>(null);
 watch(
     () => [props.open, props.pushBackground] as const,
     ([open, push]) => {
+        if (typeof window === 'undefined') return;
         if (!push) {
             pendingCleanup.value?.();
             pendingCleanup.value = null;
@@ -256,11 +259,13 @@ const panelClass = computed(() => {
 
 const idBase = `animal-drawer-${Math.random().toString(36).slice(2, 10)}`;
 const titleId = `${idBase}-title`;
+
+const themeScope = useThemeScope();
 </script>
 
 <template>
     <Teleport to="body">
-        <div data-animal-drawer-portal>
+        <div data-animal-drawer-portal v-bind="themeScope">
             <Cursor>
                 <div
                     class="animal-drawer__mask"
@@ -312,7 +317,7 @@ const titleId = `${idBase}-title`;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.18);
+    background: var(--animal-drawer-mask);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.36s ease;
@@ -335,8 +340,8 @@ const titleId = `${idBase}-title`;
     z-index: 1001;
     display: flex;
     flex-direction: column;
-    background: rgb(247, 243, 223);
-    color: rgb(128, 115, 89);
+    background: var(--animal-drawer-background);
+    color: var(--animal-text-color-overlay);
     font-family: Nunito, 'Noto Sans SC', sans-serif;
     overflow: hidden;
     transition: transform 0.36s cubic-bezier(0.2, 0, 0.2, 1);
@@ -347,7 +352,7 @@ const titleId = `${idBase}-title`;
         height: 100vh;
         max-width: calc(100vw - 32px);
         border-radius: 20px 0 0 20px;
-        box-shadow: -12px 0 32px rgba(61, 52, 40, 0.18);
+        box-shadow: -12px 0 32px var(--animal-shadow-color-overlay);
         transform: translateX(100%);
     }
 
@@ -357,7 +362,7 @@ const titleId = `${idBase}-title`;
         height: 100vh;
         max-width: calc(100vw - 32px);
         border-radius: 0 20px 20px 0;
-        box-shadow: 12px 0 32px rgba(61, 52, 40, 0.18);
+        box-shadow: 12px 0 32px var(--animal-shadow-color-overlay);
         transform: translateX(-100%);
     }
 
@@ -367,7 +372,7 @@ const titleId = `${idBase}-title`;
         right: 0;
         max-height: calc(100vh - 32px);
         border-radius: 0 0 20px 20px;
-        box-shadow: 0 12px 32px rgba(61, 52, 40, 0.18);
+        box-shadow: 0 12px 32px var(--animal-shadow-color-overlay);
         transform: translateY(-100%);
     }
 
@@ -377,7 +382,7 @@ const titleId = `${idBase}-title`;
         right: 0;
         max-height: calc(100vh - 32px);
         border-radius: 20px 20px 0 0;
-        box-shadow: 0 -12px 32px rgba(61, 52, 40, 0.18);
+        box-shadow: 0 -12px 32px var(--animal-shadow-color-overlay);
         transform: translateY(100%);
     }
 
@@ -398,7 +403,7 @@ const titleId = `${idBase}-title`;
 .animal-drawer__title {
     font-size: 28px;
     font-weight: 700;
-    color: rgba(114, 93, 66, 1);
+    color: var(--animal-text-color-container);
 }
 
 .animal-drawer__close {
@@ -411,14 +416,14 @@ const titleId = `${idBase}-title`;
     background: transparent;
     font-size: 22px;
     line-height: 1;
-    color: rgba(114, 93, 66, 0.6);
+    color: var(--animal-drawer-close-color);
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.2s;
 
     &:hover {
-        background: rgba(114, 93, 66, 0.1);
-        color: rgba(114, 93, 66, 1);
+        background: var(--animal-bg-hover);
+        color: var(--animal-text-color-container);
     }
 }
 
@@ -429,7 +434,7 @@ const titleId = `${idBase}-title`;
     font-size: 20px;
     font-weight: 600;
     line-height: 1.6;
-    color: #8a7b66;
+    color: var(--animal-drawer-color);
     // 内容区恢复可选中：外壳禁选是为了压掉聚焦时的误选中，正文仍需支持拖选复制
     user-select: text;
 }

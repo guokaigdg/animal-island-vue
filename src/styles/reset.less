@@ -8,7 +8,9 @@
     box-sizing: border-box;
 }
 
-[class^='animal-'],
+// The theme scope should pass through the host's typography. Keep the
+// selector's original specificity so component styles still take precedence.
+[class^='animal-']:not(:where(.animal-config-provider)),
 .animal-root {
     font-family: var(--animal-font-family);
     color: var(--animal-text-color);

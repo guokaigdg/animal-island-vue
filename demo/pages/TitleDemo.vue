@@ -28,10 +28,10 @@ function acBox(bg: string, dot1: string, dot2: string, border: string): CSSPrope
         padding: '40px',
         background: `radial-gradient(circle, ${dot1} 1.5px, transparent 1.5px),
             radial-gradient(circle, ${dot2} 1px, transparent 1px),
-            ${bg}`,
+            color-mix(in srgb, ${bg}, var(--animal-bg-color) var(--animal-pattern-tint))`,
         backgroundSize: '28px 28px, 14px 14px, auto',
         backgroundPosition: '0 0, 7px 7px, 0 0',
-        border: `1.5px solid ${border}`,
+        border: `1.5px solid color-mix(in srgb, ${border}, var(--animal-border-color-container) var(--animal-pattern-tint))`,
     } as CSSProperties;
 }
 

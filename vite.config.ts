@@ -57,7 +57,7 @@ function emitStyleDtsPlugin(): Plugin {
 //   - 默认 (mode=es)  : ES 产物 + preserveModules，每个 .vue/.css 独立
 //                       chunk，配合 package.json 的 sideEffects 实现下游
 //                       JS + CSS 的真正按需加载。
-//   - mode=cjs        : 单 bundle CJS 产物，并把所有样式聚合为
+//   - mode=cjs        : CJS 产物，并把所有样式聚合为
 //                       dist/index.css，保留向后兼容的
 //                       `import 'animal-island-vue/style'` 用法。
 // ============================================================
@@ -98,9 +98,13 @@ export default defineConfig(({ mode }) => {
             emptyOutDir: !isCjs,
             cssCodeSplit: !isCjs,
             lib: {
-                entry: resolve(__dirname, 'src/index.ts'),
+                // Keep direct server-side imports of the theme free of SVG dependencies.
+                entry: {
+                    index: resolve(__dirname, 'src/index.ts'),
+                    theme: resolve(__dirname, 'src/theme/index.ts'),
+                },
                 formats: isCjs ? ['cjs'] : ['es'],
-                fileName: () => (isCjs ? 'cjs/index.cjs' : 'es/index.js'),
+                fileName: (_format, entry) => (isCjs ? `cjs/${entry}.cjs` : `es/${entry}.js`),
             },
             rollupOptions: {
                 // naive-icons-vue 始终留成外部依赖：图标集升级只需升 npm 依赖，
@@ -115,6 +119,7 @@ export default defineConfig(({ mode }) => {
                 },
                 output: isCjs
                     ? {
+                          chunkFileNames: 'cjs/shared-[hash].cjs',
                           globals: { vue: 'Vue' },
                           // CJS 走聚合：所有样式合到 dist/index.css
                           assetFileNames: (assetInfo) => {

@@ -313,9 +313,9 @@ function renderChildren(): VNode | VNode[] | null {
 <style lang="less" scoped>
 @import '@/styles/variables.less';
 
-@label-color: rgba(0, 0, 0, 0.85);
-@required-color: @error-color;
-@help-color: rgba(0, 0, 0, 0.45);
+@label-color: var(--animal-form-label);
+@required-color: var(--animal-error-color-text);
+@help-color: var(--animal-form-help);
 @help-font-size: 12px;
 @label-line-height: 1.6;
 
@@ -373,38 +373,38 @@ function renderChildren(): VNode | VNode[] | null {
         margin-top: 4px;
 
         &--error {
-            color: @error-color;
+            color: var(--animal-error-color-text);
         }
     }
 
     &__feedback-icon {
         display: inline-block;
         margin-right: 4px;
-        color: @error-color;
+        color: var(--animal-error-color-text);
         font-size: 12px;
     }
 
     &--has-error {
         .island-form-item__explain {
-            color: @error-color;
+            color: var(--animal-error-color-text);
         }
     }
 
     &--has-warning {
         .island-form-item__explain {
-            color: @warning-color;
+            color: var(--animal-warning-color-text);
         }
     }
 
     &--has-success {
         .island-form-item__explain {
-            color: @success-color;
+            color: var(--animal-success-color-text);
         }
     }
 
     &--is-validating {
         .island-form-item__explain {
-            color: #1677ff;
+            color: var(--animal-form-validating);
         }
     }
 }

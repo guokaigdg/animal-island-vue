@@ -90,8 +90,8 @@ export default defineComponent({
     justify-content: center;
     flex-shrink: 0;
     border-radius: 999px;
-    background: @primary-color-bg;
-    color: @primary-color;
+    background: var(--animal-avatar-background);
+    color: var(--animal-avatar-color);
     font-weight: 600;
     border: 2px solid @bg-color;
     font-size: 14px;

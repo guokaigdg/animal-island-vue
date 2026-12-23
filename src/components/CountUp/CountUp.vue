@@ -332,7 +332,7 @@ const rollChars = computed(() =>
     gap: @spacing-sm;
     box-sizing: border-box;
     width: fit-content;
-    color: @warm-color;
+    color: var(--animal-count-up-color);
     font-family: @font-family;
     font-weight: 700;
     border-radius: 20px;
@@ -342,14 +342,14 @@ const rollChars = computed(() =>
 // ---------- 外壳（与 Countdown 同款两套皮肤） ----------
 .animal-count-up--default {
     padding: 12px 18px;
-    background: @bg-color;
+    background: var(--animal-count-up-background);
     box-shadow: @shadow-sm;
 }
 
 .animal-count-up--island {
     padding: 13px 20px;
-    background: rgb(247, 243, 223);
-    border: 2px dashed #d4c4a8;
+    background: var(--animal-bg-container);
+    border: 2px dashed var(--animal-border-color-strong);
 }
 
 .animal-count-up__plate-wrap {
@@ -364,12 +364,12 @@ const rollChars = computed(() =>
     box-sizing: border-box;
     padding: 3px 8px;
     // 与 Countdown / Time 同款渐变底；边框由 --bordered 控制，默认无
-    background: linear-gradient(180deg, #fff 0%, #f8f8f0 100%);
+    background: linear-gradient(180deg, var(--animal-bg-panel), var(--animal-bg-color));
     border-radius: 12px;
 }
 
 .animal-count-up--island .animal-count-up__plate {
-    background: linear-gradient(180deg, #fffdf4 0%, #f8f8f0 100%);
+    background: linear-gradient(180deg, var(--animal-bg-island), var(--animal-bg-color));
 }
 
 .animal-count-up--bordered .animal-count-up__plate {
@@ -377,11 +377,11 @@ const rollChars = computed(() =>
 }
 
 .animal-count-up--bordered.animal-count-up--island .animal-count-up__plate {
-    border-color: #d4c4a8;
+    border-color: var(--animal-border-color-strong);
 }
 
 .animal-count-up__number {
-    color: #8b7355;
+    color: var(--animal-text-color-digit);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
@@ -432,7 +432,7 @@ const rollChars = computed(() =>
 
 // 前后缀（如 ¥ / 分）：比数字小一档，弱化成单位而不是主角
 .animal-count-up__affix {
-    color: @shadow-soft-strong;
+    color: var(--animal-count-up-affix-color);
     font-weight: 800;
     font-size: 0.62em;
     line-height: 1.2;
@@ -564,14 +564,14 @@ const rollChars = computed(() =>
 .animal-count-up__badge {
     display: inline-block;
     padding: 2px 10px;
-    color: @warm-color-soft;
+    color: var(--animal-text-on-yellow);
     font-weight: 800;
     font-size: 13px;
     letter-spacing: 0.04em;
     line-height: 1.4;
     white-space: nowrap;
     background: linear-gradient(180deg, #ffe08a 0%, #f7cd67 100%);
-    border: 1.5px solid #e0b800;
+    border: 1.5px solid var(--animal-focus-border);
     border-radius: 50px;
     box-shadow: 0 2px 6px rgba(61, 52, 40, 0.18);
     animation: animal-countup-badge 0.5s @motion-ease both;

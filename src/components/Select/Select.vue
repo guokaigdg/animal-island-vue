@@ -389,43 +389,43 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
         align-items: center;
         justify-content: space-between;
         padding: @spacing-sm 13px;
-        background: #fff;
-        border: 2px solid #e8dcc8;
+        background: var(--animal-select-background);
+        border: 2px solid var(--animal-border-color-container);
         border-radius: 12px;
         cursor: pointer;
         transition: all 0.2s;
 
         &:hover {
-            border-color: #d4c4a8;
-            background: #fffdf7;
+            border-color: var(--animal-border-color-strong);
+            background: var(--animal-bg-popup);
         }
 
         // React .trigger.open：展开期间 hover 保持纯白，避免底色闪动
         &--open,
         &--open:hover {
-            background: #fff;
+            background: var(--animal-select-background);
             border-radius: 12px;
         }
 
         &--disabled {
             opacity: 0.5;
             cursor: not-allowed;
-            background: #f5f5f0;
+            background: var(--animal-bg-select-disabled);
 
             &:hover {
-                background: #f5f5f0 !important;
-                border-color: #e8dcc8 !important;
+                background: var(--animal-bg-select-disabled) !important;
+                border-color: var(--animal-border-color-container) !important;
             }
         }
     }
 
     &__value {
         font-size: @font-size-base;
-        color: #725d42;
+        color: var(--animal-select-color);
         font-weight: 600;
 
         &--placeholder {
-            color: #a09080;
+            color: var(--animal-text-color-placeholder);
             font-weight: 400;
         }
     }
@@ -438,13 +438,13 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
         font-family: inherit;
         font-size: 14px;
         font-weight: 600;
-        color: #725d42;
+        color: var(--animal-select-color);
         background: transparent;
         border: none;
         outline: none;
 
         &::placeholder {
-            color: #a09080;
+            color: var(--animal-text-color-placeholder);
             font-weight: 400;
         }
 
@@ -470,12 +470,12 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
         transition: all @motion-duration-fast @motion-ease;
 
         &:hover {
-            color: #725d42;
-            background: rgba(114, 93, 66, 0.1);
+            color: var(--animal-select-color);
+            background: var(--animal-bg-hover);
         }
 
         &:focus-visible {
-            outline: 2px solid @primary-color;
+            outline: 2px solid var(--animal-focus-primary);
             outline-offset: 1px;
         }
     }
@@ -484,7 +484,7 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
         padding: 10px 14px;
         font-size: 14px;
         font-weight: 500;
-        color: #a09080;
+        color: var(--animal-text-color-placeholder);
         text-align: center;
         white-space: nowrap;
     }
@@ -492,7 +492,7 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
     &__arrow {
         display: flex;
         align-items: center;
-        color: #a09080;
+        color: var(--animal-text-color-placeholder);
         transition: transform 0.2s;
 
         &--open {
@@ -502,7 +502,7 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
     }
 
     &__dropdown {
-        background: #ffeea0;
+        background: var(--animal-select-dropdown-bg);
         border-radius: 28px;
         padding: @spacing-md 0;
         z-index: 100;
@@ -519,7 +519,7 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
         padding: 10px 30px 10px 14px;
         font-size: @font-size-base;
         font-weight: 500;
-        color: #725d42;
+        color: var(--animal-select-color);
         cursor: pointer;
         white-space: nowrap;
 
@@ -562,7 +562,7 @@ const showClear = computed(() => props.allowClear && Boolean(props.modelValue) &
         transform: translateY(-50%);
         height: 14px;
         margin: 0 20px;
-        background: #ffcc00;
+        background: var(--animal-bg-highlight);
         border-radius: 7px;
         z-index: -1;
         opacity: 0.3;

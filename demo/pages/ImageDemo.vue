@@ -115,24 +115,29 @@ const code = `import { Image } from 'animal-island-vue';
 
             <!-- 相框类型 -->
             <div :style="labelStyle">
-                相框类型（variant）— <code style="color: #a09080">default</code> 卡片大阴影+大圆角（默认），
-                <code style="color: #a09080">bordered</code> 柔和阴影+小圆角（原样式）
+                相框类型（variant）—
+                <code style="color: var(--animal-text-color-placeholder)">default</code> 卡片大阴影+大圆角（默认），
+                <code style="color: var(--animal-text-color-placeholder)">bordered</code> 柔和阴影+小圆角（原样式）
             </div>
             <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
                 <div style="text-align: center">
                     <Image :src="pick(1)" alt="默认类型" :width="330" :height="200" variant="default" lazy />
-                    <div style="font-size: 12px; color: #a0936e; margin-top: 6px">default（默认）</div>
+                    <div style="font-size: 12px; color: var(--animal-text-color-icon); margin-top: 6px">
+                        default（默认）
+                    </div>
                 </div>
                 <div style="text-align: center">
                     <Image :src="pick(2)" alt="边框类型" :width="330" :height="200" variant="bordered" lazy />
-                    <div style="font-size: 12px; color: #a0936e; margin-top: 6px">bordered（边框）</div>
+                    <div style="font-size: 12px; color: var(--animal-text-color-icon); margin-top: 6px">
+                        bordered（边框）
+                    </div>
                 </div>
             </div>
 
             <!-- 邮票类型 -->
             <div :style="labelStyle">
                 邮票类型（variant=&quot;stamp&quot;）— 四周齿孔 + 暖白底纸 + 半色调网点；可选
-                <code style="color: #a09080">stampYear</code> 在右上角印发行年份
+                <code style="color: var(--animal-text-color-placeholder)">stampYear</code> 在右上角印发行年份
             </div>
             <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
                 <div style="text-align: center">
@@ -145,11 +150,13 @@ const code = `import { Image } from 'animal-island-vue';
                         stamp-year="2026"
                         lazy
                     />
-                    <div style="font-size: 12px; color: #a0936e; margin-top: 6px">带年份</div>
+                    <div style="font-size: 12px; color: var(--animal-text-color-icon); margin-top: 6px">带年份</div>
                 </div>
                 <div style="text-align: center">
                     <Image :src="pick(2)" alt="纯邮票边框" :width="210" :height="154" variant="stamp" lazy />
-                    <div style="font-size: 12px; color: #a0936e; margin-top: 6px">仅齿孔边框（无文字）</div>
+                    <div style="font-size: 12px; color: var(--animal-text-color-icon); margin-top: 6px">
+                        仅齿孔边框（无文字）
+                    </div>
                 </div>
             </div>
 
@@ -173,7 +180,9 @@ const code = `import { Image } from 'animal-island-vue';
                         variant="bordered"
                         lazy
                     />
-                    <div style="font-size: 12px; color: #a0936e; margin-top: 6px">{{ c.label }}</div>
+                    <div style="font-size: 12px; color: var(--animal-text-color-icon); margin-top: 6px">
+                        {{ c.label }}
+                    </div>
                 </div>
             </div>
 

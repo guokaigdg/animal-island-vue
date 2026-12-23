@@ -128,7 +128,7 @@ const handleKeyDown = (e: KeyboardEvent): void => {
     }
 
     &:focus-visible {
-        outline: 2px solid #ffcc00;
+        outline: 2px solid var(--animal-back-top-focus);
         outline-offset: 4px;
         border-radius: 50%;
     }

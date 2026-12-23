@@ -108,6 +108,7 @@ const cssCode = `.my-time {
     --animal-text-color: #fffdf4;
     --animal-text-color-disabled: #e0bd75;
     --animal-primary-color: #ffd166;
+    --animal-time-weekday-color: var(--animal-primary-color);
     --animal-primary-color-bg: #3d2a17;
     --animal-font-family: 'Noto Sans SC', 'Nunito', sans-serif;
     --animal-font-size-sm: 15px;

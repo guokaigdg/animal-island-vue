@@ -106,6 +106,38 @@ const open = ref(false);
 </template>
 ```
 
+## 暗色模式和局部主题
+
+组件库默认使用浅色。在 `html` 上设置 `data-theme="dark"` 即可启用深色，设置 `data-theme="system"` 则跟随系统。两个主题都包含在现有样式入口中。
+
+```vue
+<script setup lang="ts">
+import { Card, ConfigProvider, useTheme } from 'animal-island-vue';
+import 'animal-island-vue/style';
+
+const { mode, setMode } = useTheme({ storageKey: 'animal-island-theme' });
+</script>
+
+<template>
+    <button
+        v-for="choice in ['light', 'dark', 'system'] as const"
+        :key="choice"
+        :aria-pressed="mode === choice"
+        @click="setMode(choice)"
+    >
+        {{ choice }}
+    </button>
+    <Card>{{ mode }}</Card>
+    <ConfigProvider mode="dark" :theme="{ token: { colorPrimary: '#75cab6' } }">
+        <Card>Night Island</Card>
+    </ConfigProvider>
+</template>
+```
+
+`useTheme()` 控制最近的主题区域。没有上层 Provider 时，它控制整个文档。只有传入 `storageKey` 时才会读写本地偏好。详见 [ConfigProvider 主题指南](./components/ConfigProvider.md)。
+
+在 Node.js 里直接使用主题功能时，从 `animal-island-vue/theme` 导入 `createTheme`、`ConfigProvider` 和 `useTheme`。该入口支持 ESM 和 CommonJS，不会加载 SVG 资源。
+
 <h2>
     <img src="./img/icons/copy.svg" width="18" alt="" />
     文档

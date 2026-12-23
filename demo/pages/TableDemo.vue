@@ -75,9 +75,9 @@ function hobbyStyle(hobby: string) {
     const s = tagStyles[hobby] ?? { bg: '#e0f8f5', color: '#19c8b9' };
     return {
         padding: '4px 12px',
-        background: s.bg,
+        background: `color-mix(in srgb, ${s.bg}, var(--animal-bg-color) var(--animal-pattern-tint))`,
         borderRadius: '20px',
-        color: s.color,
+        color: `color-mix(in srgb, ${s.color}, var(--animal-text-color) var(--animal-pattern-text-tint))`,
         fontWeight: 600,
         fontSize: '12px',
     };

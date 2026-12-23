@@ -148,12 +148,13 @@ const features = [
     {
         icon: paintbrushUrl,
         title: '主题定制',
-        desc: '基于 Less 变量 + CSS 自定义属性，40+ 设计令牌运行时换肤无需重新构建',
+        desc: '支持浅色、深色和跟随系统，可为单个区域定制品牌色',
     },
     { icon: giftUrl, title: '开箱即用', desc: 'ESM + CJS 双格式输出，TypeScript 类型声明完整' },
 ];
 
 const components = [
+    { key: 'theme', name: 'Theme', desc: '外观切换、局部主题、品牌色' },
     { key: 'button', name: 'Button', desc: '5 种类型、3 种尺寸、加载/危险/幽灵模式' },
     { key: 'input', name: 'Input', desc: '前后缀、一键清空、校验状态' },
     { key: 'switch', name: 'Switch', desc: '受控/非受控、自定义文案、加载状态' },
@@ -162,7 +163,7 @@ const components = [
     { key: 'tabs', name: 'Tabs', desc: '标签页组件，支持受控/非受控模式' },
     { key: 'modal', name: 'Modal', desc: 'SVG 有机形状弹窗、支持异形 game 变体、ESC 关闭' },
     { key: 'typewriter', name: 'Typewriter', desc: '逐字打字机效果，支持多行与富内容' },
-    { key: 'card', name: 'Card', desc: '默认/标题两种卡片风格' },
+    { key: 'card', name: 'Card', desc: '默认/虚线两种卡片风格' },
     { key: 'collapse', name: 'Collapse', desc: 'FAQ 折叠面板、平滑展开动画' },
     { key: 'divider-comp', name: 'Divider', desc: '装饰性水平分割线' },
     { key: 'footer', name: 'Footer', desc: '页脚版权栏，© 年份 文案' },
@@ -179,7 +180,14 @@ const components = [
 
 const installCode = `// 使用 npm 安装\nnpm install animal-island-vue`;
 const usageCode = `// 1. 引入组件\nimport { Button, Modal, Switch } from 'animal-island-vue';\nimport 'animal-island-vue/style';\n\n<template>\n    <Button>开始</Button>\n</template>`;
-const themeCode = `/* 覆盖 CSS 自定义属性即可换肤 */\n:root {\n    --animal-primary-color: #19c8b9;\n    --animal-text-color: #827157;\n    --animal-font-family: 'Noto Sans SC', sans-serif;\n    --animal-border-radius-base: 18px;\n    /* ... 40+ 设计令牌 */\n}`;
+const themeCode = `import { ConfigProvider, Card } from 'animal-island-vue'
+import 'animal-island-vue/style'
+
+<template>
+    <ConfigProvider mode="system">
+        <Card>跟随系统外观</Card>
+    </ConfigProvider>
+</template>`;
 
 // React 版自定义代码块的精确像素：13px / lh 1.8 / 20px 28px padding / 20px radius
 type Seg = { text: string; color?: string };
@@ -300,7 +308,7 @@ function highlight(code: string): Seg[][] {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                 <path
                     d="M12 5v14M5 12l7 7 7-7"
-                    stroke="#FFF9E6"
+                    stroke="currentColor"
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -359,7 +367,7 @@ function highlight(code: string): Seg[][] {
         <!-- Theme -->
         <div class="section" :style="{ padding: isMobile ? '32px 16px' : '48px 40px' }">
             <div class="section-title">主题定制</div>
-            <div class="section-desc">通过覆盖 CSS 自定义属性实现运行时换肤，无需重新构建</div>
+            <div class="section-desc">通过 ConfigProvider 设置区域外观，或在 html 上用 data-theme 切换全站主题</div>
             <pre
                 class="code-box"
             ><template v-for="(line, li) in highlight(themeCode)" :key="li"><span v-for="(seg, si) in line" :key="si" :style="seg.color ? { color: seg.color } : undefined">{{ seg.text }}</span><br v-if="li < highlight(themeCode).length - 1" /></template></pre>
@@ -459,8 +467,8 @@ function highlight(code: string): Seg[][] {
     font-weight: 600;
     padding: 2px 10px;
     border-radius: 10px;
-    background: #e6f9f6;
-    color: #19c8b9;
+    background: var(--animal-primary-color-bg);
+    color: var(--animal-primary-color-text);
     margin-left: 8px;
     vertical-align: middle;
     text-shadow: none;
@@ -488,7 +496,7 @@ function highlight(code: string): Seg[][] {
     gap: 4px;
     cursor: pointer;
     transition: opacity 0.3s ease;
-    color: #fff9e6;
+    color: var(--demo-scroll-hint);
     font-size: 12px;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     z-index: 1;
@@ -536,12 +544,12 @@ function highlight(code: string): Seg[][] {
 .comp-name {
     font-size: 15px;
     font-weight: 700;
-    color: #725d42;
+    color: var(--animal-text-color-container);
     margin-bottom: 4px;
 }
 .comp-desc {
     font-size: 12px;
-    color: #7c5734;
+    color: var(--demo-card-desc);
     line-height: 1.5;
 }
 

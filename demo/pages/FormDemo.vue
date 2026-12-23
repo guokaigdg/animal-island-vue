@@ -241,7 +241,9 @@ const [form] = useForm();
                 maxWidth: '360px',
             }"
         >
-            <div :style="{ fontSize: '12px', color: '#a08060', marginBottom: '4px' }">layout="horizontal"</div>
+            <div :style="{ fontSize: '12px', color: 'var(--demo-tag-text)', marginBottom: '4px' }">
+                layout="horizontal"
+            </div>
             <Form
                 layout="horizontal"
                 :style="{ maxWidth: '300px' }"
@@ -258,7 +260,14 @@ const [form] = useForm();
                 </FormItem>
             </Form>
 
-            <div :style="{ fontSize: '12px', color: '#a08060', marginTop: '12px', marginBottom: '4px' }">
+            <div
+                :style="{
+                    fontSize: '12px',
+                    color: 'var(--demo-tag-text)',
+                    marginTop: '12px',
+                    marginBottom: '4px',
+                }"
+            >
                 layout="vertical"
             </div>
             <Form layout="vertical" :style="{ maxWidth: '300px' }" :initial-values="{ b: '' }">
@@ -267,7 +276,14 @@ const [form] = useForm();
                 </FormItem>
             </Form>
 
-            <div :style="{ fontSize: '12px', color: '#a08060', marginTop: '12px', marginBottom: '4px' }">
+            <div
+                :style="{
+                    fontSize: '12px',
+                    color: 'var(--demo-tag-text)',
+                    marginTop: '12px',
+                    marginBottom: '4px',
+                }"
+            >
                 layout="inline"
             </div>
             <Form layout="inline" :style="{ maxWidth: '300px' }" :initial-values="{ c: '' }">
@@ -318,11 +334,11 @@ const [form] = useForm();
                 :style="{
                     marginTop: '8px',
                     padding: '6px 10px',
-                    background: '#fffbe6',
-                    border: '1px solid #ffe58f',
+                    background: 'var(--demo-warning-bg)',
+                    border: '1px solid var(--demo-warning-border)',
                     borderRadius: '6px',
                     fontSize: '12px',
-                    color: '#874d00',
+                    color: 'var(--demo-warning-text)',
                 }"
             >
                 {{ instanceResult }}
@@ -361,7 +377,7 @@ const [form] = useForm();
                 :style="{
                     marginTop: '8px',
                     fontSize: '12px',
-                    color: '#5b8def',
+                    color: 'var(--demo-value-label)',
                     fontFamily: 'monospace',
                 }"
             >

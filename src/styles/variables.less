@@ -1,157 +1,61 @@
-// ============================================
-// animal-island-vue Design Tokens (Less Variables)
-// Inspired by natural & pastoral aesthetics
-// ============================================
-
-// ---------- Color Palette ----------
-@primary-color: #19c8b9;
-@primary-color-hover: #3dd4c6;
-@primary-color-active: #50b9ab;
-@primary-color-bg: #e6f9f6;
-
-@success-color: #6fba2c;
-@success-color-hover: #85cc45;
-@success-color-active: #5a9e1e;
-
-@warning-color: #f5c31c;
-@warning-color-hover: #f7d04a;
-@warning-color-active: #dba90e;
-
-@error-color: #e05a5a;
-@error-color-hover: #e87878;
-@error-color-active: #c94444;
-
-// ---------- Neutral ----------
-@text-color: #794f27;
-@text-color-secondary: #9f927d;
-@text-color-disabled: #c4b89e;
-
-@focus-yellow: @warning-color;
-
-@border-color: #aaa69d;
-@border-color-hover: #827157;
-@border-color-light: #e8e2d6;
-@shadow-color-light: rgba(61, 52, 40, 0.08);
-
-@bg-color: #f8f8f0;
-@bg-color-secondary: #f0e8d8;
-@bg-color-secondary-active: darken(@bg-color-secondary, 5%);
-@bg-color-disabled: #f0ece2;
-@bg-color-input: #fffbe7;
-
-// Semantic extras for theming
-@bg-elevated: #fffdf5;
-@text-on-error: #fff;
-@overlay: rgba(0, 0, 0, 0.35);
-
-// Cream / warm-brown extras
-@cream-color: #f8f8f0;
-@warm-color: #794f27;
-@warm-color-soft: #725d42;
-@shadow-warm: #bdaea0;
-@shadow-soft: #d4c9b4;
-@shadow-soft-hover: #c4b89e;
-@shadow-soft-strong: #a89878;
-
-// ============================================
-// Theme Seeds — design intent origins
-// --------------------------------------------
-// A handful of seed colors capture the design
-// intent. The dark palette below is DERIVED from
-// them: edit a seed and the whole dark theme is
-// re-computed (same idea as antd's darkAlgorithm).
-// The curated light palette above stays untouched.
-// ============================================
-@seed-primary: #19c8b9;
-@seed-success: #6fba2c;
-@seed-warning: #f5c31c;
-@seed-error: #e05a5a;
-@seed-dark-bg: #26221d;
-@seed-dark-text: #f0e6d2;
-
-// ---------- Dark Map Tokens (derived from seeds) ----------
-// Brand accents: lifted one step for dark surfaces
-@dark-primary: lighten(@seed-primary, 5%);
-@dark-primary-hover: lighten(@seed-primary, 11%);
-@dark-primary-active: darken(@seed-primary, 5%);
-@dark-primary-bg: mix(@seed-dark-bg, @seed-primary, 80%);
-
-@dark-success: lighten(@seed-success, 12%);
-@dark-success-hover: lighten(@seed-success, 19%);
-@dark-success-active: lighten(@seed-success, 5%);
-
-@dark-warning: lighten(@seed-warning, 7%);
-@dark-warning-hover: lighten(@seed-warning, 13%);
-@dark-warning-active: darken(@seed-warning, 3%);
-
-@dark-error: lighten(@seed-error, 8%);
-@dark-error-hover: lighten(@seed-error, 14%);
-@dark-error-active: darken(@seed-error, 4%);
-
-// Neutrals: cream text on deep warm charcoal
-@dark-text: @seed-dark-text;
-@dark-text-secondary: mix(@seed-dark-bg, @seed-dark-text, 30%);
-@dark-text-disabled: mix(@seed-dark-bg, @seed-dark-text, 68%);
-
-@dark-bg: @seed-dark-bg;
-@dark-bg-secondary: lighten(@seed-dark-bg, 4%);
-@dark-bg-secondary-active: lighten(@seed-dark-bg, 7%);
-@dark-bg-disabled: lighten(@seed-dark-bg, 3%);
-@dark-bg-input: mix(@seed-dark-bg, @seed-dark-text, 94%);
-@dark-bg-elevated: lighten(@seed-dark-bg, 4%);
-
-@dark-border: mix(@seed-dark-bg, @seed-dark-text, 74%);
-@dark-border-hover: mix(@seed-dark-bg, @seed-dark-text, 53%);
-@dark-border-light: lighten(@seed-dark-bg, 6%);
-
-@dark-shadow-warm: darken(@seed-dark-bg, 7%);
-@dark-shadow-soft: lighten(@seed-dark-bg, 14%);
-@dark-shadow-soft-hover: lighten(@seed-dark-bg, 20%);
-@dark-shadow-soft-strong: lighten(@seed-dark-bg, 26%);
-@dark-text-on-error: mix(@seed-dark-bg, @seed-error, 85%);
-
-// ---------- Typography ----------
-@font-family:
-    Nunito,
-    'Noto Sans SC',
-    'Zen Maru Gothic',
-    'HarmonyOS Sans SC',
-    'MiSans',
-    -apple-system,
-    'PingFang SC',
-    'Hiragino Sans GB',
-    'Microsoft YaHei',
-    sans-serif;
-@font-size-sm: 12px;
-@font-size-base: 14px;
-@font-size-lg: 16px;
-@line-height-base: 1.5715;
-
-// ---------- Spacing ----------
-@spacing-xs: 4px;
-@spacing-sm: 8px;
-@spacing-md: 12px;
-@spacing-lg: 16px;
-@spacing-xl: 24px;
-
-// ---------- Border ----------
-@border-radius-sm: 16px;
-@border-radius-base: 18px;
-@border-radius-lg: 24px;
-@border-width: 2px;
-
-// ---------- Shadow ----------
-@shadow-sm: 0 2px 4px 0 rgba(61, 52, 40, 0.06);
-@shadow-base: 0 3px 10px 0 rgba(61, 52, 40, 0.1);
-@shadow-lg: 0 8px 24px 0 rgba(61, 52, 40, 0.14);
-
-// ---------- Motion ----------
-@motion-duration-fast: 0.15s;
-@motion-duration-base: 0.25s;
-@motion-duration-slow: 0.35s;
-@motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
-
-// ---------- Size ----------
-@height-sm: 32px;
-@height-base: 40px;
-@height-lg: 48px;
+// Less aliases reference the active theme, including in nested providers.
+@primary-color: var(--animal-primary-color);
+@primary-color-hover: var(--animal-primary-color-hover);
+@primary-color-active: var(--animal-primary-color-active);
+@primary-color-bg: var(--animal-primary-color-bg);
+@success-color: var(--animal-success-color);
+@success-color-hover: var(--animal-success-color-hover);
+@success-color-active: var(--animal-success-color-active);
+@warning-color: var(--animal-warning-color);
+@warning-color-hover: var(--animal-warning-color-hover);
+@warning-color-active: var(--animal-warning-color-active);
+@error-color: var(--animal-error-color);
+@error-color-hover: var(--animal-error-color-hover);
+@error-color-active: var(--animal-error-color-active);
+@text-color: var(--animal-text-color);
+@text-color-secondary: var(--animal-text-color-secondary);
+@text-color-disabled: var(--animal-text-color-disabled);
+@focus-yellow: var(--animal-focus-warning);
+@border-color: var(--animal-border-color);
+@border-color-hover: var(--animal-border-color-hover);
+@border-color-light: var(--animal-border-color-light);
+@shadow-color-light: var(--animal-shadow-color-light);
+@bg-color: var(--animal-bg-color);
+@bg-color-secondary: var(--animal-bg-color-secondary);
+@bg-color-secondary-active: var(--animal-bg-color-secondary-active);
+@bg-color-disabled: var(--animal-bg-color-disabled);
+@bg-color-input: var(--animal-bg-color-input);
+@bg-elevated: var(--animal-bg-elevated);
+@text-on-error: var(--animal-text-on-error);
+@overlay: var(--animal-overlay);
+@cream-color: var(--animal-bg-color);
+@warm-color: var(--animal-text-color);
+@warm-color-soft: var(--animal-text-color-container);
+@shadow-warm: var(--animal-shadow-warm);
+@shadow-soft: var(--animal-shadow-soft);
+@shadow-soft-hover: var(--animal-shadow-soft-hover);
+@shadow-soft-strong: var(--animal-shadow-soft-strong);
+@font-family: var(--animal-font-family);
+@font-size-sm: var(--animal-font-size-sm);
+@font-size-base: var(--animal-font-size-base);
+@font-size-lg: var(--animal-font-size-lg);
+@line-height-base: var(--animal-line-height-base);
+@spacing-xs: var(--animal-spacing-xs);
+@spacing-sm: var(--animal-spacing-sm);
+@spacing-md: var(--animal-spacing-md);
+@spacing-lg: var(--animal-spacing-lg);
+@spacing-xl: var(--animal-spacing-xl);
+@border-radius-sm: var(--animal-border-radius-sm);
+@border-radius-base: var(--animal-border-radius-base);
+@border-radius-lg: var(--animal-border-radius-lg);
+@border-width: var(--animal-border-width);
+@shadow-sm: var(--animal-shadow-sm);
+@shadow-base: var(--animal-shadow-base);
+@shadow-lg: var(--animal-shadow-lg);
+@motion-duration-fast: var(--animal-motion-duration-fast);
+@motion-duration-base: var(--animal-motion-duration-base);
+@motion-duration-slow: var(--animal-motion-duration-slow);
+@motion-ease: var(--animal-motion-ease);
+@height-sm: var(--animal-height-sm);
+@height-base: var(--animal-height-base);
+@height-lg: var(--animal-height-lg);

@@ -291,8 +291,8 @@ const code = `import { Upload } from 'animal-island-vue';
                             font-size: 13px;
                             padding: 8px 16px;
                             border-radius: 50px;
-                            background: #f8f8f0;
-                            color: #794f27;
+                            background: var(--animal-upload-trigger-bg);
+                            color: var(--animal-text-color);
                             display: inline-flex;
                             gap: 8px;
                             align-items: center;
@@ -374,7 +374,7 @@ const code = `import { Upload } from 'animal-island-vue';
     max-height: 88vh;
     border-radius: 16px;
     box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
-    background: #fff;
+    background: var(--animal-bg-panel);
     object-fit: contain;
 }
 .preview-empty {

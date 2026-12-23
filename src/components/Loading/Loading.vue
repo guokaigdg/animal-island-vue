@@ -163,7 +163,7 @@ const rootStyle = computed(() => ({
 }
 
 // ---------- Tokens（与 React loading.module.less 内联 token 保持一致） ----------
-@night-sky: #0b101a; // 夜空深蓝屏底
+@night-sky: var(--animal-loading-sky); // 夜空深蓝屏底
 @flake-color: #fff; // 雪花白
 @tip-color: #f8f8f0; // 奶油白提示文字
 

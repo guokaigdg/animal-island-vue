@@ -130,7 +130,7 @@ const code = `import { BackTop } from 'animal-island-vue';
             <div
                 :style="{
                     fontSize: 14,
-                    color: '#9f927d',
+                    color: 'var(--animal-text-color-secondary)',
                     marginBottom: 16,
                     lineHeight: 1.6,
                 }"
@@ -139,7 +139,7 @@ const code = `import { BackTop } from 'animal-island-vue';
                 <br />
                 <code
                     :style="{
-                        background: '#f0e8d8',
+                        background: 'var(--animal-bg-color-secondary)',
                         padding: '2px 8px',
                         borderRadius: '6px',
                         fontSize: '12px',
@@ -167,13 +167,13 @@ const code = `import { BackTop } from 'animal-island-vue';
                                 width: '48px',
                                 height: '48px',
                                 borderRadius: '50%',
-                                background: 'rgba(255,255,255,0.45)',
+                                background: 'var(--demo-frosted-bg)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 fontSize: '20px',
                                 fontWeight: 700,
-                                color: '#725d42',
+                                color: 'var(--animal-text-color-container)',
                                 flexShrink: 0,
                                 backdropFilter: 'blur(2px)',
                             }"
@@ -197,7 +197,7 @@ const code = `import { BackTop } from 'animal-island-vue';
                                         fontSize: 11,
                                         fontWeight: 400,
                                         opacity: 0.65,
-                                        background: 'rgba(255,255,255,0.35)',
+                                        background: 'var(--demo-frosted-row)',
                                         padding: '1px 8px',
                                         borderRadius: 8,
                                     }"

@@ -67,10 +67,10 @@ const colorClass = computed(() => (props.color !== 'default' ? `animal-title__co
 // ============================================
 .animal-title__ribbon {
     // 默认绿色配色，通过 CSS 变量统一控制三层颜色
-    --rf: #27d039; // front 正面
+    --rf: var(--animal-title-background); // front 正面
     --rb: #20992a; // back  燕尾
     --rk: #115017; // fold  折角
-    --rt: #fff; // text  文字
+    --rt: var(--animal-text-on-accent); // text  文字
 
     position: relative;
     display: inline-flex;
@@ -165,10 +165,10 @@ const colorClass = computed(() => (props.color !== 'default' ? `animal-title__co
 // ============================================
 .animal-title__layer {
     // 默认绿色配色，与 Ribbon 一致
-    --rf: #27d039; // front 正面
+    --rf: var(--animal-title-background); // front 正面
     --rb: #20992a; // back  背层
     --rk: #115017; // fold  折角
-    --rt: #fff; // text  文字
+    --rt: var(--animal-text-on-accent); // text  文字
 
     position: relative;
     display: inline-flex;
@@ -217,10 +217,10 @@ const colorClass = computed(() => (props.color !== 'default' ? `animal-title__co
 // ============================================
 .animal-title__tab {
     // 默认绿色配色，与 Ribbon 一致
-    --rf: #27d039; // front 正面
+    --rf: var(--animal-title-background); // front 正面
     --rb: #20992a; // back  背层
     --rk: #115017; // fold  折角
-    --rt: #fff; // text  文字
+    --rt: var(--animal-text-on-accent); // text  文字
 
     position: relative;
     display: inline-flex;
@@ -248,6 +248,7 @@ const colorClass = computed(() => (props.color !== 'default' ? `animal-title__co
 }
 
 .animal-title__tab-text {
+    color: var(--animal-title-tab-color);
     position: relative;
     z-index: 2;
     margin-left: 0.4em; // 折角在右下，光学上让文字略微偏右，视觉更居中
@@ -269,72 +270,72 @@ const colorClass = computed(() => (props.color !== 'default' ? `animal-title__co
     --rf: #f8a6b2;
     --rb: #e06880;
     --rk: #a03060;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--purple {
     --rf: #b77dee;
     --rb: #9050d0;
     --rk: #5a1a9a;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--app-blue {
     --rf: #889df0;
     --rb: #5068d8;
     --rk: #2030a0;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--app-yellow {
     --rf: #f7cd67;
     --rb: #d4a030;
     --rk: #8a6010;
-    --rt: #725d42;
+    --rt: var(--animal-text-on-yellow);
 }
 .animal-title__color--app-orange {
     --rf: #e59266;
     --rb: #c06a30;
     --rk: #7a3a10;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--app-teal {
     --rf: #82d5bb;
     --rb: #40a880;
     --rk: #186048;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--app-green {
     --rf: #8ac68a;
     --rb: #509050;
     --rk: #205020;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--app-red {
     --rf: #fc736d;
     --rb: #d43030;
     --rk: #900010;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--lime-green {
     --rf: #d1da49;
     --rb: #90a010;
     --rk: #485800;
-    --rt: #3d5a1a;
+    --rt: var(--animal-text-on-lime);
 }
 .animal-title__color--yellow-green {
     --rf: #ecdf52;
     --rb: #c0b010;
     --rk: #706800;
-    --rt: #725d42;
+    --rt: var(--animal-text-on-yellow);
 }
 .animal-title__color--brown {
     --rf: #9a835a;
     --rb: #705830;
     --rk: #3a2810;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 .animal-title__color--warm-peach-pink {
     --rf: #e18c6f;
     --rb: #b85a30;
     --rk: #6a2a10;
-    --rt: #fff;
+    --rt: var(--animal-text-on-accent);
 }
 </style>

@@ -66,9 +66,9 @@ const value = ref('spring');
         <div :style="sectionTitleStyle">Radio <span :style="tagStyle">单选框</span></div>
 
         <div :style="labelStyle">水平排列（受控）— 支持方向键 ↑↓←→ 切换</div>
-        <div :style="{ marginBottom: '8px', fontSize: '13px', color: '#a08060' }">
+        <div :style="{ marginBottom: '8px', fontSize: '13px', color: 'var(--demo-tag-text)' }">
             已选中:
-            <span :style="{ color: '#19c8b9', fontWeight: 600 }">
+            <span :style="{ color: 'var(--animal-primary-color-text)', fontWeight: 600 }">
                 {{ seasonOptions.find((o) => o.value === selected1)?.label ?? '无' }}
             </span>
         </div>
@@ -97,9 +97,9 @@ const value = ref('spring');
         </div>
 
         <div :style="labelStyle">3D 按键感 — 点击体验下压反馈</div>
-        <div :style="{ marginBottom: '8px', fontSize: '13px', color: '#a08060' }">
+        <div :style="{ marginBottom: '8px', fontSize: '13px', color: 'var(--demo-tag-text)' }">
             已选中:
-            <span :style="{ color: '#19c8b9', fontWeight: 600 }">
+            <span :style="{ color: 'var(--animal-primary-color-text)', fontWeight: 600 }">
                 {{ timeOptions.find((o) => o.value === selected3)?.label ?? '无' }}
             </span>
         </div>

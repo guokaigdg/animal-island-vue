@@ -253,9 +253,9 @@ function jump() {
 // 视觉语言：
 // - 页码/翻页为幽灵格子（透明底正圆），配色两套 ——
 //   orange（默认）：DatePicker 范围选择琥珀色系（hover #ffd54f / 选中 #ffc107）
-//   teal：DatePicker 单选青色系（hover #e6f9f6 / 选中 #19c8b9）
-// - 每页条数切换器参考 Select 组件：白底 2px #e8dcc8 边框触发器（箭头展开旋转）、
-//   #ffeea0 圆角弹层、hover 手指光标动画、选中项金色 pill bar
+//   teal：DatePicker 单选青色系（hover var(--animal-primary-color-bg) / 选中 var(--animal-primary-color)）
+// - 每页条数切换器参考 Select 组件：白底 2px var(--animal-border-color-container) 边框触发器（箭头展开旋转）、
+//   var(--animal-bg-selection) 圆角弹层、hover 手指光标动画、选中项金色 pill bar
 .animal-pagination {
     display: inline-flex;
     align-items: center;
@@ -263,7 +263,7 @@ function jump() {
     box-sizing: border-box;
     font-family: @font-family;
     font-size: 14px;
-    color: #725d42;
+    color: var(--animal-pagination-color);
     user-select: none;
     -webkit-user-select: none;
 }
@@ -277,7 +277,7 @@ function jump() {
     margin-right: 10px;
     font-size: 13px;
     font-weight: 600;
-    color: #a09080;
+    color: var(--animal-text-color-placeholder);
     white-space: nowrap;
 }
 
@@ -293,7 +293,7 @@ function jump() {
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: #725d42;
+    color: var(--animal-pagination-color);
     font-family: inherit;
     font-size: 13px;
     font-weight: 500;
@@ -302,12 +302,12 @@ function jump() {
     transition: all 0.15s ease;
 
     &:focus-visible {
-        outline: 2px solid #ffcc00;
+        outline: 2px solid var(--animal-focus);
         outline-offset: 1px;
     }
 
     &:disabled {
-        color: #d4c9b4;
+        color: var(--animal-shadow-soft);
         cursor: not-allowed;
         background: transparent;
     }
@@ -315,7 +315,7 @@ function jump() {
 
 // 当前页公共态：加粗 + 默认光标（底色由配色变体提供）
 .animal-pagination__item--active {
-    color: #fff;
+    color: var(--animal-text-on-accent);
     font-weight: 700;
     cursor: default;
 }
@@ -323,30 +323,31 @@ function jump() {
 // ---------- 配色变体 ----------
 // orange（默认）—— DatePicker 范围选择琥珀色系
 .animal-pagination--orange .animal-pagination__item:hover:not(:disabled):not(.animal-pagination__item--active) {
-    background: #ffd54f;
-    color: #725d42;
+    background: var(--animal-amber-hover);
+    color: var(--animal-text-on-yellow);
 }
 
 .animal-pagination--orange .animal-pagination__item--active:hover {
-    background: #ffb400;
+    background: var(--animal-amber-active);
 }
 
 .animal-pagination--orange .animal-pagination__item--active {
-    background: #ffc107;
+    background: var(--animal-amber);
 }
 
 // teal —— DatePicker 单选青色系
 .animal-pagination--teal .animal-pagination__item:hover:not(:disabled):not(.animal-pagination__item--active) {
-    background: #e6f9f6;
-    color: #19c8b9;
+    background: var(--animal-primary-color-bg);
+    color: var(--animal-primary-color-text);
 }
 
 .animal-pagination--teal .animal-pagination__item--active {
-    background: #19c8b9;
+    background: var(--animal-primary-color);
+    color: var(--animal-text-on-primary);
 }
 
 .animal-pagination--teal .animal-pagination__item--active:hover {
-    background: #3dd4c6;
+    background: var(--animal-primary-color-hover);
 }
 
 .animal-pagination__ellipsis {
@@ -355,7 +356,7 @@ function jump() {
     justify-content: center;
     width: 24px;
     height: 32px;
-    color: #c4b89e;
+    color: var(--animal-text-color-disabled);
     font-weight: 900;
     letter-spacing: 1px;
 }
@@ -367,7 +368,7 @@ function jump() {
     margin-left: 8px;
 }
 
-// 触发器：白底 + 2px #e8dcc8 边框 + 12px 圆角（同 Select trigger）
+// 触发器：白底 + 2px var(--animal-border-color-container) 边框 + 12px 圆角（同 Select trigger）
 .animal-pagination__size-trigger {
     display: inline-flex;
     align-items: center;
@@ -376,10 +377,10 @@ function jump() {
     box-sizing: border-box;
     height: 34px;
     padding: 0 12px;
-    border: 2px solid #e8dcc8;
+    border: 2px solid var(--animal-border-color-container);
     border-radius: 12px;
-    background: #fff;
-    color: #725d42;
+    background: var(--animal-pagination-background);
+    color: var(--animal-pagination-color);
     font-family: inherit;
     font-size: 13px;
     font-weight: 600;
@@ -388,19 +389,19 @@ function jump() {
     transition: all 0.2s ease;
 
     &:hover:not(:disabled) {
-        border-color: #d4c4a8;
-        background: #fffdf7;
+        border-color: var(--animal-border-color-strong);
+        background: var(--animal-bg-popup);
     }
 
     &:focus-visible {
-        outline: 2px solid #ffcc00;
+        outline: 2px solid var(--animal-focus);
         outline-offset: 1px;
     }
 
     &:disabled {
         opacity: 0.5;
         cursor: not-allowed;
-        background: #f5f5f0;
+        background: var(--animal-bg-select-disabled);
     }
 }
 
@@ -408,7 +409,7 @@ function jump() {
 .animal-pagination__caret {
     display: flex;
     align-items: center;
-    color: #a09080;
+    color: var(--animal-text-color-placeholder);
     transition:
         transform 0.2s ease,
         color 0.2s ease;
@@ -419,14 +420,14 @@ function jump() {
 }
 
 .animal-pagination--orange .animal-pagination__size-trigger--open .animal-pagination__caret {
-    color: #ffb400;
+    color: var(--animal-amber-active);
 }
 
 .animal-pagination--teal .animal-pagination__size-trigger--open .animal-pagination__caret {
-    color: #19c8b9;
+    color: var(--animal-primary-color-text);
 }
 
-// 弹层：#ffeea0 圆角 28px（同 Select dropdown），向上弹出
+// 弹层：var(--animal-bg-selection) 圆角 28px（同 Select dropdown），向上弹出
 .animal-pagination__size-list {
     position: absolute;
     bottom: calc(100% + 8px);
@@ -435,9 +436,9 @@ function jump() {
     margin: 0;
     padding: 8px 0;
     list-style: none;
-    background: #ffeea0;
+    background: var(--animal-bg-selection);
     border-radius: 28px;
-    box-shadow: 0 6px 18px rgba(61, 52, 40, 0.12);
+    box-shadow: var(--animal-shadow-popup);
     animation: animal-pagination-size-list-in 0.2s ease forwards;
 }
 
@@ -449,7 +450,7 @@ function jump() {
     box-sizing: border-box;
     min-width: 108px;
     padding: 8px 26px;
-    color: #725d42;
+    color: var(--animal-pagination-color);
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
@@ -488,7 +489,7 @@ function jump() {
         transform: translateY(-50%);
         height: 14px;
         margin: 0 20px;
-        background: #ffcc00;
+        background: var(--animal-bg-highlight);
         border-radius: 7px;
         z-index: -1;
         opacity: 0.3;
@@ -503,7 +504,7 @@ function jump() {
     margin-left: 8px;
     font-size: 13px;
     font-weight: 500;
-    color: #8a7b66;
+    color: var(--animal-text-color-muted);
     white-space: nowrap;
 }
 
@@ -515,23 +516,23 @@ function jump() {
     padding: 0;
     border: none;
     border-radius: 50px;
-    background: #fffbe7;
-    color: #725d42;
+    background: var(--animal-bg-color-input);
+    color: var(--animal-pagination-color);
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     text-align: center;
     outline: none;
-    caret-color: #725d42;
+    caret-color: var(--animal-pagination-color);
 
     &::placeholder {
-        color: #c4b89e;
+        color: var(--animal-text-color-disabled);
     }
 
     &:disabled {
         opacity: 0.5;
         cursor: not-allowed;
-        background: #ece8dc;
+        background: var(--animal-bg-color-input-disabled);
     }
 }
 

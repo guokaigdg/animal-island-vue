@@ -2381,6 +2381,19 @@ function onClick(e: ChartDataEvent) {
 ***
 
 
+### 1.48 ConfigProvider
+
+Wrap a section with `<ConfigProvider mode="dark"><Card>Night</Card></ConfigProvider>`. The default slot accepts any content. Use `useTheme()` in a descendant's setup to read or change that scope.
+
+| Prop or event | Type | Behavior |
+| --- | --- | --- |
+| mode | `'light' \| 'dark' \| 'system'` | Inherits the parent or document when omitted |
+| theme | `ThemeConfig` | Optional seed, algorithm, semantic and component overrides |
+| storageKey | `string` | Optional key for persisting a scoped preference |
+| @update:mode | `ThemeMode` | Supports `v-model:mode` |
+
+See [theme examples](./docs/components/ConfigProvider.md).
+
 ## 2. Common Recipes
 
 ### 2.1 Form row

@@ -151,6 +151,18 @@ describe('Progress', () => {
     });
 
     describe('variant 场景图 fill', () => {
+        it('只给场景图上的进度文字加衬底，低进度回退和纯色进度不受影响', async () => {
+            const wrapper = mount(Progress, {
+                props: { percent: 70, variant: 'starry-camp', infoPosition: 'inside' },
+            });
+            const sceneLabel = () => wrapper.find('.animal-progress__info-inside--scene');
+            expect(sceneLabel().text()).toBe('70%');
+            await wrapper.setProps({ percent: 5 });
+            expect(sceneLabel().exists()).toBe(false);
+            await wrapper.setProps({ percent: 70, variant: undefined });
+            expect(sceneLabel().exists()).toBe(false);
+        });
+
         it('variant=sweet-corner 注入场景图背景并左对齐铺开', () => {
             const wrapper = mount(Progress, { props: { percent: 70, variant: 'sweet-corner' } });
             const style = (wrapper.find('.animal-progress__fill').element as HTMLElement).style;
@@ -182,7 +194,7 @@ describe('Progress', () => {
             const wrapper = mount(Progress, { props: { percent: 50 } });
             const style = (wrapper.find('.animal-progress__fill').element as HTMLElement).style;
             expect(style.backgroundImage).toBe('');
-            expect(style.backgroundColor).toBe('rgb(25, 200, 185)');
+            expect(style.backgroundColor).toBe('var(--animal-progress-fill)');
         });
 
         it('variant 传入时根节点带对应修饰类名', () => {
@@ -217,28 +229,28 @@ describe('Progress', () => {
     });
 
     describe('inside info fallback for low percent', () => {
-        it('shows percent outside fill (track-end) when percent < 18% to keep white text readable', () => {
+        it('shows percent outside fill (track-end) when percent < 18%', () => {
             const wrapper = mount(Progress, {
                 props: { percent: 10, infoPosition: 'inside' },
             });
             // When percent < 18%, only the OUTSIDE-fallback infoInside node is rendered
-            // (the inside-fill one is suppressed so the white text doesn't sit on the sandy track)
+            // (the inside-fill one is suppressed to avoid a clipped label)
             const infoNodes = wrapper.findAll('.animal-progress__info-inside');
             expect(infoNodes).toHaveLength(1);
             expect(infoNodes[0].text()).toBe('10%');
-            // The fallback should use track text color (#725d42) instead of white-on-fill
+            // The fallback should use theme text color for the empty track
             const style = (infoNodes[0].element as unknown as HTMLElement).style;
-            expect(style.color).toBe('rgb(114, 93, 66)');
+            expect(style.color).toBe('var(--animal-text-color-container)');
         });
 
-        it('shows percent inside fill (white text) when percent >= 18%', () => {
+        it('shows percent inside fill when percent >= 18%', () => {
             const wrapper = mount(Progress, {
                 props: { percent: 50, infoPosition: 'inside' },
             });
             const infoNodes = wrapper.findAll('.animal-progress__info-inside');
             expect(infoNodes).toHaveLength(1);
             expect(infoNodes[0].text()).toBe('50%');
-            // The inside one has no inline color override, so it inherits the white from .info-inside
+            // The inside one has no inline color override, so it inherits the foreground from .info-inside
         });
     });
 });

@@ -3,7 +3,7 @@ import VolumeMaxTick from './VolumeMaxTick';
 import { formatChartVolume, isChartVolume, linePath, type DataPoint } from './geometry';
 
 /** MA5 均线颜色，与涨跌配色区分。 */
-export const CANDLE_MA_COLOR = '#97703e';
+export const CANDLE_MA_COLOR = 'var(--animal-chart-average)';
 
 export interface VolumePane {
     /** 价格主图的下边界；成交量副图从它下方开始 */

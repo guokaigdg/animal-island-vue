@@ -135,7 +135,7 @@ const events = ref([
 
         <div :style="labelStyle">基础用法 — 点日期查看选中项（受控）</div>
         <Calendar v-model="selected" :events="EVENTS" :style="{ maxWidth: DEMO_MAX_WIDTH }" />
-        <div :style="{ fontSize: '13px', color: '#a0936e', marginTop: '10px' }">
+        <div :style="{ fontSize: '13px', color: 'var(--animal-text-color-icon)', marginTop: '10px' }">
             当前选中：<Tag>{{ selected }}</Tag>
         </div>
 
@@ -149,7 +149,7 @@ const events = ref([
             :events="EVENTS"
             :style="{ maxWidth: DEMO_MAX_WIDTH }"
         />
-        <div :style="{ fontSize: '13px', color: '#a0936e', marginTop: '10px' }">
+        <div :style="{ fontSize: '13px', color: 'var(--animal-text-color-icon)', marginTop: '10px' }">
             当前面板：<Tag>{{ panel }}</Tag>
         </div>
 
@@ -201,7 +201,7 @@ const events = ref([
                 }
             "
         />
-        <div :style="{ fontSize: '13px', color: '#a0936e', marginTop: '10px' }">
+        <div :style="{ fontSize: '13px', color: 'var(--animal-text-color-icon)', marginTop: '10px' }">
             已创建：<Tag v-for="(e, i) in pickedEvents" :key="i">{{ e.start }} → {{ e.end }}</Tag>
             <span v-if="!pickedEvents.length">在日历上按住拖动试试</span>
         </div>

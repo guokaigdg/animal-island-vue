@@ -40,8 +40,8 @@ const centerMarkStyle: CSSProperties = {
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: '16px',
-    background: '#f0e8d8',
-    color: '#a0936e',
+    background: 'var(--animal-bg-color-secondary)',
+    color: 'var(--animal-text-color-icon)',
     fontSize: '12px',
     fontWeight: 600,
     textAlign: 'center',
@@ -110,7 +110,7 @@ import { Tooltip, Button } from 'animal-island-vue';
                 </Tooltip>
                 <Tooltip variant="island" :bordered="true" placement="top" title="">
                     <template #title>
-                        钓到<span :style="{ color: '#d4834a' }">石头</span>了！<br />
+                        钓到<span :style="{ color: 'var(--demo-tooltip-emphasis)' }">石头</span>了！<br />
                         竟然连这种都能钓起来…
                     </template>
                     <Button size="small"> island 有边框 </Button>
@@ -204,11 +204,11 @@ import { Tooltip, Button } from 'animal-island-vue';
                     :style="{
                         padding: '8px 16px',
                         borderRadius: '50px',
-                        border: '2px solid #c4b89e',
-                        background: 'rgb(247, 243, 223)',
+                        border: '2px solid var(--animal-tooltip-border-color)',
+                        background: 'var(--animal-bg-container)',
                         fontFamily: 'inherit',
                         fontSize: '14px',
-                        color: '#725d42',
+                        color: 'var(--animal-text-color-container)',
                         outline: 'none',
                     }"
                 />

@@ -37,7 +37,7 @@ const PROGRESS_API: ApiRow[] = [
 const percent = ref(60);
 const stackStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px' };
 const rowStyle = { display: 'flex', gap: '12px', flexWrap: 'wrap' as const, alignItems: 'center' };
-const hintStyle = { fontSize: '13px', color: '#8a7b66' };
+const hintStyle = { fontSize: '13px', color: 'var(--animal-text-color-muted)' };
 
 function increase() {
     percent.value = Math.min(100, percent.value + 10);

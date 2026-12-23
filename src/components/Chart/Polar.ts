@@ -41,7 +41,7 @@ export function pieScene({ props, points, width, height, format, entryId }: Scen
             h('path', {
                 d: sector(cx, cy, outer, Math.min(inner, outer * 0.9), angle, end),
                 fill: p.color,
-                stroke: '#fffdf7',
+                stroke: 'var(--animal-chart-separator)',
                 'stroke-width': 3,
                 'stroke-linejoin': 'round',
             }),
@@ -193,7 +193,7 @@ export function radarScene({ props, points, width, height }: SceneContext): Char
                     cy: y,
                     r: 5,
                     fill: p.color,
-                    stroke: '#fffdf7',
+                    stroke: 'var(--animal-chart-separator)',
                     'stroke-width': 2,
                 }),
             };
@@ -226,7 +226,7 @@ export function gaugeScene({ props, points, width, height, format }: SceneContex
                 key: `track-${i}`,
                 d: trackPath,
                 fill: 'none',
-                stroke: '#eae2ce',
+                stroke: 'var(--animal-chart-track)',
                 'stroke-width': gauge ? 18 : 14,
                 'stroke-linecap': 'round',
             })
@@ -246,7 +246,7 @@ export function gaugeScene({ props, points, width, height, format }: SceneContex
                             y1: a[1],
                             x2: b[0],
                             y2: b[1],
-                            stroke: '#b6a184',
+                            stroke: 'var(--animal-chart-tick)',
                             'stroke-width': 2,
                         })
                     );
@@ -301,11 +301,11 @@ export function gaugeScene({ props, points, width, height, format }: SceneContex
                                   '--gauge-needle-start-angle': `${start + initialProgress * (end - start)}rad`,
                                   '--gauge-needle-angle': `${start + fraction * (end - start)}rad`,
                               },
-                              stroke: '#725d42',
+                              stroke: 'var(--animal-chart-needle)',
                               'stroke-width': 4,
                               'stroke-linecap': 'round',
                           }),
-                          h('circle', { cx, cy, r: 7, fill: '#725d42' }),
+                          h('circle', { cx, cy, r: 7, fill: 'var(--animal-chart-needle)' }),
                       ]
                     : null,
                 h(

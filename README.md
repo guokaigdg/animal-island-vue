@@ -106,6 +106,40 @@ const open = ref(false);
 </template>
 ```
 
+## Themes
+
+The default is light. Set `<html data-theme="dark">` for dark mode or `<html data-theme="system">` to follow the OS. Both themes ship in the existing stylesheet.
+
+```vue
+<script setup lang="ts">
+import { Card, ConfigProvider, useTheme } from 'animal-island-vue';
+import 'animal-island-vue/style';
+
+const { mode, setMode } = useTheme({ storageKey: 'animal-island-theme' });
+</script>
+
+<template>
+    <button
+        v-for="choice in ['light', 'dark', 'system'] as const"
+        :key="choice"
+        :aria-pressed="mode === choice"
+        @click="setMode(choice)"
+    >
+        {{ choice }}
+    </button>
+    <Card>{{ mode }}</Card>
+    <ConfigProvider mode="dark" :theme="{ token: { colorPrimary: '#75cab6' } }">
+        <Card>Night Island</Card>
+    </ConfigProvider>
+</template>
+```
+
+`useTheme()` controls the nearest provider or the document. It exposes `mode`, `resolvedMode`, `isDark`, `token`, `setMode()` and `toggleMode()`. Storage is opt-in. To restore a saved document preference before first paint, use the early script in [demo/index.html](./demo/index.html).
+
+Use `v-model:mode` for a controlled provider. Nested providers inherit theme settings and can override individual values. Modal, Drawer and Image previews retain the provider's scope. See the [theme guide](./docs/components/ConfigProvider.md) for typed tokens, custom algorithms and SSR.
+
+For direct Node.js use, import `createTheme`, `ConfigProvider` and `useTheme` from `animal-island-vue/theme`. This entry supports both ESM and CommonJS and has no SVG imports.
+
 <h2>
     <img src="./docs/img/icons/copy.svg" width="18" alt="" />
     Documentation

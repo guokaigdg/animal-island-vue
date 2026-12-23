@@ -84,7 +84,7 @@ const fillStyle = computed<CSSProperties>(() => {
         style.backgroundPosition = 'left top';
         style.backgroundSize = trackW.value > 0 ? `${trackW.value}px auto` : '100% auto';
     } else {
-        style.backgroundColor = '#19c8b9';
+        style.backgroundColor = 'var(--animal-progress-fill)';
     }
     return style;
 });
@@ -115,11 +115,19 @@ const rootClass = computed(() => ['animal-progress', props.variant ? `animal-pro
                     :class="{ 'animal-progress__fill--no-transition': duration === 0 }"
                     :style="fillStyle"
                 >
-                    <span v-if="infoInsideVisible" class="animal-progress__info-inside">
+                    <span
+                        v-if="infoInsideVisible"
+                        class="animal-progress__info-inside"
+                        :class="{ 'animal-progress__info-inside--scene': variant }"
+                    >
                         {{ renderedInfo }}
                     </span>
                 </div>
-                <span v-if="isInside && !infoInsideVisible" class="animal-progress__info-inside" style="color: #725d42">
+                <span
+                    v-if="isInside && !infoInsideVisible"
+                    class="animal-progress__info-inside"
+                    style="color: var(--animal-text-color-container)"
+                >
                     {{ renderedInfo }}
                 </span>
             </div>
@@ -167,7 +175,7 @@ const rootClass = computed(() => ['animal-progress', props.variant ? `animal-pro
 
     &__info {
         font-weight: 700;
-        color: #725d42;
+        color: var(--animal-text-color-container);
         white-space: nowrap;
         flex-shrink: 0;
         letter-spacing: 0.02em;
@@ -193,8 +201,8 @@ const rootClass = computed(() => ['animal-progress', props.variant ? `animal-pro
         min-width: 80px;
         background:
             radial-gradient(circle, rgba(196, 184, 158, 0.1) 1.5px, transparent 1.5px) 7px 7px / 14px 14px,
-            @bg-color;
-        border: 2px solid #e2d6bd;
+            var(--animal-progress-track);
+        border: 2px solid var(--animal-progress-border-color);
         border-radius: 999px; // pill
         overflow: hidden;
 
@@ -230,7 +238,12 @@ const rootClass = computed(() => ['animal-progress', props.variant ? `animal-pro
         bottom: 0;
         width: 0;
         border-radius: 999px;
-        background: linear-gradient(180deg, #3dd4c6 0%, #19c8b9 60%, #14b6a8 100%);
+        background: linear-gradient(
+            180deg,
+            var(--animal-primary-color-hover),
+            var(--animal-progress-fill) 60%,
+            var(--animal-progress-fill-end)
+        );
         box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
         transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         overflow: hidden;
@@ -247,7 +260,7 @@ const rootClass = computed(() => ['animal-progress', props.variant ? `animal-pro
     // 100% 完成态：提亮为主，整体读作「已抵达」而不是「还在加载」。
     // 挂在根节点的 aria-valuenow 上，无需改动组件逻辑。
     &[aria-valuenow='100'] &__fill {
-        background: linear-gradient(180deg, #7fe0d5 0%, #3dd4c6 100%);
+        background: linear-gradient(180deg, var(--animal-progress-complete), var(--animal-primary-color-hover));
     }
 
     &__info-inside {
@@ -255,7 +268,7 @@ const rootClass = computed(() => ['animal-progress', props.variant ? `animal-pro
         right: 8px;
         top: 50%;
         transform: translateY(-50%);
-        color: #fff;
+        color: var(--animal-text-on-primary);
         font-weight: 800;
         font-size: 11px;
         letter-spacing: 0.02em;
@@ -263,6 +276,13 @@ const rootClass = computed(() => ['animal-progress', props.variant ? `animal-pro
         pointer-events: none;
         white-space: nowrap;
         z-index: 1;
+
+        &--scene {
+            color: var(--animal-progress-scene-label-color);
+            background: var(--animal-progress-scene-label-bg);
+            border-radius: var(--animal-progress-scene-label-radius);
+            box-shadow: var(--animal-progress-scene-label-shadow);
+        }
     }
 }
 

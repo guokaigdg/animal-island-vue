@@ -151,7 +151,7 @@ const rootClass = computed(() => [
     gap: var(--animal-spacing-sm, 8px);
     box-sizing: border-box;
     width: fit-content;
-    color: var(--animal-text-color, #794f27);
+    color: var(--animal-countdown-color, var(--animal-text-color));
     font-family: var(--animal-font-family, 'Nunito', 'Noto Sans SC');
     font-weight: 700;
     border-radius: 20px;
@@ -159,7 +159,7 @@ const rootClass = computed(() => [
         var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 
     &__prefix {
-        color: var(--animal-text-color-secondary, #725d42);
+        color: var(--animal-text-color-secondary);
         font-weight: 600;
         white-space: nowrap;
     }
@@ -178,18 +178,18 @@ const rootClass = computed(() => [
         padding: 3px 8px;
         border-radius: 12px;
         // 与 Time 组件同款渐变底；边框由 bordered 属性控制，默认无
-        background: linear-gradient(180deg, #fff 0%, #f8f8f0 100%);
+        background: linear-gradient(180deg, var(--animal-bg-panel), var(--animal-bg-color));
     }
 
     &__sep {
-        color: #8b7355;
+        color: var(--animal-text-color-digit);
         font-weight: 700;
         white-space: pre;
     }
 
     // 时间冒号：参考 Time 组件，放大加粗并轻微上移光学居中
     &__colon {
-        color: #8b7355;
+        color: var(--animal-text-color-digit);
         font-weight: 900;
         white-space: pre;
         position: relative;
@@ -214,27 +214,27 @@ const rootClass = computed(() => [
 
 .animal-countdown--default {
     padding: 12px 18px;
-    background: var(--animal-bg-color, #fff);
+    background: var(--animal-countdown-background, var(--animal-bg-color));
     box-shadow: var(--animal-shadow-sm, 0 2px 4px rgba(61, 52, 40, 0.06));
 }
 
 .animal-countdown--island {
     padding: 13px 20px;
-    background: rgb(247, 243, 223);
-    border: 2px dashed #d4c4a8;
+    background: var(--animal-bg-container);
+    border: 2px dashed var(--animal-border-color-strong);
 }
 
 .animal-countdown--island .animal-countdown__unit {
-    background: linear-gradient(180deg, #fffdf4 0%, #f8f8f0 100%);
+    background: linear-gradient(180deg, var(--animal-bg-island), var(--animal-bg-color));
 }
 
 // bordered=true 时数字块带细边框
 .animal-countdown--bordered .animal-countdown__unit {
-    border: 1.5px solid #d4c9b4;
+    border: 1.5px solid var(--animal-shadow-soft);
 }
 
 .animal-countdown--bordered.animal-countdown--island .animal-countdown__unit {
-    border-color: #d4c4a8;
+    border-color: var(--animal-border-color-strong);
 }
 
 // ---------- 尺寸（数字位字号作用于 DigitRoll 根元素，子组件根节点继承父级 scoped 标签） ----------

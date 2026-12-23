@@ -48,14 +48,15 @@ const bgImageStyle = computed<CSSProperties>(() => {
     background:
         radial-gradient(circle, rgba(196, 184, 158, 0.15) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(196, 184, 158, 0.1) 1px, transparent 1px) 7px 7px / 14px 14px,
-        rgb(247, 243, 223);
+        var(--animal-background-surface);
 }
 
 // ---------- grid — 网格 ----------
 .animal-background--grid {
-    background-color: rgb(247, 243, 223);
+    background-color: var(--animal-background-surface);
     background-image:
-        linear-gradient(#c4b89e 1px, transparent 1px), linear-gradient(90deg, #c4b89e 1px, transparent 1px);
+        linear-gradient(var(--animal-background-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--animal-background-grid) 1px, transparent 1px);
     background-size: 24px 24px;
 }
 
@@ -64,7 +65,7 @@ const bgImageStyle = computed<CSSProperties>(() => {
     background:
         radial-gradient(circle, rgba(90, 160, 90, 0.22) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(140, 200, 140, 0.15) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #bfe3bf;
+        color-mix(in srgb, #bfe3bf, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 // ---------- 12 色 dots-* 底色对应 Card pattern-* 系列（粉彩底 + 同色系两层波点） ----------
@@ -72,84 +73,84 @@ const bgImageStyle = computed<CSSProperties>(() => {
     background:
         radial-gradient(circle, rgba(248, 166, 178, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(255, 200, 210, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #fde4e8;
+        color-mix(in srgb, #fde4e8, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-purple {
     background:
         radial-gradient(circle, rgba(183, 125, 238, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(220, 180, 255, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #f0e8ff;
+        color-mix(in srgb, #f0e8ff, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-blue {
     background:
         radial-gradient(circle, rgba(136, 157, 240, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(180, 195, 255, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #e8edff;
+        color-mix(in srgb, #e8edff, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-yellow {
     background:
         radial-gradient(circle, rgba(247, 205, 103, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(255, 230, 160, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #fff8e0;
+        color-mix(in srgb, #fff8e0, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-orange {
     background:
         radial-gradient(circle, rgba(229, 146, 102, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(255, 190, 150, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #fff0e8;
+        color-mix(in srgb, #fff0e8, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-teal {
     background:
         radial-gradient(circle, rgba(130, 213, 187, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(170, 235, 210, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #e8faf5;
+        color-mix(in srgb, #e8faf5, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-green {
     background:
         radial-gradient(circle, rgba(138, 198, 138, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(180, 220, 180, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #e8f5e8;
+        color-mix(in srgb, #e8f5e8, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-red {
     background:
         radial-gradient(circle, rgba(252, 115, 109, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(255, 160, 155, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #ffe8e8;
+        color-mix(in srgb, #ffe8e8, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-lime-green {
     background:
         radial-gradient(circle, rgba(209, 218, 73, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(230, 240, 130, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #f5f8e0;
+        color-mix(in srgb, #f5f8e0, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-yellow-green {
     background:
         radial-gradient(circle, rgba(236, 223, 82, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(255, 245, 140, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #fffde8;
+        color-mix(in srgb, #fffde8, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-brown {
     background:
         radial-gradient(circle, rgba(154, 131, 90, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(190, 165, 120, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #f5f0e0;
+        color-mix(in srgb, #f5f0e0, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 .animal-background--dots-warm-peach-pink {
     background:
         radial-gradient(circle, rgba(225, 140, 111, 0.18) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(255, 185, 160, 0.12) 1px, transparent 1px) 7px 7px / 14px 14px,
-        #fff0e8;
+        color-mix(in srgb, #fff0e8, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 // ---------- sprinkles — 圆柱形彩色针糖 ----------
@@ -165,14 +166,15 @@ const bgImageStyle = computed<CSSProperties>(() => {
             45px 30px / 230px 195px,
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='255' height='215'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='.45' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(30 26) rotate(65)'%3E%3Crect width='16' height='4.6' rx='2.3' fill='%23f4a261'/%3E%3Crect width='16' height='4.6' rx='2.3' fill='url(%23s)'/%3E%3C/g%3E%3Cg transform='translate(152 38) rotate(-30)'%3E%3Crect width='15' height='4.4' rx='2.2' fill='%23c9a7f5'/%3E%3Crect width='15' height='4.4' rx='2.2' fill='url(%23s)'/%3E%3C/g%3E%3Cg transform='translate(222 88) rotate(15)'%3E%3Crect width='17' height='4.8' rx='2.4' fill='%23f8a6b2'/%3E%3Crect width='17' height='4.8' rx='2.4' fill='url(%23s)'/%3E%3C/g%3E%3Cg transform='translate(82 118) rotate(-95)'%3E%3Crect width='14' height='4.2' rx='2.1' fill='%23f5d04a'/%3E%3Crect width='14' height='4.2' rx='2.1' fill='url(%23s)'/%3E%3C/g%3E%3Cg transform='translate(186 158) rotate(48)'%3E%3Crect width='15' height='4.4' rx='2.2' fill='%2395d5b2'/%3E%3Crect width='15' height='4.4' rx='2.2' fill='url(%23s)'/%3E%3C/g%3E%3Cg transform='translate(42 184) rotate(10)'%3E%3Crect width='16' height='4.6' rx='2.3' fill='%238ecae6'/%3E%3Crect width='16' height='4.6' rx='2.3' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E")
             90px 60px / 255px 215px,
-        #fdf3e3;
+        color-mix(in srgb, #fdf3e3, var(--animal-bg-color) var(--animal-pattern-tint));
 }
 
 // ---------- sweet-corner / coffee-break — 场景背景图（Progress 场景图同款，cover 铺满） ----------
 // 背景图由组件内联 style 注入（与 React 版一致），此类仅提供底色 + cover 布局
 .animal-background--sweet-corner,
 .animal-background--coffee-break {
-    background-color: #fdf3e3;
+    background-color: var(--animal-scene-shade);
+    background-blend-mode: var(--animal-scene-blend);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;

@@ -22,7 +22,7 @@ const emit = defineEmits<{
 const attrs = useAttrs();
 
 const COLORS = {
-    comment: '#6b5e50',
+    comment: 'var(--animal-code-block-comment)',
     string: '#a8d4a0',
     keyword: '#d4a0e0',
     react: '#e06c75',
@@ -314,7 +314,7 @@ const restAttrs = computed(() => {
 }
 
 .animal-code-block__copy-btn:focus-visible {
-    outline: 2px solid var(--animal-primary-color, #19c8b9);
+    outline: 2px solid var(--animal-code-block-focus, var(--animal-primary-color));
     outline-offset: 2px;
 }
 </style>

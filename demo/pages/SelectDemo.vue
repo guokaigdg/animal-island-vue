@@ -72,9 +72,9 @@ const value = ref('option1');
     <div :style="sectionStyle">
         <div :style="sectionTitleStyle">Select <span :style="tagStyle">基础用法</span></div>
         <div :style="labelStyle">默认状态</div>
-        <div :style="{ marginBottom: '8px', fontSize: '13px', color: '#a08060' }">
+        <div :style="{ marginBottom: '8px', fontSize: '13px', color: 'var(--demo-tag-text)' }">
             当前选中:
-            <span :style="{ color: '#19c8b9', fontWeight: 600 }">{{
+            <span :style="{ color: 'var(--animal-primary-color-text)', fontWeight: 600 }">{{
                 fishOptions.find((o) => o.key === value1)?.label
             }}</span>
         </div>

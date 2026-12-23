@@ -158,7 +158,7 @@ function handleClick(key: string) {
 @import '@/styles/variables.less';
 
 .animal-tabs {
-    background: @bg-color;
+    background: var(--animal-tabs-background);
     border-radius: @border-radius-lg;
     border: @border-width solid @border-color-light;
     overflow: hidden;
@@ -167,7 +167,7 @@ function handleClick(key: string) {
         display: flex;
         gap: @spacing-xs;
         padding: @spacing-lg;
-        background: rgba(255, 255, 255, 0.6);
+        background: var(--animal-tabs-nav-bg);
         border-bottom: 2px solid @border-color-light;
     }
 
@@ -188,25 +188,24 @@ function handleClick(key: string) {
         transition: all @motion-duration-base @motion-ease;
 
         &:hover {
-            background: rgba(25, 200, 185, 0.1);
+            background: var(--animal-tabs-hover-bg);
             color: @text-color;
         }
 
         &--active,
         &--active:hover {
-            background: #0cc0b5;
-            color: #fff9e3;
+            background: var(--animal-tabs-active-bg);
+            color: var(--animal-tabs-active-color);
             font-weight: 600;
             border-radius: @border-radius-lg;
         }
 
-        // 全局 reset [class^='animal-'] 会重设嵌套子元素颜色，
-        // 在选中态显式覆盖：label 跟随白色，dot 保持深棕
+        // 选中状态的文字和图标与主色背景成对设置。
         &--active .animal-tabs__label {
-            color: #fff9e3;
+            color: var(--animal-tabs-active-color);
         }
         &--active .animal-tabs__icon {
-            color: @text-color;
+            color: var(--animal-tabs-active-icon);
         }
 
         &--active-shadow {
@@ -236,7 +235,7 @@ function handleClick(key: string) {
         height: 10px;
         border-radius: 50%;
         background: #ffd166;
-        box-shadow: 0 0 0 2px #fff9e3;
+        box-shadow: 0 0 0 2px var(--animal-tabs-dot-border);
         animation: animal-tabs-leaf-wiggle 2s ease-in-out infinite;
 
         &--static {

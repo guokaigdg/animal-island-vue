@@ -80,25 +80,25 @@ const rootClass = computed(() => [
     background-repeat: repeat-x;
     background-size: 12px 2px;
     // 默认 type=dashed-brown
-    background-image: linear-gradient(to right, #c4b89e 50%, transparent 50%);
+    background-image: linear-gradient(to right, var(--animal-divider-color) 50%, transparent 50%);
 }
 
 .animal-divider--dashed-brown {
-    background-image: linear-gradient(to right, #c4b89e 50%, transparent 50%);
+    background-image: linear-gradient(to right, var(--animal-divider-color) 50%, transparent 50%);
 }
 
 // thin — 1px 实心细线
 .animal-divider--thin {
     height: 1px;
     background-image: none;
-    background: #e8dec7;
+    background: var(--animal-divider-thin);
 }
 
 // hairline — 1px 细密虚线（6px 节奏）
 .animal-divider--hairline {
     height: 1px;
     background-size: 6px 1px;
-    background-image: linear-gradient(to right, #d5c3a2 50%, transparent 50%);
+    background-image: linear-gradient(to right, var(--animal-divider-hairline) 50%, transparent 50%);
 }
 
 // wave-yellow — 黄色波浪线（内联 SVG data-URI，40px 周期，round 线帽）
@@ -142,6 +142,6 @@ const rootClass = computed(() => [
     flex: 0 0 auto;
     width: 4px;
     height: 2px;
-    background: #c4b89e;
+    background: var(--animal-divider-color);
 }
 </style>

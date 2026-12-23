@@ -142,9 +142,9 @@ defineExpose({
 <style lang="less" scoped>
 @import '@/styles/variables.less';
 
-@label-color: rgba(0, 0, 0, 0.85);
-@required-color: @error-color;
-@help-color: rgba(0, 0, 0, 0.45);
+@label-color: var(--animal-form-label);
+@required-color: var(--animal-error-color-text);
+@help-color: var(--animal-form-help);
 @help-font-size: 12px;
 
 @label-font-size-small: 12px;
@@ -160,7 +160,7 @@ defineExpose({
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    color: rgba(0, 0, 0, 0.85);
+    color: var(--animal-form-label);
     font-size: 14px;
     line-height: @label-line-height;
     list-style: none;

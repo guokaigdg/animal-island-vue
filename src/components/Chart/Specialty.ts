@@ -159,12 +159,12 @@ export function mapScene({ props, points, width, height }: SceneContext): ChartS
             [
                 h('path', {
                     d: path,
-                    fill: point?.color ?? '#eae2ce',
+                    fill: point?.color ?? 'var(--animal-chart-track)',
                     'fill-opacity': point
                         ? 0.3 + Math.max(0, Math.min(1, (point.value - low) / (high - low))) * 0.65
                         : 1,
                     'fill-rule': 'evenodd',
-                    stroke: '#fffdf7',
+                    stroke: 'var(--animal-chart-separator)',
                     'stroke-width': 3,
                     'stroke-linejoin': 'round',
                 }),

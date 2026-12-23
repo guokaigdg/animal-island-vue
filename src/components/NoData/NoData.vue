@@ -129,7 +129,7 @@ const rootClass = computed(() => [
     min-width: 0;
     padding: 32px 24px;
     text-align: center;
-    color: @text-color;
+    color: var(--animal-no-data-color);
     font-family: @font-family;
     overflow-wrap: anywhere;
 
@@ -183,7 +183,7 @@ const rootClass = computed(() => [
         margin-top: 8px;
         font-size: 13px;
         line-height: 1.8;
-        color: @text-color-secondary;
+        color: var(--animal-no-data-description);
         text-wrap: balance;
     }
 

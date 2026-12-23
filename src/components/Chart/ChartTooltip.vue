@@ -101,8 +101,8 @@ export default {
     box-sizing: border-box;
     padding: 14px 16px;
     border-radius: 14px;
-    background: var(--animal-bg-color, #fffdf4);
-    box-shadow: 0 4px 14px rgba(61, 52, 40, 0.16);
+    background: var(--animal-chart-tooltip-bg, var(--animal-bg-color));
+    box-shadow: var(--animal-chart-tooltip-shadow);
     overflow: auto;
     pointer-events: none;
     overscroll-behavior: contain;

@@ -133,7 +133,15 @@ function handleClear() {
     display: inline-flex;
     align-items: center;
     width: 100%;
-    background: @bg-color-input;
+    background: var(--animal-input-background);
+    outline: var(--animal-input-outline);
+    outline-offset: var(--animal-input-outline-offset);
+
+    &:focus-within {
+        outline: var(--animal-input-focus-outline);
+        outline-offset: var(--animal-input-focus-offset);
+    }
+
     border-radius: 50px;
     transition: all @motion-duration-base @motion-ease;
 
@@ -143,7 +151,7 @@ function handleClear() {
         border: none;
         outline: none;
         background: transparent;
-        color: @warm-color-soft;
+        color: var(--animal-input-color);
         font-family: @font-family;
         font-weight: 500;
         letter-spacing: 0.01em;
@@ -151,7 +159,7 @@ function handleClear() {
         line-height: @line-height-base;
 
         &::placeholder {
-            color: @text-color-disabled;
+            color: var(--animal-input-placeholder);
             font-weight: 400;
         }
         &:disabled {
@@ -164,7 +172,7 @@ function handleClear() {
     &__suffix {
         display: inline-flex;
         align-items: center;
-        color: #a0936e;
+        color: var(--animal-text-color-icon);
         flex-shrink: 0;
     }
     &__prefix {
@@ -192,8 +200,8 @@ function handleClear() {
         transition: all 0.15s @motion-ease;
 
         &:hover {
-            color: @warm-color-soft;
-            background: rgba(114, 93, 66, 0.1);
+            color: var(--animal-input-color);
+            background: var(--animal-bg-hover);
         }
     }
 
@@ -226,7 +234,7 @@ function handleClear() {
 
     // Disabled
     &--disabled {
-        background: #ece8dc;
+        background: var(--animal-bg-color-input-disabled);
         box-shadow: none;
         opacity: 0.6;
         cursor: not-allowed;

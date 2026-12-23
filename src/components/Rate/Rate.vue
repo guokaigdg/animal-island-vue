@@ -282,14 +282,14 @@ const rootClass = computed(() => [
 
     // 星星是描边图标：未选中只留描边，选中时金色填充淡入
     :deep(path) {
-        fill: @warning-color;
+        fill: var(--animal-rate-active-color);
         fill-opacity: 0;
         transition: fill-opacity @motion-duration-base @motion-ease;
     }
 
     // 星脸（两个眼睛）只在选中时出现；opacity 一并管住填充与描边
     :deep(circle) {
-        fill: @text-color;
+        fill: var(--animal-rate-face-color);
         opacity: 0;
         transition: opacity @motion-duration-base @motion-ease;
     }
@@ -312,7 +312,7 @@ const rootClass = computed(() => [
 // 键盘焦点：沿用输入类的黄色焦点环
 .animal-rate__input:focus-visible ~ .animal-rate__star {
     border-radius: 50%;
-    outline: 2px solid @warning-color;
+    outline: 2px solid var(--animal-focus-warning);
     outline-offset: 1px;
 }
 
@@ -367,12 +367,12 @@ const rootClass = computed(() => [
 @keyframes animal-rate-splash {
     40% {
         box-shadow:
-            0 -18px 0 -8px @warning-color,
-            16px -8px 0 -8px @warning-color,
-            16px 8px 0 -8px @warning-color,
-            0 18px 0 -8px @warning-color,
-            -16px 8px 0 -8px @warning-color,
-            -16px -8px 0 -8px @warning-color;
+            0 -18px 0 -8px var(--animal-rate-active-color),
+            16px -8px 0 -8px var(--animal-rate-active-color),
+            16px 8px 0 -8px var(--animal-rate-active-color),
+            0 18px 0 -8px var(--animal-rate-active-color),
+            -16px 8px 0 -8px var(--animal-rate-active-color),
+            -16px -8px 0 -8px var(--animal-rate-active-color);
     }
 
     100% {

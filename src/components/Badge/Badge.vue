@@ -126,14 +126,14 @@ const indicatorClass = computed(() => [
     transform: translate(var(--badge-shift-x), var(--badge-shift-y));
     transform-origin: 100% 0;
     background: #fc736d;
-    color: #fff;
+    color: var(--animal-text-on-accent);
     font-family: inherit;
     font-weight: 700;
     line-height: 1;
     white-space: nowrap;
     border-radius: 999px;
     // 奶油色描边：与 Avatar 的贴纸描边一致，把角标从被覆盖的元素上分离出来
-    border: 2px solid @bg-color;
+    border: 2px solid var(--animal-badge-border-color);
     box-shadow: @shadow-sm;
     animation: animal-badge-zoom-in 0.25s @motion-ease;
 }
@@ -193,65 +193,65 @@ const indicatorClass = computed(() => [
 }
 
 // ---------- Color ----------
-// 与 Card / Tag 同一调色板；浅色底（app-yellow / lime-green / yellow-green）换深色文字保证可读
+// 与 Card 和 Tag 共用彩色底上的文字色。
 .animal-badge--color-app-red {
     background: #fc736d;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-app-pink {
     background: #f8a6b2;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-app-orange {
     background: #e59266;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-app-yellow {
     background: #f7cd67;
-    color: #725d42;
+    color: var(--animal-text-on-yellow);
 }
 
 .animal-badge--color-app-teal {
     background: #82d5bb;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-app-green {
     background: #8ac68a;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-app-blue {
     background: #889df0;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-purple {
     background: #b77dee;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-lime-green {
     background: #d1da49;
-    color: #3d5a1a;
+    color: var(--animal-text-on-lime);
 }
 
 .animal-badge--color-yellow-green {
     background: #ecdf52;
-    color: #725d42;
+    color: var(--animal-text-on-yellow);
 }
 
 .animal-badge--color-brown {
     background: #9a835a;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 .animal-badge--color-warm-peach-pink {
     background: #e18c6f;
-    color: #fff;
+    color: var(--animal-text-on-accent);
 }
 
 // ---------- Motion ----------

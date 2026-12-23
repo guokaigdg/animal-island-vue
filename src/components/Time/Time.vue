@@ -83,16 +83,15 @@ const rootClass = computed(() => ['animal-time', isGame.value && 'animal-time--g
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--animal-spacing-md, @spacing-md);
+    gap: var(--animal-spacing-md);
     box-sizing: border-box;
     width: fit-content;
     padding: 20px 32px 15px 32px;
     border-radius: 20px;
-    background: var(--animal-bg-color, @bg-color);
-    box-shadow: var(--animal-shadow-sm, @shadow-sm);
-    font-family: var(--animal-font-family, @font-family);
-    animation: animal-time-fade-in var(--animal-motion-duration-slow, @motion-duration-slow)
-        var(--animal-motion-ease, @motion-ease);
+    background: var(--animal-time-background, var(--animal-bg-color));
+    box-shadow: var(--animal-shadow-sm);
+    font-family: var(--animal-font-family);
+    animation: animal-time-fade-in var(--animal-motion-duration-slow) var(--animal-motion-ease);
 
     // 上方时钟：HH:MM，等宽数字；数字与冒号处于同一文本行
     &__clock {
@@ -118,25 +117,25 @@ const rootClass = computed(() => ['animal-time', isGame.value && 'animal-time--g
     &__date {
         display: inline-flex;
         align-items: center;
-        gap: var(--animal-spacing-xs, @spacing-xs);
+        gap: var(--animal-spacing-xs);
         padding: 4px 14px;
         border-radius: 999px;
-        background: var(--animal-primary-color-bg, @primary-color-bg);
-        font-size: var(--animal-font-size-sm, @font-size-sm);
+        background: var(--animal-primary-color-bg);
+        font-size: var(--animal-font-size-sm);
         font-weight: 700;
-        color: var(--animal-text-color-secondary, @text-color-secondary);
+        color: var(--animal-text-color-secondary);
         white-space: nowrap;
     }
 
     &__weekday {
-        color: var(--animal-primary-color, @primary-color);
+        color: var(--animal-time-weekday-color, var(--animal-primary-color));
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 1px;
     }
 
     &__dot {
-        color: var(--animal-text-color-disabled, @text-color-disabled);
+        color: var(--animal-text-color-disabled);
     }
 
     &__month-day {

@@ -591,6 +591,10 @@ You are a senior Vue 3 engineer. Generate a **single self-contained `index.html`
 - **Vue-only notes**: callback is the `@data-click` event, not a prop function; `ReactNode` becomes `string | VNode` (`tooltip.render` returns `VNode | VNode[] | string | number | null`); SVG shapes are drawn by `h()` render functions and presentation attributes MUST be kebab-case (`stroke-width` / `fill-opacity` / `text-anchor` — Vue does not camel→kebab convert like React JSX); no dayjs dependency — time formatting uses native `Date` with identical HH:mm / YYYY-MM-DD HH:mm:ss output.
 
 
+### ConfigProvider
+
+Use `<ConfigProvider mode="dark">` for a local theme. Use `data-theme="system"` on the document root to follow OS settings. Apply the palette below to light surfaces. In dark mode pair semantic backgrounds with their foreground variables, including on overlays.
+
 ## HARD RULES (must obey — disqualifies the output if violated)
 
 1. Never use pure black (#000) or near-black (#111) text. Use #794f27 / #725d42 / #8a7b66.

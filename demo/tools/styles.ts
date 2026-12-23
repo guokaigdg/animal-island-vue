@@ -11,15 +11,15 @@ export interface ApiRow {
 export const sectionStyle: CSSProperties = {
     marginBottom: '36px',
     padding: '24px',
-    background: '#fff',
+    background: 'var(--animal-bg-panel)',
     borderRadius: '12px',
-    border: '1px solid #e8e2d6',
+    border: '1px solid var(--animal-border-color-light)',
 };
 
 export const sectionTitleStyle: CSSProperties = {
     fontSize: '18px',
     fontWeight: 600,
-    color: '#725d42',
+    color: 'var(--animal-text-color-container)',
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
@@ -29,14 +29,14 @@ export const tagStyle: CSSProperties = {
     fontSize: '10px',
     padding: '2px 8px',
     borderRadius: '20px',
-    background: '#f0e8d8',
-    color: '#a08060',
+    background: 'var(--animal-bg-color-secondary)',
+    color: 'var(--demo-tag-text)',
     fontWeight: 500,
 };
 
 export const labelStyle: CSSProperties = {
     fontSize: '14px',
-    color: '#a0936e',
+    color: 'var(--animal-text-color-icon)',
     marginTop: '20px',
     marginBottom: '20px',
     fontWeight: 500,
@@ -50,14 +50,14 @@ export const demoBodyStyle: CSSProperties = {
 export const demoBoxStyle: CSSProperties = {
     marginTop: '12px',
     padding: '16px',
-    background: '#faf8f3',
+    background: 'var(--demo-sample-bg)',
     borderRadius: '12px',
-    border: '1px solid #e8e2d6',
+    border: '1px solid var(--animal-border-color-light)',
 };
 
 export const textStyle: CSSProperties = {
     fontSize: '13px',
-    color: '#8a7b66',
+    color: 'var(--animal-text-color-muted)',
     margin: 0,
 };
 
@@ -67,8 +67,8 @@ export const demoDashedBoxStyle: CSSProperties = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '16px',
-    background: 'rgb(250, 248, 242)',
-    border: '1px dashed rgb(224, 216, 200)',
+    background: 'var(--animal-bg-dashed)',
+    border: '1px dashed var(--demo-sample-border)',
     borderRadius: '18px',
 };
 

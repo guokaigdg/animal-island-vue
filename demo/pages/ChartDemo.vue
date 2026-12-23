@@ -170,7 +170,7 @@ function onDataClick(event: ChartDataEvent) {
 <style scoped>
 .note {
     font-size: 13px;
-    color: #8a7b66;
+    color: var(--animal-text-color-muted);
     line-height: 1.7;
     margin: 8px 0;
 }
@@ -188,21 +188,21 @@ function onDataClick(event: ChartDataEvent) {
     align-items: flex-start;
     gap: 2px;
     padding: 8px 14px;
-    border: 1px solid #e8e2d6;
+    border: 1px solid var(--animal-border-color-light);
     border-radius: 12px;
-    background: #faf8f3;
-    color: #725d42;
+    background: var(--demo-sample-bg);
+    color: var(--animal-text-color-container);
     font: inherit;
     cursor: pointer;
     transition: all 0.15s;
 }
 .catalog-item:hover {
-    background: #e5dcc8;
+    background: var(--demo-chart-hover);
 }
 .catalog-item.active {
-    background: #b7c6e5;
-    border-color: #b7c6e5;
-    color: #fff;
+    background: var(--demo-chart-active);
+    border-color: var(--demo-chart-active);
+    color: var(--animal-text-on-primary);
 }
 .catalog-item strong {
     font-size: 13px;

@@ -144,13 +144,13 @@ const cellStyle: CSSProperties = {
     gap: '8px',
     padding: '14px 6px',
     borderRadius: '10px',
-    background: '#fff',
+    background: 'var(--animal-bg-panel)',
     border: '1px solid transparent',
 };
 
 const cellLabelStyle: CSSProperties = {
     fontSize: '11px',
-    color: '#a0936e',
+    color: 'var(--animal-text-color-icon)',
     fontFamily: "'SF Mono', 'Fira Code', Consolas, monospace",
     wordBreak: 'break-all',
     textAlign: 'center',
@@ -158,7 +158,7 @@ const cellLabelStyle: CSSProperties = {
 
 const cellZhStyle: CSSProperties = {
     fontSize: '13px',
-    color: '#725d42',
+    color: 'var(--animal-text-color-container)',
     fontWeight: 600,
 };
 
@@ -175,8 +175,8 @@ const compactCellStyle: CSSProperties = {
     alignItems: 'center',
     gap: '6px',
     padding: '12px 6px',
-    background: '#faf8f3',
-    border: '1px solid #e8e2d6',
+    background: 'var(--demo-sample-bg)',
+    border: '1px solid var(--animal-border-color-light)',
     borderRadius: '12px',
 };
 </script>
@@ -195,7 +195,7 @@ const compactCellStyle: CSSProperties = {
                 href="https://github.com/guokaigdg/naive-icons"
                 target="_blank"
                 rel="noreferrer"
-                :style="{ color: '#725d42' }"
+                :style="{ color: 'var(--animal-text-color-container)' }"
             >
                 naive-icons-vue
             </a>
@@ -212,7 +212,7 @@ const compactCellStyle: CSSProperties = {
                 href="https://github.com/guokaigdg/naive-icons"
                 target="_blank"
                 rel="noreferrer"
-                :style="{ color: '#725d42' }"
+                :style="{ color: 'var(--animal-text-color-container)' }"
             >
                 https://github.com/guokaigdg/naive-icons
             </a>
@@ -249,12 +249,12 @@ const compactCellStyle: CSSProperties = {
         <div :style="{ maxWidth: '280px', marginBottom: '8px' }">
             <Input v-model="filter" allow-clear placeholder="输入关键字筛选图标名" />
         </div>
-        <div :style="{ fontSize: '13px', color: '#a0936e', marginBottom: '4px' }">
+        <div :style="{ fontSize: '13px', color: 'var(--animal-text-color-icon)', marginBottom: '4px' }">
             当前显示 {{ shownIcons.length }} / {{ ALL_ICONS.length }}
         </div>
         <div
             :style="{
-                border: '1px solid #e8e2d6',
+                border: '1px solid var(--animal-border-color-light)',
                 borderRadius: '12px',
                 overflow: 'hidden',
                 padding: '18px 16px',
@@ -314,7 +314,9 @@ const compactCellStyle: CSSProperties = {
             <Tag v-for="g in shownGroups" :key="g.slug">{{ g.title }} · {{ g.icons.length }}</Tag>
         </div>
         <div v-for="g in shownGroups" :key="g.slug" :style="{ marginBottom: '18px' }">
-            <div :style="{ fontSize: '13px', color: '#794f27', marginBottom: '4px' }">{{ g.title }}</div>
+            <div :style="{ fontSize: '13px', color: 'var(--animal-text-color)', marginBottom: '4px' }">
+                {{ g.title }}
+            </div>
             <div :style="compactGridStyle">
                 <div v-for="name in g.icons" :key="name" :style="compactCellStyle">
                     <component :is="resolveIcon(name)" :size="24" />

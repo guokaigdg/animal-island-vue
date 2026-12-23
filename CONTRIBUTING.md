@@ -7,7 +7,7 @@
 
 ```bash
 npm install
-npm run docs:dev   # VitePress 站点，包含实时组件演示
+npm run dev        # 组件演示站点
 npm run build      # 构建库到 dist/
 npm run typecheck  # vue-tsc 严格类型检查
 ```
@@ -19,7 +19,8 @@ npm run typecheck  # vue-tsc 严格类型检查
 ```
 src/
   components/   # 每个组件一个文件夹（.vue + index.ts）
-  styles/       # variables.less、themes/default.less、reset.less、index.less
+  theme/        # TypeScript 主题算法、设计变量与 Vue 上下文
+  styles/       # 运行时变量、基础样式和生成的主题 CSS
   index.ts      # 公共入口 — 每个导出的组件必须在此列出
 docs/
   .vitepress/   # 站点配置和主题覆盖
@@ -32,9 +33,9 @@ docs/
 - **Less + BEM。** 在 scoped `<style lang="less">` 块中使用 BEM 命名构建组件样式
   （`.animal-btn`、`.animal-btn--primary`、`.animal-btn__icon`）。使用
   `@import '@/styles/variables.less'` 导入共享变量。
-- **设计令牌。** 新的颜色/间距/圆角应添加到 `src/styles/variables.less`
-  （Less 变量），并通过 `src/styles/themes/default.less` 导出为 CSS 自定义属性
-  —— 不要在组件中硬编码。
+- **设计令牌。** 在 `src/theme/tokens.ts` 定义语义变量和组件变量。修改后运行
+  `npm run theme:generate` 更新 `src/styles/themes/default.css`，并核对明暗两套配色。
+  `src/styles/variables.less` 只维护 Less 别名。
 - **TypeScript 严格模式。** 公共 API 中不允许使用 `any`。优先使用
   `defineProps<Props>()` 泛型，并从每个组件的 `index.ts` 重新导出 props 类型。
 - **组合式 API + `<script setup>`** 用于所有组件。
@@ -66,6 +67,6 @@ docs(table): 文档化插槽渲染
 ## Pull Request
 
 1. Fork 并创建功能分支。
-2. 本地运行 `npm run typecheck && npm run build && npm run docs:build`。
+2. 本地运行 `npm run typecheck && npm run build && npm run build:demo`。
 3. 在 `CHANGELOG.md` 的 `## [Unreleased]` 下更新内容。
 4. 用简短摘要和截图/GIF（针对视觉变更）打开 PR。

@@ -56,8 +56,6 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
 <style lang="less" scoped>
 @import '@/styles/variables.less';
 
-// Button deliberately uses compile-time Less variables (not var(--animal-*))
-// so its light appearance stays identical even when the page switches to dark.
 .animal-btn {
     position: relative;
     display: inline-flex;
@@ -78,7 +76,7 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
     box-shadow: @shadow-sm;
 
     &:focus-visible {
-        outline: 2px solid @primary-color;
+        outline: 2px solid var(--animal-focus-primary);
         outline-offset: 2px;
     }
 
@@ -109,19 +107,19 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
 
     // ---------- Type: default ----------
     &--default {
-        color: @text-color;
-        background: @bg-color;
-        border-color: @border-color;
+        color: var(--animal-button-color);
+        background: var(--animal-button-background);
+        border-color: var(--animal-button-border-color);
 
         &:hover:not(:disabled) {
-            color: @primary-color;
-            border-color: @primary-color;
+            color: var(--animal-primary-color-text);
+            border-color: var(--animal-button-border-hover);
             box-shadow: @shadow-base;
             transform: translateY(-1px);
         }
         &:active:not(:disabled) {
-            color: @primary-color-active;
-            border-color: @primary-color-active;
+            color: var(--animal-button-text-active);
+            border-color: var(--animal-button-border-active);
             transform: translateY(0);
             box-shadow: @shadow-sm;
         }
@@ -129,43 +127,48 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
 
     // ---------- Type: primary ----------
     &--primary {
-        color: @warm-color;
-        background: @cream-color;
-        border-color: @cream-color;
-        box-shadow: 0 5px 0 0 @shadow-warm;
+        color: var(--animal-button-primary-color);
+        background: var(--animal-button-primary-bg);
+        border-color: var(--animal-button-primary-bg);
+        box-shadow: 0 5px 0 0 var(--animal-button-primary-shadow);
+
+        // Keep the primary border's original specificity for danger and loading combinations.
+        &:where(.animal-btn--ghost) {
+            border-color: var(--animal-button-ghost-border);
+        }
 
         &:hover:not(:disabled) {
             transform: translateY(-1px);
-            box-shadow: 0 6px 0 0 @shadow-warm;
+            box-shadow: 0 6px 0 0 var(--animal-button-primary-shadow);
         }
         &:active:not(:disabled) {
             transform: translateY(2px);
-            box-shadow: 0 1px 0 0 @shadow-warm;
+            box-shadow: 0 1px 0 0 var(--animal-button-primary-shadow);
         }
     }
 
     // ---------- Type: dashed ----------
     &--dashed {
-        color: @text-color;
-        background: @bg-color;
-        border-color: @border-color;
+        color: var(--animal-button-color);
+        background: var(--animal-button-background);
+        border-color: var(--animal-button-border-color);
         border-style: dashed;
 
         &:hover:not(:disabled) {
-            color: @primary-color;
-            border-color: @primary-color;
+            color: var(--animal-primary-color-text);
+            border-color: var(--animal-button-border-hover);
             transform: translateY(-1px);
         }
         &:active:not(:disabled) {
-            color: @primary-color-active;
-            border-color: @primary-color-active;
+            color: var(--animal-button-text-active);
+            border-color: var(--animal-button-border-active);
             transform: translateY(0);
         }
     }
 
     // ---------- Type: text ----------
     &--text {
-        color: @text-color;
+        color: var(--animal-button-color);
         background: transparent;
         border-color: transparent;
         box-shadow: none;
@@ -174,39 +177,41 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
             background: @bg-color-secondary;
         }
         &:active:not(:disabled) {
-            background: darken(@bg-color-secondary, 5%);
+            background: @bg-color-secondary-active;
         }
     }
 
     // ---------- Type: link ----------
     &--link {
-        color: @primary-color;
+        color: var(--animal-primary-color-text);
         background: transparent;
         border-color: transparent;
         box-shadow: none;
 
         &:hover:not(:disabled) {
-            color: @primary-color-hover;
+            color: var(--animal-button-text-hover);
             opacity: 0.85;
         }
         &:active:not(:disabled) {
-            color: @primary-color-active;
+            color: var(--animal-button-text-active);
         }
     }
 
     // ---------- Danger ----------
     &--danger.animal-btn--primary {
-        color: @text-on-error;
+        color: var(--animal-btn-danger-foreground, @text-on-error);
         background: @error-color;
         border-color: @error-color;
         box-shadow: 0 5px 0 0 @error-color-active;
 
         &:hover:not(:disabled) {
+            --animal-btn-danger-foreground: var(--animal-text-on-error-hover);
             background: @error-color-hover;
             border-color: @error-color-hover;
             box-shadow: 0 6px 0 0 @error-color-active;
         }
         &:active:not(:disabled) {
+            --animal-btn-danger-foreground: var(--animal-text-on-error-active);
             background: @error-color-active;
             border-color: @error-color-active;
             box-shadow: 0 1px 0 0 @error-color-active;
@@ -214,24 +219,24 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
     }
     &--danger.animal-btn--default,
     &--danger.animal-btn--dashed {
-        color: @error-color;
+        color: var(--animal-error-color-text);
         border-color: @error-color;
 
         &:hover:not(:disabled) {
-            color: @error-color;
+            color: var(--animal-error-color-text);
             border-color: @error-color-hover;
         }
         &:active:not(:disabled) {
-            color: @error-color;
+            color: var(--animal-error-color-text);
             border-color: @error-color-active;
         }
     }
     &--danger.animal-btn--text,
     &--danger.animal-btn--link {
-        color: @error-color;
+        color: var(--animal-error-color-text);
         &:hover:not(:disabled),
         &:active:not(:disabled) {
-            color: @error-color-active;
+            color: var(--animal-button-danger-text-active);
         }
     }
 
@@ -241,12 +246,12 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
         box-shadow: none;
     }
     &--ghost.animal-btn--primary {
-        color: @primary-color;
+        color: var(--animal-primary-color-text);
         background: transparent;
         box-shadow: none;
 
         &:hover:not(:disabled) {
-            color: @primary-color-hover;
+            color: var(--animal-button-text-hover);
             border-color: @primary-color-hover;
             background: @primary-color-bg;
         }
@@ -263,15 +268,22 @@ defineSlots<{ default?: () => unknown; icon?: () => unknown }>();
         cursor: default;
         pointer-events: none;
         box-shadow: none;
-        background: #0ec4b6;
-        border: 4px solid #4de2da;
-        color: #fff;
-        background-image: repeating-linear-gradient(-45deg, #0ec4b6, #0ec4b6 10px, #01b0a7 10px, #01b0a7 20px);
+        background: var(--animal-button-loading-bg);
+        border: 4px solid var(--animal-button-loading-border);
+        color: var(--animal-text-on-primary);
+        background-image: repeating-linear-gradient(
+            -45deg,
+            var(--animal-button-loading-bg),
+            var(--animal-button-loading-bg) 10px,
+            var(--animal-button-loading-stripe) 10px,
+            var(--animal-button-loading-stripe) 20px
+        );
         background-size: 28.28px 28.28px;
         animation: animal-btn-loading 1s linear infinite;
     }
 
     &__icon {
+        color: var(--animal-button-icon-foreground);
         display: inline-flex;
         align-items: center;
     }

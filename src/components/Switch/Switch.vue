@@ -114,7 +114,7 @@ function handleKeyDown(e: KeyboardEvent) {
     min-width: 52px;
     height: 28px;
     padding: 0;
-    background: @shadow-soft;
+    background: var(--animal-switch-track);
     border: 2.5px solid @shadow-soft-hover;
     border-radius: 50px;
     cursor: pointer;
@@ -126,7 +126,7 @@ function handleKeyDown(e: KeyboardEvent) {
         border-color: @shadow-soft-strong;
     }
     &:focus-visible {
-        outline: 2px solid #ffcc00;
+        outline: 2px solid var(--animal-focus);
         outline-offset: 2px;
     }
 
@@ -137,7 +137,7 @@ function handleKeyDown(e: KeyboardEvent) {
         left: 2px;
         width: 21px;
         height: 21px;
-        background: rgb(247, 243, 223);
+        background: var(--animal-bg-container);
         border: 2.5px solid @shadow-soft-hover;
         border-radius: 50%;
         transition: all @motion-duration-base @motion-ease;
@@ -151,7 +151,7 @@ function handleKeyDown(e: KeyboardEvent) {
         padding: 0 8px 0 28px;
         font-size: 11px;
         font-weight: 700;
-        color: #fff;
+        color: var(--animal-switch-color);
         white-space: nowrap;
         line-height: 1;
         text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
@@ -170,13 +170,13 @@ function handleKeyDown(e: KeyboardEvent) {
 
     // ---------- Checked ----------
     &--checked {
-        background: #86d67a;
+        background: var(--animal-switch-checked-track);
         border-color: @success-color;
         box-shadow: inset 0 2px 4px rgba(90, 158, 30, 0.2);
 
         &:hover:not(.animal-switch--disabled) {
             border-color: @success-color-active;
-            background: #7ccc70;
+            background: var(--animal-switch-checked-hover);
         }
 
         .animal-switch__handle {
@@ -185,6 +185,7 @@ function handleKeyDown(e: KeyboardEvent) {
         }
         .animal-switch__inner {
             padding: 0 28px 0 8px;
+            color: var(--animal-switch-checked-color);
         }
         .animal-switch__spinner {
             border-color: @success-color;

@@ -227,7 +227,7 @@ function handleFocusOut(e: FocusEvent) {
     outline: none;
 
     &:focus-visible {
-        outline: 2px solid var(--animal-primary-color, #19c8b9);
+        outline: 2px solid var(--animal-carousel-focus, var(--animal-primary-color));
         outline-offset: 3px;
     }
 
@@ -235,7 +235,7 @@ function handleFocusOut(e: FocusEvent) {
         position: relative;
         overflow: hidden;
         min-height: 180px;
-        background: rgb(247, 243, 223);
+        background: var(--animal-carousel-background);
         border-radius: 20px;
     }
 
@@ -269,9 +269,9 @@ function handleFocusOut(e: FocusEvent) {
         width: 42px;
         height: 42px;
         padding: 0;
-        border: 1.5px solid rgba(121, 79, 39, 0.16);
+        border: 1.5px solid var(--animal-carousel-control-border);
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.92);
+        background: var(--animal-carousel-control-bg);
         color: var(--animal-text-color, #794f27);
         cursor: pointer;
         transform: translateY(-50%);
@@ -299,7 +299,7 @@ function handleFocusOut(e: FocusEvent) {
         }
 
         &:focus-visible {
-            outline: 2px solid var(--animal-primary-color, #19c8b9);
+            outline: 2px solid var(--animal-carousel-focus, var(--animal-primary-color));
             outline-offset: 2px;
         }
 
@@ -335,7 +335,7 @@ function handleFocusOut(e: FocusEvent) {
         gap: 2px;
         padding: 7px 10px;
         border-radius: 50px;
-        background: rgba(255, 255, 255, 0.85);
+        background: var(--animal-carousel-dots-bg);
         transform: translateX(-50%);
     }
 
@@ -358,14 +358,14 @@ function handleFocusOut(e: FocusEvent) {
             width: 10px;
             height: 10px;
             border-radius: 50px;
-            background: #d4c9b4;
+            background: var(--animal-carousel-dot-color);
             transform: translate(-50%, -50%);
             transition: all var(--animal-motion-duration-base, 0.2s)
                 var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
         }
 
         &:focus-visible {
-            outline: 2px solid var(--animal-primary-color, #19c8b9);
+            outline: 2px solid var(--animal-carousel-focus, var(--animal-primary-color));
             outline-offset: 2px;
         }
 
@@ -383,9 +383,9 @@ function handleFocusOut(e: FocusEvent) {
         min-width: 58px;
         height: 32px;
         padding: 0 12px;
-        border: 1.5px solid rgba(121, 79, 39, 0.16);
+        border: 1.5px solid var(--animal-carousel-control-border);
         border-radius: 50px;
-        background: rgba(255, 255, 255, 0.92);
+        background: var(--animal-carousel-control-bg);
         color: var(--animal-text-color, #794f27);
         font-family: inherit;
         font-size: 12px;
@@ -399,7 +399,7 @@ function handleFocusOut(e: FocusEvent) {
         }
 
         &:focus-visible {
-            outline: 2px solid var(--animal-primary-color, #19c8b9);
+            outline: 2px solid var(--animal-carousel-focus, var(--animal-primary-color));
             outline-offset: 2px;
         }
     }

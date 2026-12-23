@@ -1,6 +1,8 @@
 // 全局样式 (Less + CSS Custom Properties)
 import './styles/index.less';
 
+export * from './theme';
+
 // Nunito（latin subset only）
 import '@fontsource/nunito/latin-500.css';
 import '@fontsource/nunito/latin-700.css';

@@ -49,7 +49,7 @@ const checkLabelStyle = {
     alignItems: 'center',
     gap: '6px',
     fontSize: '13px',
-    color: '#8a7b66',
+    color: 'var(--animal-text-color-muted)',
     cursor: 'pointer',
 };
 

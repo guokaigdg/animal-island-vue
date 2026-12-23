@@ -45,13 +45,13 @@ const hovered = ref(false);
 .title {
     font-size: 15px;
     font-weight: 700;
-    color: #725d42;
+    color: var(--animal-text-color-container);
     margin-top: 12px;
     margin-bottom: 6px;
 }
 .desc {
     font-size: 13px;
-    color: #7c5734;
+    color: var(--demo-card-desc);
     line-height: 1.6;
     display: -webkit-box;
     -webkit-line-clamp: 3;

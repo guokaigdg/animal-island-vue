@@ -841,7 +841,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
 
 .animal-calendar {
     --animal-calendar-accent: @primary-color;
-    --animal-calendar-accent-soft: fade(@primary-color, 14%);
+    --animal-calendar-accent-soft: color-mix(in srgb, var(--animal-primary-color) 14%, transparent);
     --animal-calendar-accent-tint: @primary-color-bg;
     --animal-calendar-header-height: calc(32px * @base-scale);
     --animal-calendar-number-size: calc(@number-size * @base-scale);
@@ -880,17 +880,17 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     border: none;
     border-radius: 10px;
     background: transparent;
-    color: #a0936e;
+    color: var(--animal-text-color-icon);
     cursor: pointer;
     transition: all @motion-duration-fast @motion-ease;
 
     &:hover {
-        background: fade(@warm-color-soft, 10%);
-        color: var(--animal-calendar-accent);
+        background: var(--animal-bg-hover);
+        color: var(--animal-calendar-accent-text, var(--animal-calendar-accent));
     }
 
     &:focus-visible {
-        outline: 2px solid var(--animal-calendar-accent);
+        outline: 2px solid var(--animal-calendar-focus, var(--animal-calendar-accent));
         outline-offset: 1px;
     }
 }
@@ -907,7 +907,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     padding: @spacing-xs @spacing-md;
     border-radius: @border-radius-sm;
     background: @bg-color-input;
-    color: @warm-color-soft;
+    color: var(--animal-calendar-color);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.01em;
@@ -929,7 +929,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     border: none;
     border-radius: 10px;
     background: transparent;
-    color: #8a7b66;
+    color: var(--animal-text-color-muted);
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
@@ -937,12 +937,12 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     transition: all @motion-duration-fast @motion-ease;
 
     &:hover {
-        background: fade(@warm-color-soft, 10%);
-        color: @warm-color-soft;
+        background: var(--animal-bg-hover);
+        color: var(--animal-calendar-color);
     }
 
     &:focus-visible {
-        outline: 2px solid var(--animal-calendar-accent);
+        outline: 2px solid var(--animal-calendar-focus, var(--animal-calendar-accent));
         outline-offset: 1px;
     }
 }
@@ -952,13 +952,13 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     position: relative;
     /* 上下左右都留出内边距：下方额外为 2 行事项带预留高度（表格自身只占 6 行日期） */
     padding: @body-pad @body-pad calc(var(--animal-calendar-row-height) * 2 + 6px + @body-pad);
-    border: 1.5px solid #e8dcc8;
+    border: 1.5px solid var(--animal-border-color-container);
     border-radius: @border-radius-lg;
     background:
         radial-gradient(circle, rgba(196, 184, 158, 0.15) 1.1px, transparent 1.1px) 0 0 / 28px 28px,
         radial-gradient(circle, rgba(196, 184, 158, 0.1) 0.8px, transparent 0.8px) 7px 7px / 14px 14px,
-        #fffdf7;
-    box-shadow: 0 6px 18px rgba(61, 52, 40, 0.12);
+        var(--animal-calendar-background);
+    box-shadow: var(--animal-shadow-popup);
 }
 
 .animal-calendar__table {
@@ -969,7 +969,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
 
 .animal-calendar__week-cell {
     height: var(--animal-calendar-header-height);
-    color: @text-color-disabled;
+    color: var(--animal-calendar-weekday);
     font-size: @font-size-sm;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -990,11 +990,11 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     transition: background @motion-duration-fast @motion-ease;
 
     &:hover {
-        background: #f4f0e4;
+        background: var(--animal-calendar-hover-bg);
     }
 
     &:focus-visible {
-        outline: 2px solid var(--animal-calendar-accent);
+        outline: 2px solid var(--animal-calendar-focus, var(--animal-calendar-accent));
         outline-offset: -2px;
     }
 }
@@ -1020,7 +1020,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     width: var(--animal-calendar-number-size);
     height: var(--animal-calendar-number-size);
     border-radius: 50%;
-    color: @warm-color-soft;
+    color: var(--animal-calendar-color);
     /* 字号固定 13px：日期圆直径会随面板放大，但数字本身再放大就会溢出圆外 */
     font-size: 13px;
     font-weight: 500;
@@ -1030,18 +1030,18 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
 }
 
 .animal-calendar__cell:hover .animal-calendar__day-number {
-    color: #5a4530;
+    color: var(--animal-calendar-hover-color);
     font-weight: 700;
 }
 
 .animal-calendar__cell--outside .animal-calendar__day-number {
-    color: @text-color-disabled;
+    color: var(--animal-text-color-subtle);
     font-weight: 400;
 }
 
 .animal-calendar__cell--today .animal-calendar__day-number {
     box-shadow: inset 0 0 0 1.5px var(--animal-calendar-accent);
-    color: var(--animal-calendar-accent);
+    color: var(--animal-calendar-accent-text, var(--animal-calendar-accent));
     font-weight: 700;
 }
 
@@ -1049,7 +1049,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
 .animal-calendar__cell--selected:hover .animal-calendar__day-number {
     background: var(--animal-calendar-accent);
     box-shadow: none;
-    color: #fff;
+    color: var(--animal-text-on-primary);
     font-weight: 700;
 }
 
@@ -1060,7 +1060,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     padding: 1px 5px;
     border-radius: 8px;
     background: var(--animal-calendar-accent-soft);
-    color: var(--animal-calendar-accent);
+    color: var(--animal-calendar-accent-text, var(--animal-calendar-accent));
     font-size: 10px;
     font-weight: 700;
     line-height: 1.5;
@@ -1097,7 +1097,7 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
     border: 1px solid var(--animal-calendar-accent-soft);
     border-radius: 10px;
     background: var(--animal-calendar-accent-soft);
-    color: @warm-color-soft;
+    color: var(--animal-calendar-color);
     /* 字号随面板缩放，固定 11px 会让大面板显得字太小 */
     font-size: calc(11px * @base-scale);
     font-weight: 600;
@@ -1136,32 +1136,32 @@ function handleCellMouseDown(event: MouseEvent, index: number) {
 /* 事项配色：实色圆点色系，保留一件一色 */
 .animal-calendar__event[data-color='teal'] {
     border-color: rgba(244, 150, 40, 0.5);
-    background: #ffe4cc;
-    color: #b04a1f;
+    background: color-mix(in srgb, #ffe4cc, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #b04a1f, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 
 .animal-calendar__event[data-color='amber'] {
     border-color: rgba(255, 193, 7, 0.5);
-    background: #fff3d1;
-    color: #8a6a08;
+    background: color-mix(in srgb, #fff3d1, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #8a6a08, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 
 .animal-calendar__event[data-color='coral'] {
     border-color: rgba(255, 138, 101, 0.5);
-    background: #ffe7de;
-    color: #a44b32;
+    background: color-mix(in srgb, #ffe7de, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #a44b32, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 
 .animal-calendar__event[data-color='green'] {
     border-color: rgba(111, 186, 44, 0.5);
-    background: #eaf6db;
-    color: #4a7a1d;
+    background: color-mix(in srgb, #eaf6db, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #4a7a1d, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 
 .animal-calendar__event[data-color='purple'] {
     border-color: rgba(155, 127, 224, 0.5);
-    background: #f0eafb;
-    color: #6849b8;
+    background: color-mix(in srgb, #f0eafb, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #6849b8, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 
 /* 拖拽创建预览条：虚线描边区别于已有事项 */

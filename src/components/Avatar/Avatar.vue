@@ -182,8 +182,8 @@ export default defineComponent({
     overflow: hidden;
     vertical-align: middle;
     user-select: none;
-    background: @primary-color-bg;
-    color: @primary-color;
+    background: var(--animal-avatar-background);
+    color: var(--animal-avatar-color);
     font-weight: 600;
     border-radius: 999px; // 圆形
 }

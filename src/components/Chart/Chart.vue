@@ -772,7 +772,7 @@ export default defineComponent({
                                                                         cx: mark.x,
                                                                         cy: mark.y,
                                                                         r: 7,
-                                                                        fill: 'var(--animal-bg-color, #f8f8f0)',
+                                                                        fill: 'var(--animal-chart-background, var(--animal-bg-color))',
                                                                         stroke: mark.point.color,
                                                                         'stroke-width': 2.5,
                                                                     })
@@ -959,8 +959,8 @@ function isVNodeValue(value: unknown): boolean {
     padding: 20px;
     border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
     border-radius: 20px;
-    background: var(--animal-bg-color, #f8f8f0);
-    color: var(--animal-text-color, #794f27);
+    background: var(--animal-chart-background, var(--animal-bg-color));
+    color: var(--animal-chart-color, var(--animal-text-color));
     font-family: var(--animal-font-family, 'Nunito', 'Noto Sans SC');
 }
 .animal-chart__header {
@@ -969,7 +969,7 @@ function isVNodeValue(value: unknown): boolean {
 .animal-chart__title {
     font-size: 17px;
     font-weight: 800;
-    color: var(--animal-text-color, #794f27);
+    color: var(--animal-chart-color, var(--animal-text-color));
 }
 .animal-chart__description {
     margin-top: 6px;
@@ -1018,6 +1018,11 @@ function isVNodeValue(value: unknown): boolean {
     }
     .chart-value-label {
         fill: var(--animal-text-color, #725d42);
+        // 漏斗、地图等图形的填充色和透明度不固定，先描边再绘制文字。
+        paint-order: var(--animal-chart-label-paint-order, inherit);
+        stroke: var(--animal-chart-label-stroke);
+        stroke-linejoin: var(--animal-chart-label-stroke-join, inherit);
+        stroke-width: var(--animal-chart-label-stroke-width, inherit);
         font-size: 12px;
         font-weight: 700;
         pointer-events: none;
@@ -1051,7 +1056,7 @@ function isVNodeValue(value: unknown): boolean {
         opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
         filter 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     &:focus-visible {
-        outline: 2px solid var(--animal-primary-color, #19c8b9);
+        outline: 2px solid var(--animal-chart-focus, var(--animal-primary-color));
         outline-offset: 4px;
     }
 }
@@ -1063,7 +1068,7 @@ function isVNodeValue(value: unknown): boolean {
     opacity: 0.24;
 }
 .animal-chart__mark-active {
-    filter: drop-shadow(0 2px 3px rgba(61, 52, 40, 0.18));
+    filter: drop-shadow(0 2px 3px var(--animal-shadow-color-overlay));
 }
 .animal-chart__crosshair,
 .animal-chart__indicators {
@@ -1106,7 +1111,7 @@ function isVNodeValue(value: unknown): boolean {
     gap: 8px 16px;
     margin-top: 12px;
     font-size: 12px;
-    color: var(--animal-text-color, #794f27);
+    color: var(--animal-chart-color, var(--animal-text-color));
     span {
         color: inherit;
         overflow-wrap: anywhere;
@@ -1123,7 +1128,7 @@ function isVNodeValue(value: unknown): boolean {
             background: var(--animal-border-color-light, #e5dcc8);
         }
         &:focus-visible {
-            outline: 2px solid var(--animal-primary-color, #19c8b9);
+            outline: 2px solid var(--animal-chart-focus, var(--animal-primary-color));
             outline-offset: 2px;
         }
     }
@@ -1162,7 +1167,7 @@ function isVNodeValue(value: unknown): boolean {
             text-decoration: line-through;
         }
         &:focus-visible {
-            outline: 2px solid var(--animal-primary-color, #19c8b9);
+            outline: 2px solid var(--animal-chart-focus, var(--animal-primary-color));
             outline-offset: 2px;
         }
     }
@@ -1177,7 +1182,7 @@ function isVNodeValue(value: unknown): boolean {
         border-radius: 12px;
         padding: 4px;
         &:focus-visible {
-            outline: 2px solid var(--animal-primary-color, #19c8b9);
+            outline: 2px solid var(--animal-chart-focus, var(--animal-primary-color));
         }
     }
     table {
@@ -1401,7 +1406,7 @@ function isVNodeValue(value: unknown): boolean {
 }
 .animal-chart__advanced-switch {
     gap: 10px;
-    color: var(--animal-text-color, #794f27);
+    color: var(--animal-chart-color, var(--animal-text-color));
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -1413,7 +1418,7 @@ function isVNodeValue(value: unknown): boolean {
     border-radius: 50px;
 
     &[aria-pressed='true'] {
-        color: var(--animal-text-color, #794f27);
+        color: var(--animal-chart-color, var(--animal-text-color));
         background: var(--animal-primary-color-bg, #d8f4e8);
         border-color: var(--animal-primary-color, #19c8b9);
     }
@@ -1431,14 +1436,14 @@ function isVNodeValue(value: unknown): boolean {
     }
 }
 .animal-chart__drawing-hint {
-    color: var(--animal-text-color, #794f27);
+    color: var(--animal-chart-color, var(--animal-text-color));
     font-size: 12px;
 }
 .animal-chart__drawing-line,
 .animal-chart__drawing-preview,
 .animal-chart__drawing-cursor {
     pointer-events: none;
-    stroke: var(--animal-text-color, #794f27);
+    stroke: var(--animal-chart-color, var(--animal-text-color));
     stroke-width: 2;
     stroke-linecap: round;
 }
@@ -1447,14 +1452,14 @@ function isVNodeValue(value: unknown): boolean {
 }
 .animal-chart__drawing-cursor,
 .animal-chart__drawing-preview circle {
-    fill: var(--animal-bg-color, #f8f8f0);
+    fill: var(--animal-chart-background, var(--animal-bg-color));
 }
 .animal-chart__drawing-surface {
     fill: transparent;
     cursor: crosshair;
     touch-action: manipulation;
     &:focus-visible {
-        outline: 2px dashed var(--animal-primary-color, #19c8b9);
+        outline: 2px dashed var(--animal-chart-focus, var(--animal-primary-color));
         outline-offset: -2px;
     }
 }

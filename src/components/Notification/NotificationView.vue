@@ -172,10 +172,10 @@ const isDescriptionVNode = computed(() => isVNode(props.item.description));
     width: 384px;
     max-width: calc(100vw - 48px);
     padding: 14px 16px;
-    background: rgb(247, 243, 223);
-    border: 2px solid #c4b89e;
+    background: var(--animal-notification-background);
+    border: 2px solid var(--animal-text-color-disabled);
     border-radius: 18px;
-    box-shadow: 0 6px 18px rgba(61, 52, 40, 0.14);
+    box-shadow: var(--animal-notification-shadow);
     font-family:
         Nunito,
         'Noto Sans SC',
@@ -183,7 +183,7 @@ const isDescriptionVNode = computed(() => isVNode(props.item.description));
         'PingFang SC',
         'Hiragino Sans GB',
         sans-serif;
-    color: #725d42;
+    color: var(--animal-notification-color);
     transition:
         box-shadow 0.2s ease,
         transform 0.2s ease;
@@ -195,54 +195,54 @@ const isDescriptionVNode = computed(() => isVNode(props.item.description));
 }
 
 .animal-notification--clickable:hover {
-    box-shadow: 0 10px 26px rgba(61, 52, 40, 0.18);
+    box-shadow: 0 10px 26px var(--animal-shadow-color-overlay);
     transform: translateY(-1px);
 }
 
 .animal-notification--clickable:focus-visible {
-    outline: 2px solid #ffcc00;
+    outline: 2px solid var(--animal-focus);
     outline-offset: 2px;
 }
 
 /* Type accents */
 .animal-notification--type-success {
-    background: #f5fae9;
-    border-color: #6fba2c;
+    background: var(--animal-notification-success-bg);
+    border-color: var(--animal-success-color);
     box-shadow: 0 6px 18px rgba(111, 186, 44, 0.18);
 }
 .animal-notification--type-success .animal-notification__icon-wrap {
-    background: #d8efc1;
-    color: #5a9e1e;
+    background: var(--animal-notification-success-icon-bg);
+    color: var(--animal-notification-success-icon-color);
 }
 
 .animal-notification--type-info {
-    background: #ecf9f6;
-    border-color: #19c8b9;
+    background: var(--animal-notification-info-bg);
+    border-color: var(--animal-primary-color);
     box-shadow: 0 6px 18px rgba(25, 200, 185, 0.18);
 }
 .animal-notification--type-info .animal-notification__icon-wrap {
-    background: #c2ece6;
-    color: #11a89b;
+    background: var(--animal-notification-info-icon-bg);
+    color: var(--animal-notification-info-icon-color);
 }
 
 .animal-notification--type-warning {
-    background: #fdf6d9;
-    border-color: #f5c31c;
+    background: var(--animal-notification-warning-bg);
+    border-color: var(--animal-warning-color);
     box-shadow: 0 6px 18px rgba(245, 195, 28, 0.2);
 }
 .animal-notification--type-warning .animal-notification__icon-wrap {
-    background: #fbeaa1;
-    color: #b88a06;
+    background: var(--animal-notification-warning-icon-bg);
+    color: var(--animal-notification-warning-icon-color);
 }
 
 .animal-notification--type-error {
-    background: #fde8e8;
-    border-color: #e05a5a;
+    background: var(--animal-notification-error-bg);
+    border-color: var(--animal-error-color);
     box-shadow: 0 6px 18px rgba(224, 90, 90, 0.18);
 }
 .animal-notification--type-error .animal-notification__icon-wrap {
-    background: #f7c8c8;
-    color: #c94444;
+    background: var(--animal-notification-error-icon-bg);
+    color: var(--animal-notification-error-icon-color);
 }
 
 /* Icon */
@@ -272,7 +272,7 @@ const isDescriptionVNode = computed(() => isVNode(props.item.description));
     font-size: 15px;
     font-weight: 700;
     line-height: 1.4;
-    color: #794f27;
+    color: var(--animal-notification-title);
     letter-spacing: 0.01em;
     word-break: break-word;
 }
@@ -281,7 +281,7 @@ const isDescriptionVNode = computed(() => isVNode(props.item.description));
     font-size: 13px;
     font-weight: 500;
     line-height: 1.55;
-    color: #8a7b66;
+    color: var(--animal-text-color-muted);
     letter-spacing: 0.01em;
     word-break: break-word;
 }
@@ -306,7 +306,7 @@ const isDescriptionVNode = computed(() => isVNode(props.item.description));
     padding: 0;
     border: none;
     background: transparent;
-    color: rgba(114, 93, 66, 0.55);
+    color: var(--animal-notification-close-color);
     font-size: 18px;
     line-height: 1;
     border-radius: 50%;
@@ -315,12 +315,12 @@ const isDescriptionVNode = computed(() => isVNode(props.item.description));
 }
 
 .animal-notification__close:hover {
-    background: rgba(114, 93, 66, 0.12);
-    color: rgba(114, 93, 66, 1);
+    background: var(--animal-notification-close-hover);
+    color: var(--animal-text-color-container);
 }
 
 .animal-notification__close:focus-visible {
-    outline: 2px solid #ffcc00;
+    outline: 2px solid var(--animal-focus);
     outline-offset: 2px;
 }
 

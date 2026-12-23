@@ -918,14 +918,14 @@ function onYearClick(y: number) {
 
         .animal-date-picker__trigger,
         .animal-date-picker__trigger:hover {
-            background: #ece8dc;
+            background: var(--animal-bg-color-input-disabled);
             box-shadow: none;
             cursor: not-allowed;
         }
 
         .animal-date-picker__value,
         .animal-date-picker__placeholder {
-            color: #c4b89e;
+            color: var(--animal-text-color-disabled);
         }
     }
 
@@ -935,7 +935,7 @@ function onYearClick(y: number) {
         width: 100%;
         align-items: center;
         gap: 8px;
-        background: #fffbe7;
+        background: var(--animal-date-picker-background);
         border-radius: 50px;
         cursor: pointer;
         transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -959,34 +959,34 @@ function onYearClick(y: number) {
         }
 
         &:hover {
-            box-shadow: 0 3px 0 0 #c4b89e;
+            box-shadow: 0 3px 0 0 var(--animal-text-color-disabled);
         }
 
         &--open {
             box-shadow:
-                0 3px 0 0 #e0b800,
+                0 3px 0 0 var(--animal-focus-border),
                 0 0 0 3px rgba(255, 204, 0, 0.15);
         }
 
         &--error {
-            box-shadow: 0 3px 0 0 #c94444;
+            box-shadow: 0 3px 0 0 var(--animal-error-color-active);
         }
 
         &--warning {
-            box-shadow: 0 3px 0 0 #dba90e;
+            box-shadow: 0 3px 0 0 var(--animal-warning-color-active);
         }
     }
 
     &__value {
         flex: 1;
-        color: #8a7b66;
+        color: var(--animal-text-color-muted);
         font-weight: 500;
         letter-spacing: 0.01em;
     }
 
     &__placeholder {
         flex: 1;
-        color: #c4b89e;
+        color: var(--animal-text-color-disabled);
         font-weight: 400;
     }
 
@@ -994,7 +994,7 @@ function onYearClick(y: number) {
         width: 1px;
         height: 16px;
         margin: 0 2px;
-        background: #e8dcc8;
+        background: var(--animal-border-color-container);
         flex-shrink: 0;
     }
 
@@ -1008,7 +1008,7 @@ function onYearClick(y: number) {
         border: none;
         background: transparent;
         border-radius: 50%;
-        color: #c4b89e;
+        color: var(--animal-text-color-disabled);
         font-size: 13px;
         font-weight: 700;
         line-height: 1;
@@ -1016,15 +1016,15 @@ function onYearClick(y: number) {
         transition: all 0.15s;
 
         &:hover {
-            color: #725d42;
-            background: rgba(114, 93, 66, 0.1);
+            color: var(--animal-text-color-container);
+            background: var(--animal-bg-hover);
         }
     }
 
     &__calendar-icon {
         display: flex;
         align-items: center;
-        color: #a0936e;
+        color: var(--animal-text-color-icon);
     }
 
     // ---------- Panel ----------
@@ -1032,10 +1032,10 @@ function onYearClick(y: number) {
         position: absolute;
         width: 280px;
         padding: 14px;
-        background: #fffdf7;
-        border: 1.5px solid #e8dcc8;
+        background: var(--animal-date-picker-popup-bg);
+        border: 1.5px solid var(--animal-border-color-container);
         border-radius: 20px;
-        box-shadow: 0 6px 18px rgba(61, 52, 40, 0.12);
+        box-shadow: var(--animal-shadow-popup);
         z-index: 1000;
         opacity: 0;
         transform: translateY(-6px);
@@ -1089,16 +1089,17 @@ function onYearClick(y: number) {
         border: none;
         background: transparent;
         border-radius: 8px;
-        color: #a0936e;
+        color: var(--animal-text-color-icon);
         cursor: pointer;
         transition: all 0.15s;
 
         &:hover {
-            background: rgba(114, 93, 66, 0.1);
+            background: var(--animal-bg-hover);
         }
     }
 
     &__nav-icon {
+        filter: var(--animal-muted-icon-filter);
         width: 16px;
         height: auto;
         display: block;
@@ -1109,7 +1110,7 @@ function onYearClick(y: number) {
         border: none;
         background: transparent;
         border-radius: 10px;
-        color: #725d42;
+        color: var(--animal-text-color-container);
         font-family: inherit;
         font-size: 14px;
         font-weight: 700;
@@ -1117,14 +1118,14 @@ function onYearClick(y: number) {
         transition: all 0.15s;
 
         &:hover {
-            background: #e6f9f6;
-            color: #19c8b9;
+            background: var(--animal-primary-color-bg);
+            color: var(--animal-primary-color-text);
         }
     }
 
     &__year-label {
         padding: 4px 10px;
-        color: #725d42;
+        color: var(--animal-text-color-container);
         font-size: 14px;
         font-weight: 700;
     }
@@ -1140,7 +1141,7 @@ function onYearClick(y: number) {
         height: 24px;
         line-height: 24px;
         text-align: center;
-        color: #a09080;
+        color: var(--animal-text-color-placeholder);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 1px;
@@ -1160,7 +1161,7 @@ function onYearClick(y: number) {
         border: none;
         background: transparent;
         border-radius: 50%;
-        color: #725d42;
+        color: var(--animal-text-color-container);
         font-family: inherit;
         font-size: 13px;
         font-weight: 500;
@@ -1168,72 +1169,72 @@ function onYearClick(y: number) {
         transition: all 0.15s;
 
         &:hover {
-            background: #e6f9f6;
-            color: #19c8b9;
+            background: var(--animal-primary-color-bg);
+            color: var(--animal-primary-color-text);
         }
 
         &--outside {
-            color: #c4b89e;
+            color: var(--animal-text-color-subtle);
             font-weight: 400;
         }
 
         &--today {
-            box-shadow: inset 0 0 0 1.5px #19c8b9;
-            color: #19c8b9;
+            box-shadow: inset 0 0 0 1.5px var(--animal-primary-color);
+            color: var(--animal-primary-color-text);
             font-weight: 700;
         }
 
         &--selected,
         &--selected:hover {
-            background: #19c8b9;
-            color: #fff;
+            background: var(--animal-primary-color);
+            color: var(--animal-text-on-primary);
             font-weight: 700;
         }
 
         &--selected:hover {
-            background: #3dd4c6;
+            background: var(--animal-primary-color-hover);
         }
 
         &--in-range,
         &--in-range:hover {
-            background: #ffc107;
+            background: var(--animal-amber);
             border-radius: 50%;
-            color: #fff;
+            color: var(--animal-text-on-accent);
             font-weight: 600;
         }
 
         &--in-range:hover {
-            background: #e5a200;
+            background: var(--animal-amber-pressed);
         }
 
         &--range-start,
         &--range-end,
         &--range-start:hover,
         &--range-end:hover {
-            background: #ffc107;
-            border: 1px solid #fff;
+            background: var(--animal-amber);
+            border: 1px solid var(--animal-date-picker-range-border);
             border-radius: 50%;
-            color: #fff;
+            color: var(--animal-text-on-accent);
             font-weight: 700;
         }
 
         &--range-start:hover,
         &--range-end:hover {
-            background: #ffb400;
+            background: var(--animal-amber-active);
         }
 
         &--disabled,
         &--disabled:hover {
             background: transparent;
-            color: #d4c9b4;
+            color: var(--animal-shadow-soft);
             cursor: not-allowed;
         }
     }
 
     // 范围模式：日期 hover 与选中同色系（琥珀色系）
     &__panel--range &__day-cell:hover {
-        background: #ffd54f;
-        color: #725d42;
+        background: var(--animal-amber-hover);
+        color: var(--animal-text-on-yellow);
     }
 
     // ---------- Month / Year grid ----------
@@ -1249,7 +1250,7 @@ function onYearClick(y: number) {
         border: none;
         background: transparent;
         border-radius: 12px;
-        color: #725d42;
+        color: var(--animal-text-color-container);
         font-family: inherit;
         font-size: 13px;
         font-weight: 500;
@@ -1257,19 +1258,19 @@ function onYearClick(y: number) {
         transition: all 0.15s;
 
         &:hover {
-            background: #e6f9f6;
-            color: #19c8b9;
+            background: var(--animal-primary-color-bg);
+            color: var(--animal-primary-color-text);
         }
 
         &--selected,
         &--selected:hover {
-            background: #19c8b9;
-            color: #fff;
+            background: var(--animal-primary-color);
+            color: var(--animal-text-on-primary);
             font-weight: 700;
         }
 
         &--selected:hover {
-            background: #3dd4c6;
+            background: var(--animal-primary-color-hover);
         }
     }
 
@@ -1280,7 +1281,7 @@ function onYearClick(y: number) {
         gap: 8px;
         margin-top: 10px;
         padding-top: 10px;
-        border-top: 1px solid #f0e8d8;
+        border-top: 1px solid var(--animal-bg-color-secondary);
     }
 
     &__today-btn {
@@ -1288,7 +1289,7 @@ function onYearClick(y: number) {
         border: none;
         background: transparent;
         border-radius: 10px;
-        color: #8a7b66;
+        color: var(--animal-text-color-muted);
         font-family: inherit;
         font-size: 13px;
         font-weight: 700;
@@ -1296,17 +1297,17 @@ function onYearClick(y: number) {
         transition: all 0.15s;
 
         &:hover {
-            background: rgba(114, 93, 66, 0.1);
-            color: #725d42;
+            background: var(--animal-bg-hover);
+            color: var(--animal-text-color-container);
         }
     }
 
     &__confirm-btn {
         padding: 6px 16px;
         border: none;
-        background: rgba(114, 93, 66, 0.1);
+        background: var(--animal-bg-hover);
         border-radius: 12px;
-        color: #8a7b66;
+        color: var(--animal-text-color-muted);
         font-family: inherit;
         font-size: 12px;
         font-weight: 700;
@@ -1314,8 +1315,8 @@ function onYearClick(y: number) {
         transition: all 0.15s;
 
         &:hover {
-            background: #796c5a;
-            color: #fff;
+            background: var(--animal-date-picker-confirm-bg);
+            color: var(--animal-text-on-accent);
         }
     }
 }

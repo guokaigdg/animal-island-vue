@@ -69,7 +69,9 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
             <div :style="labelStyle">loading 切换</div>
             <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px">
                 <Switch :checked="loading" @update:model-value="loading = $event" />
-                <span style="font-size: 13px; color: #725d42">{{ loading ? '加载中' : '已加载' }}</span>
+                <span style="font-size: 13px; color: var(--animal-text-color-container)">{{
+                    loading ? '加载中' : '已加载'
+                }}</span>
             </div>
 
             <!-- ---- 1. 变体 ---- -->
@@ -80,11 +82,18 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
                         width: '240px',
                         padding: '20px',
                         borderRadius: '20px',
-                        background: '#fafaf5',
-                        border: '1.5px solid #e8dcc8',
+                        background: 'var(--demo-skeleton-bg)',
+                        border: '1.5px solid var(--animal-border-color-container)',
                     }"
                 >
-                    <div :style="{ fontSize: '13px', fontWeight: 600, color: '#9f927d', marginBottom: '12px' }">
+                    <div
+                        :style="{
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            color: 'var(--animal-text-color-secondary)',
+                            marginBottom: '12px',
+                        }"
+                    >
                         text
                     </div>
                     <Skeleton :loading="loading" variant="text" width="100%" />
@@ -96,11 +105,18 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
                         width: '240px',
                         padding: '20px',
                         borderRadius: '20px',
-                        background: '#fafaf5',
-                        border: '1.5px solid #e8dcc8',
+                        background: 'var(--demo-skeleton-bg)',
+                        border: '1.5px solid var(--animal-border-color-container)',
                     }"
                 >
-                    <div :style="{ fontSize: '13px', fontWeight: 600, color: '#9f927d', marginBottom: '12px' }">
+                    <div
+                        :style="{
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            color: 'var(--animal-text-color-secondary)',
+                            marginBottom: '12px',
+                        }"
+                    >
                         circle
                     </div>
                     <Skeleton :loading="loading" variant="circle" :width-value="56" />
@@ -110,11 +126,18 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
                         width: '240px',
                         padding: '20px',
                         borderRadius: '20px',
-                        background: '#fafaf5',
-                        border: '1.5px solid #e8dcc8',
+                        background: 'var(--demo-skeleton-bg)',
+                        border: '1.5px solid var(--animal-border-color-container)',
                     }"
                 >
-                    <div :style="{ fontSize: '13px', fontWeight: 600, color: '#9f927d', marginBottom: '12px' }">
+                    <div
+                        :style="{
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            color: 'var(--animal-text-color-secondary)',
+                            marginBottom: '12px',
+                        }"
+                    >
                         rect
                     </div>
                     <Skeleton :loading="loading" variant="rect" :width-value="200" :height-value="120" />
@@ -124,11 +147,18 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
                         width: '240px',
                         padding: '20px',
                         borderRadius: '20px',
-                        background: '#fafaf5',
-                        border: '1.5px solid #e8dcc8',
+                        background: 'var(--demo-skeleton-bg)',
+                        border: '1.5px solid var(--animal-border-color-container)',
                     }"
                 >
-                    <div :style="{ fontSize: '13px', fontWeight: 600, color: '#9f927d', marginBottom: '12px' }">
+                    <div
+                        :style="{
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            color: 'var(--animal-text-color-secondary)',
+                            marginBottom: '12px',
+                        }"
+                    >
                         paragraph
                     </div>
                     <Skeleton :loading="loading" variant="paragraph" :rows="4" />
@@ -143,11 +173,18 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
                         width: '240px',
                         padding: '20px',
                         borderRadius: '20px',
-                        background: '#fafaf5',
-                        border: '1.5px solid #e8dcc8',
+                        background: 'var(--demo-skeleton-bg)',
+                        border: '1.5px solid var(--animal-border-color-container)',
                     }"
                 >
-                    <div :style="{ fontSize: '13px', fontWeight: 600, color: '#9f927d', marginBottom: '12px' }">
+                    <div
+                        :style="{
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            color: 'var(--animal-text-color-secondary)',
+                            marginBottom: '12px',
+                        }"
+                    >
                         Button
                     </div>
                     <SkeletonButton v-if="loading" size="middle" />
@@ -158,26 +195,42 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
                         width: '240px',
                         padding: '20px',
                         borderRadius: '20px',
-                        background: '#fafaf5',
-                        border: '1.5px solid #e8dcc8',
+                        background: 'var(--demo-skeleton-bg)',
+                        border: '1.5px solid var(--animal-border-color-container)',
                     }"
                 >
-                    <div :style="{ fontSize: '13px', fontWeight: 600, color: '#9f927d', marginBottom: '12px' }">
+                    <div
+                        :style="{
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            color: 'var(--animal-text-color-secondary)',
+                            marginBottom: '12px',
+                        }"
+                    >
                         Input
                     </div>
                     <SkeletonInput v-if="loading" size="middle" />
-                    <div v-else :style="{ color: '#725d42', fontSize: '14px' }">输入框已加载</div>
+                    <div v-else :style="{ color: 'var(--animal-text-color-container)', fontSize: '14px' }">
+                        输入框已加载
+                    </div>
                 </div>
                 <div
                     :style="{
                         width: '240px',
                         padding: '20px',
                         borderRadius: '20px',
-                        background: '#fafaf5',
-                        border: '1.5px solid #e8dcc8',
+                        background: 'var(--demo-skeleton-bg)',
+                        border: '1.5px solid var(--animal-border-color-container)',
                     }"
                 >
-                    <div :style="{ fontSize: '13px', fontWeight: 600, color: '#9f927d', marginBottom: '12px' }">
+                    <div
+                        :style="{
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            color: 'var(--animal-text-color-secondary)',
+                            marginBottom: '12px',
+                        }"
+                    >
                         Avatar
                     </div>
                     <div style="display: flex; gap: 8px">
@@ -186,7 +239,9 @@ const code = `import { Skeleton, SkeletonButton, SkeletonInput, SkeletonAvatar }
                             <SkeletonAvatar size="middle" />
                             <SkeletonAvatar size="large" />
                         </template>
-                        <span v-else :style="{ color: '#725d42', fontSize: '14px' }">头像已加载</span>
+                        <span v-else :style="{ color: 'var(--animal-text-color-container)', fontSize: '14px' }"
+                            >头像已加载</span
+                        >
                     </div>
                 </div>
             </div>

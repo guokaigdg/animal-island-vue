@@ -3179,6 +3179,10 @@ Chart Props：`type`（19 种 ChartType，默认 'column'）、`series`（ChartS
 
 ---
 
+### ConfigProvider
+
+通过 `<ConfigProvider mode="dark">` 指定局部外观，通过 `useTheme()` 访问最近的主题。可选模式有 `light`、`dark` 和 `system`。组件颜色引用 `src/theme/tokens.ts` 对应的 CSS 变量。浅色参考色值仅用于浅色界面。新增 Teleport 根元素用 `useThemeScope()` 同步局部主题属性和样式。
+
 ## 3. Demo 布局精确规范
 
 这是 Demo 站（`demo/App.vue`）的实际布局数值，用于还原完整页面效果：

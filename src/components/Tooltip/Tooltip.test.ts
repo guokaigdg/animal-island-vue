@@ -77,6 +77,16 @@ describe('Tooltip', () => {
         expect(wrapper.find('[role="tooltip"]').classes()).toContain('animal-tooltip__bubble--island');
     });
 
+    it('有边框的异形底板和气泡使用相同的主题颜色', () => {
+        const wrapper = mount(Tooltip, {
+            props: { title: 'hi', variant: 'island', bordered: true },
+            slots: { default: h('button', null, 'btn') },
+        });
+        const path = wrapper.get('.animal-tooltip__island-svg path');
+        expect(path.attributes('fill')).toBe('var(--animal-tooltip-background)');
+        expect(path.attributes('stroke')).toBe('var(--animal-tooltip-border-color)');
+    });
+
     it('保留子元素自身的事件处理器', async () => {
         const onClick = vi.fn();
         const wrapper = mount(Tooltip, {

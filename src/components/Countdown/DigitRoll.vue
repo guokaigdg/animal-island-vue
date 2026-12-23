@@ -83,8 +83,8 @@ watch(
 .animal-countdown__digit-face {
     display: block;
     height: 1.2em;
-    // 与 Time 组件数字同色 #8b7355（900 字重、等宽数字）
-    color: #8b7355;
+    // 与 Time 组件数字同色 var(--animal-text-color-digit)（900 字重、等宽数字）
+    color: var(--animal-text-color-digit);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;

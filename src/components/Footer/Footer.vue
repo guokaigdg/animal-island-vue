@@ -18,7 +18,7 @@ const displayYear = computed(() => props.year ?? new Date().getFullYear());
 @import '@/styles/variables.less';
 
 .animal-footer {
-    color: #807d75;
+    color: var(--animal-footer-color);
     font-size: 12px;
     padding: 16px 0;
     text-align: center;

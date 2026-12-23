@@ -118,9 +118,9 @@ const active = ref('tab1');
                 </template>
             </Tabs>
         </div>
-        <div :style="{ marginTop: '16px', fontSize: '13px', color: '#a08060' }">
+        <div :style="{ marginTop: '16px', fontSize: '13px', color: 'var(--demo-tag-text)' }">
             当前选中:
-            <span :style="{ color: '#19c8b9', fontWeight: 600 }">{{
+            <span :style="{ color: 'var(--animal-primary-color-text)', fontWeight: 600 }">{{
                 items.find((i) => i.key === activeKey)?.label
             }}</span>
         </div>
@@ -136,7 +136,9 @@ const active = ref('tab1');
                         <p>蝴蝶、瓢虫...</p>
                     </template>
                 </Tabs>
-                <div :style="{ fontSize: '12px', color: '#a0936e', marginTop: '8px' }">leafAnimation=true (默认)</div>
+                <div :style="{ fontSize: '12px', color: 'var(--animal-text-color-icon)', marginTop: '8px' }">
+                    leafAnimation=true (默认)
+                </div>
             </div>
             <div :style="demoBox">
                 <Tabs v-model="tab5" :items="itemsBasic" :leaf-animation="false">
@@ -147,7 +149,9 @@ const active = ref('tab1');
                         <p>蝴蝶、瓢虫...</p>
                     </template>
                 </Tabs>
-                <div :style="{ fontSize: '12px', color: '#a0936e', marginTop: '8px' }">leafAnimation=false</div>
+                <div :style="{ fontSize: '12px', color: 'var(--animal-text-color-icon)', marginTop: '8px' }">
+                    leafAnimation=false
+                </div>
             </div>
         </div>
 

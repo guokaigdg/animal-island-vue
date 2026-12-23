@@ -93,7 +93,7 @@ function toggle() {
 
 .animal-collapse {
     position: relative;
-    background: @bg-color;
+    background: var(--animal-collapse-background);
     border-radius: @border-radius-base;
     border: @border-width solid @border-color;
     overflow: hidden;
@@ -129,7 +129,7 @@ function toggle() {
         width: 28px;
         height: 28px;
         background: @primary-color;
-        color: #fff;
+        color: var(--animal-text-on-primary);
         border-radius: 50%;
         font-size: 18px;
         font-weight: 700;
@@ -145,7 +145,7 @@ function toggle() {
         flex: 1;
         font-size: @font-size-lg;
         font-weight: 600;
-        color: @text-color;
+        color: var(--animal-collapse-color);
         line-height: 1.35;
     }
 

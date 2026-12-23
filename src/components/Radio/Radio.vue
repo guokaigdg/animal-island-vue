@@ -236,9 +236,9 @@ function setRef(el: unknown, idx: number) {
             left: 0;
             width: var(--cbx-size);
             height: var(--cbx-size);
-            border: 2px solid #c4b89e;
+            border: 2px solid var(--animal-text-color-disabled);
             border-radius: 50%;
-            background: rgb(247, 243, 223);
+            background: var(--animal-radio-background);
             transition: border-color @motion-duration-base @motion-ease;
 
             &:focus-visible {
@@ -271,7 +271,7 @@ function setRef(el: unknown, idx: number) {
             pointer-events: none;
 
             path {
-                stroke: #fff;
+                stroke: var(--animal-text-on-primary);
                 stroke-width: 3;
                 stroke-linecap: round;
                 stroke-linejoin: round;
@@ -297,7 +297,7 @@ function setRef(el: unknown, idx: number) {
 
     // ---------- Label ----------
     &__label {
-        color: #725d42;
+        color: var(--animal-radio-color);
         font-weight: 500;
         letter-spacing: 0.01em;
         transition: color @motion-duration-fast;
@@ -309,7 +309,7 @@ function setRef(el: unknown, idx: number) {
             background: @primary-color;
         }
         .animal-radio__label {
-            color: #794f27;
+            color: var(--animal-text-color);
         }
     }
 
@@ -319,8 +319,8 @@ function setRef(el: unknown, idx: number) {
         opacity: 0.55;
 
         .animal-radio__cbx input {
-            background: #f0ece2;
-            border-color: #d4c9b4;
+            background: var(--animal-bg-color-disabled);
+            border-color: var(--animal-shadow-soft);
         }
 
         .animal-radio__cbx input:checked ~ .animal-radio__splash {
@@ -328,11 +328,11 @@ function setRef(el: unknown, idx: number) {
         }
 
         .animal-radio__cbx .animal-radio__check path {
-            stroke: #c4b89e;
+            stroke: var(--animal-text-color-disabled);
         }
 
         .animal-radio__label {
-            color: #c4b89e;
+            color: var(--animal-text-color-disabled);
         }
     }
 }

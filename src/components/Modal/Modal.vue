@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useThemeScope } from '../../theme/context';
 import { computed, nextTick, ref, watch, onBeforeUnmount, useSlots, type CSSProperties, type VNode } from 'vue';
 import Cursor from '../Cursor/Cursor.vue';
 import Button from '../Button/Button.vue';
@@ -155,11 +156,13 @@ onBeforeUnmount(() => {
         document.removeEventListener('keydown', handleKeyDown);
     }
 });
+
+const themeScope = useThemeScope();
 </script>
 
 <template>
     <Teleport to="body">
-        <Cursor v-if="open">
+        <Cursor v-if="open" v-bind="themeScope">
             <div class="animal-modal__mask" :style="maskStyle" @click="handleMask">
                 <div
                     ref="dialogRef"
@@ -232,7 +235,7 @@ onBeforeUnmount(() => {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(0, 0, 0, 0.35);
+        background: var(--animal-modal-mask);
         animation: animal-modal-fade-in 0.25s ease;
 
         // 弹层外壳整体不可选中。
@@ -253,8 +256,8 @@ onBeforeUnmount(() => {
         width: 100%;
         height: 100%;
         padding: 40px 35px 25px;
-        background: rgb(247, 243, 223);
-        color: rgb(128, 115, 89);
+        background: var(--animal-modal-background);
+        color: var(--animal-text-color-overlay);
         font-family: @font-family;
         display: flex;
         flex-direction: column;
@@ -280,7 +283,7 @@ onBeforeUnmount(() => {
     &__title {
         font-size: 28px;
         font-weight: 700;
-        color: rgba(114, 93, 66, 1);
+        color: var(--animal-text-color-container);
     }
 
     &__content {
@@ -293,7 +296,7 @@ onBeforeUnmount(() => {
         font-size: 20px;
         font-weight: 600;
         line-height: 1.6;
-        color: #8a7b66;
+        color: var(--animal-modal-color);
         // 内容区恢复可选中：外壳禁选是为了压掉聚焦时的误选中，正文仍需支持拖选复制
         user-select: text;
     }

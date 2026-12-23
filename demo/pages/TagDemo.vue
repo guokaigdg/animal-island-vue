@@ -186,7 +186,10 @@ function removeItem(item) {
                 >
                     {{ item.name }}
                 </Tag>
-                <span v-if="closableItems.length === 0" :style="{ fontSize: '12px', color: '#a0936e' }">
+                <span
+                    v-if="closableItems.length === 0"
+                    :style="{ fontSize: '12px', color: 'var(--animal-text-color-icon)' }"
+                >
                     所有标签都已关闭
                 </span>
             </div>

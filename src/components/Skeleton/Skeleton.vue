@@ -85,10 +85,10 @@ const paragraphWidths = computed<(number | string)[]>(() => {
 // 骨架屏加载占位组件，浅灰基调 + 银白流光
 // ============================================
 
-@bg-base: #eae5db;
-@bg-line: #dfd9ce;
-@shimmer-light: rgba(255, 252, 242, 0.55);
-@shimmer-mid: rgba(255, 250, 235, 0.18);
+@bg-base: var(--animal-skeleton-background);
+@bg-line: var(--animal-bg-skeleton-line);
+@shimmer-light: var(--animal-skeleton-shimmer);
+@shimmer-mid: var(--animal-shimmer-soft);
 
 @border-radius-sm: 12px;
 @border-radius-base: 18px;

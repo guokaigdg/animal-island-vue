@@ -612,7 +612,7 @@ const rootClass = computed(() => [
                             <span class="animal-upload__percent">{{ clampPercent(file.percent ?? 0) }}%</span>
                         </span>
                         <span v-else-if="statusOf(file) === 'error'" class="animal-upload__card-mask">
-                            <CloseIcon :size="22" color="#e05a5a" />
+                            <CloseIcon :size="22" color="var(--animal-error-color)" />
                         </span>
                         <button
                             v-if="showPreviewIcon && canPreview(file)"
@@ -784,23 +784,23 @@ const rootClass = computed(() => [
 // ============================================
 
 // ---------- Tokens ----------
-@teal: #19c8b9;
-@teal-hover: #3dd4c6;
-@teal-bg: #e6f9f6;
+@teal: var(--animal-primary-color);
+@teal-hover: var(--animal-primary-color-hover);
+@teal-bg: var(--animal-primary-color-bg);
 
-@cream: #fffbe7;
-@cream-deep: #fffdf7;
-@border: #e8dcc8;
-@border-strong: #c4b89e;
+@cream: var(--animal-upload-background);
+@cream-deep: var(--animal-bg-popup);
+@border: var(--animal-border-color-container);
+@border-strong: var(--animal-text-color-disabled);
 
-@text: #794f27;
-@text-secondary: #9f927d;
-@text-muted: #c4b89e;
+@text: var(--animal-upload-color);
+@text-secondary: var(--animal-text-color-secondary);
+@text-muted: var(--animal-text-color-subtle);
 
-@success: #6fba2c;
-@error: #e05a5a;
+@success: var(--animal-success-color);
+@error: var(--animal-error-color);
 
-@focus-yellow: #ffd24d;
+@focus-yellow: var(--animal-upload-focus);
 
 // ---------- Root ----------
 .animal-upload {
@@ -830,7 +830,7 @@ const rootClass = computed(() => [
     height: 36px;
     border: none;
     border-radius: 50px;
-    background: #f8f8f0;
+    background: var(--animal-upload-trigger-bg);
     color: @text;
     font-family: inherit;
     font-size: 14px;
@@ -839,21 +839,21 @@ const rootClass = computed(() => [
     transition:
         box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
         transform 0.15s ease;
-    box-shadow: 0 5px 0 0 #bdaea0;
+    box-shadow: 0 5px 0 0 var(--animal-shadow-warm);
 
     &:hover:not(:disabled) {
-        box-shadow: 0 6px 0 0 #bdaea0;
+        box-shadow: 0 6px 0 0 var(--animal-shadow-warm);
         transform: translateY(-1px);
     }
 
     &:active:not(:disabled) {
         transform: translateY(2px);
-        box-shadow: 0 1px 0 0 #bdaea0;
+        box-shadow: 0 1px 0 0 var(--animal-shadow-warm);
     }
 
     &:disabled {
         cursor: not-allowed;
-        box-shadow: 0 5px 0 0 #d5c8b8;
+        box-shadow: 0 5px 0 0 var(--animal-upload-disabled-shadow);
     }
 
     &:focus-visible {
@@ -963,8 +963,8 @@ const rootClass = computed(() => [
 }
 
 .animal-upload__text-item--error {
-    border-color: @error;
-    background: #fdeeee;
+    border-color: var(--animal-error-color-text);
+    background: var(--animal-upload-error-bg);
 }
 
 .animal-upload__file-icon {
@@ -1018,11 +1018,11 @@ const rootClass = computed(() => [
 }
 
 .animal-upload__status--done {
-    color: @success;
+    color: var(--animal-success-color-text);
 }
 
 .animal-upload__status--error {
-    color: @error;
+    color: var(--animal-error-color-text);
 }
 
 .animal-upload__spinner {
@@ -1100,7 +1100,7 @@ const rootClass = computed(() => [
 
     &:hover {
         background: rgba(0, 0, 0, 0.08);
-        color: @error;
+        color: var(--animal-error-color-text);
     }
 
     &:focus-visible {
@@ -1137,7 +1137,7 @@ const rootClass = computed(() => [
 }
 
 .animal-upload__card--error {
-    border-color: @error;
+    border-color: var(--animal-error-color-text);
 }
 
 .animal-upload__card-img {
@@ -1291,7 +1291,7 @@ const rootClass = computed(() => [
     max-height: 88vh;
     border-radius: 16px;
     box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
-    background: #fff;
+    background: var(--animal-bg-panel);
     object-fit: contain;
 }
 

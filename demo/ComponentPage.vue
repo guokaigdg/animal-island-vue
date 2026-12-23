@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { Typewriter, Title } from '@';
 import type { TitleColor } from '@';
 import { PAGE_INFO } from './pageInfo';
+import ThemeDemo from './pages/ThemeDemo.vue';
 import ButtonDemo from './pages/ButtonDemo.vue';
 import TitleDemo from './pages/TitleDemo.vue';
 import InputDemo from './pages/InputDemo.vue';
@@ -50,6 +51,7 @@ import ChartDemo from './pages/ChartDemo.vue';
 const props = defineProps<{ activeKey: string }>();
 
 const PAGES: Record<string, unknown> = {
+    theme: ThemeDemo,
     backtop: BackTopDemo,
     skeleton: SkeletonDemo,
     button: ButtonDemo,

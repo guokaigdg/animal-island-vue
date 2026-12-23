@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import HomePage from './HomePage.vue';
+import ThemeSwitch from './ThemeSwitch.vue';
 import ComponentPage from './ComponentPage.vue';
 import { PAGE_INFO } from './pageInfo';
 import { useHash, useIsMobile } from './router';
@@ -34,6 +35,7 @@ const MENU_ITEMS: MenuItem[] = [
         key: 'cat-basic',
         label: '── 基础 ──',
         children: [
+            { key: 'theme', label: 'Theme 主题', isNew: true },
             { key: 'icon', label: 'Icon 图标' },
             { key: 'title', label: 'Title 标题' },
             { key: 'button', label: 'Button 按钮' },
@@ -103,32 +105,6 @@ const { hash, navigate } = useHash();
 const isMobile = useIsMobile();
 const drawerOpen = ref(false);
 const mainRef = ref<HTMLElement | null>(null);
-
-// ============================================
-// Theme: light by default, manual choice wins and persists.
-// index.html applies the saved value before paint to avoid a flash.
-// ============================================
-type Theme = 'light' | 'dark';
-
-const THEME_KEY = 'animal-island-theme';
-
-function initialTheme(): Theme {
-    const saved = document.documentElement.dataset.theme;
-    return saved === 'dark' ? 'dark' : 'light';
-}
-
-const theme = ref<Theme>(initialTheme());
-
-function toggleTheme() {
-    const next: Theme = theme.value === 'dark' ? 'light' : 'dark';
-    theme.value = next;
-    document.documentElement.dataset.theme = next;
-    try {
-        localStorage.setItem(THEME_KEY, next);
-    } catch {
-        // storage may be unavailable (private mode / sandbox)
-    }
-}
 
 const activeKey = computed(() => {
     const v = hash.value;
@@ -226,16 +202,7 @@ const menuBgImage = `url("${menuBgUrl}")`;
 <template>
     <!-- 与 React 版一致：整个 demo 站点包裹 Cursor（光标全站生效） -->
     <Cursor>
-        <!-- Theme switch: sits above the whole demo shell -->
-        <button
-            class="theme-toggle"
-            type="button"
-            :title="theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'"
-            :aria-label="theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'"
-            @click="toggleTheme"
-        >
-            {{ theme === 'dark' ? '☀' : '☾' }}
-        </button>
+        <ThemeSwitch v-if="!isMobile || isHomePage" />
 
         <!-- 首页「开始使用」的圆形揭幕遮罩：position: fixed，铺满视口 -->
         <Loading
@@ -309,7 +276,8 @@ const menuBgImage = `url("${menuBgUrl}")`;
             <div v-if="isMobile" class="mobile-bar">
                 <button class="icon-btn" @click="navigate('/')">←</button>
                 <span class="mobile-title">{{ PAGE_INFO[activeKey]?.title ?? '组件文档' }}</span>
-                <button class="icon-btn" @click="drawerOpen = true">☰</button>
+                <ThemeSwitch class="in-bar" />
+                <button class="icon-btn" aria-label="打开菜单" @click="drawerOpen = true">☰</button>
             </div>
 
             <!-- Mobile drawer -->
@@ -557,6 +525,9 @@ const menuBgImage = `url("${menuBgUrl}")`;
 }
 
 .mobile-title {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
     font-weight: 700;
     font-size: 15px;
     color: var(--demo-sidebar-text);
@@ -618,9 +589,9 @@ main.main.demo-raindrop-page,
 
 <style lang="less">
 // Demo shell tokens. Light keeps the original green island look; dark goes deep forest.
-// Component tokens come from src/styles/themes/default.less — these only cover the site chrome.
+// Component tokens come from src/theme — these only cover the site chrome.
 .demo-dark-tokens() {
-    --demo-page-bg: #1c2a24;
+    --demo-page-bg: var(--animal-bg-canvas);
     --demo-dot-a: rgba(120, 190, 150, 0.16);
     --demo-dot-b: rgba(140, 200, 160, 0.12);
     --demo-sidebar-text: #e8dcc4;
@@ -638,10 +609,25 @@ main.main.demo-raindrop-page,
     --demo-hero-subtitle: #e8dcc4;
     --demo-text-primary: #e8dcc4;
     --demo-text-secondary: #c2b49b;
+    --demo-tag-text: var(--animal-text-color-muted);
+    --demo-card-desc: var(--animal-text-color-muted);
+    --demo-sample-bg: var(--animal-bg-dashed);
+    --demo-skeleton-bg: var(--animal-bg-dashed);
+    --demo-sample-border: var(--animal-border-color-container);
+    --demo-chart-hover: var(--animal-bg-color-secondary-active);
+    --demo-chart-active: var(--animal-primary-color);
+    --demo-warning-bg: var(--animal-warning-color-bg);
+    --demo-warning-border: var(--animal-warning-color);
+    --demo-warning-text: var(--animal-warning-color-text);
+    --demo-frosted-bg: var(--animal-bg-hover);
+    --demo-frosted-row: var(--animal-bg-hover);
+    --demo-value-label: var(--animal-chart-blue);
+    --demo-tooltip-emphasis: var(--animal-chart-orange);
+    --demo-scroll-hint: var(--animal-text-on-canvas);
 }
 
 :root {
-    --demo-page-bg: #88c9a1;
+    --demo-page-bg: var(--animal-bg-canvas);
     --demo-dot-a: rgba(90, 160, 105, 0.4);
     --demo-dot-b: rgba(110, 180, 125, 0.3);
     --demo-sidebar-text: #725d42;
@@ -659,36 +645,30 @@ main.main.demo-raindrop-page,
     --demo-hero-subtitle: rgb(124, 87, 52);
     --demo-text-primary: #725d42;
     --demo-text-secondary: #7c5734;
+    --demo-tag-text: #a08060;
+    --demo-card-desc: #7c5734;
+    --demo-sample-bg: #faf8f3;
+    --demo-skeleton-bg: #fafaf5;
+    --demo-sample-border: #e0d8c8;
+    --demo-chart-hover: #e5dcc8;
+    --demo-chart-active: #b7c6e5;
+    --demo-warning-bg: #fffbe6;
+    --demo-warning-border: #ffe58f;
+    --demo-warning-text: #874d00;
+    --demo-frosted-bg: rgba(255, 255, 255, 0.45);
+    --demo-frosted-row: rgba(255, 255, 255, 0.35);
+    --demo-value-label: #5b8def;
+    --demo-tooltip-emphasis: #d4834a;
+    --demo-scroll-hint: #fff9e6;
 }
 
 :root[data-theme='dark'] {
     .demo-dark-tokens();
 }
 
-.theme-toggle {
-    position: fixed;
-    top: 16px;
-    right: 20px;
-    z-index: 200;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    line-height: 1;
-    color: var(--animal-text-color);
-    background: var(--animal-bg-elevated);
-    border: 1px solid var(--animal-border-color);
-    border-radius: 50%;
-    box-shadow: var(--animal-shadow-base);
-    cursor: pointer;
-    transition: all var(--animal-motion-duration-base) var(--animal-motion-ease);
-
-    &:hover {
-        color: var(--animal-primary-color);
-        border-color: var(--animal-primary-color);
-        transform: rotate(20deg);
+@media (prefers-color-scheme: dark) {
+    :root[data-theme='system'] {
+        .demo-dark-tokens();
     }
 }
 </style>

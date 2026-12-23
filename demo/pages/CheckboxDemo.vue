@@ -60,9 +60,9 @@ const value = ref(['beach']);
         <div :style="sectionTitleStyle">Checkbox <span :style="tagStyle">基础用法</span></div>
 
         <div :style="labelStyle">默认水平排列（受控）</div>
-        <div :style="{ marginBottom: '8px', fontSize: '13px', color: '#a08060' }">
+        <div :style="{ marginBottom: '8px', fontSize: '13px', color: 'var(--demo-tag-text)' }">
             已选中:
-            <span :style="{ color: '#19c8b9', fontWeight: 600 }">
+            <span :style="{ color: 'var(--animal-primary-color-text)', fontWeight: 600 }">
                 {{
                     selected1.length > 0
                         ? islandOptions

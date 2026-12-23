@@ -35,9 +35,9 @@ withDefaults(defineProps<Props>(), {
 // SkeletonAvatar — 继承 Skeleton 基础样式
 // ============================================
 
-@bg-base: #eae5db;
-@shimmer-light: rgba(255, 252, 242, 0.55);
-@shimmer-mid: rgba(255, 250, 235, 0.18);
+@bg-base: var(--animal-skeleton-background);
+@shimmer-light: var(--animal-skeleton-shimmer);
+@shimmer-mid: var(--animal-shimmer-soft);
 
 .animal-skeleton {
     background: @bg-base;

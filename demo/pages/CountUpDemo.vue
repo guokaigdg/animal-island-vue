@@ -141,7 +141,7 @@ const onComplete = (elapsed: number) => console.log('用时', elapsed, '秒');
             <Button @click="basic = !basic">{{ basic ? '重置' : '开始计数' }}</Button>
             <CountUp :end="8888" :is-counting="basic" @complete="lastElapsed = $event" @update="lastValue = $event" />
         </div>
-        <div :style="{ fontSize: '13px', color: '#a0936e', marginTop: '10px' }">
+        <div :style="{ fontSize: '13px', color: 'var(--animal-text-color-icon)', marginTop: '10px' }">
             <template v-if="lastElapsed !== null">
                 上次完成耗时 {{ lastElapsed.toFixed(2) }} 秒，最后一次 update 值 {{ lastValue }}
             </template>

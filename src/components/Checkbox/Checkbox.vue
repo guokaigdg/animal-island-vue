@@ -163,9 +163,9 @@ function toggle(option: CheckboxOption) {
             left: 0;
             width: var(--cbx-size);
             height: var(--cbx-size);
-            border: 2px solid #c4b89e;
+            border: 2px solid var(--animal-text-color-disabled);
             border-radius: 50%;
-            background: rgb(247, 243, 223);
+            background: var(--animal-checkbox-background);
             transition: border-color @motion-duration-base @motion-ease;
 
             &:focus-visible {
@@ -198,7 +198,7 @@ function toggle(option: CheckboxOption) {
             pointer-events: none;
 
             path {
-                stroke: #fff;
+                stroke: var(--animal-text-on-primary);
                 stroke-width: 3;
                 stroke-linecap: round;
                 stroke-linejoin: round;
@@ -224,7 +224,7 @@ function toggle(option: CheckboxOption) {
 
     // ---------- Label ----------
     &__label {
-        color: #725d42;
+        color: var(--animal-checkbox-color);
         font-weight: 500;
         letter-spacing: 0.01em;
         transition: color @motion-duration-fast;
@@ -236,7 +236,7 @@ function toggle(option: CheckboxOption) {
             background: @primary-color;
         }
         .animal-checkbox__label {
-            color: #794f27;
+            color: var(--animal-text-color);
         }
     }
 
@@ -246,8 +246,8 @@ function toggle(option: CheckboxOption) {
         opacity: 0.55;
 
         .animal-checkbox__cbx input {
-            background: #f0ece2;
-            border-color: #d4c9b4;
+            background: var(--animal-bg-color-disabled);
+            border-color: var(--animal-shadow-soft);
         }
 
         .animal-checkbox__cbx input:checked ~ .animal-checkbox__splash {
@@ -255,11 +255,11 @@ function toggle(option: CheckboxOption) {
         }
 
         .animal-checkbox__cbx .animal-checkbox__check path {
-            stroke: #c4b89e;
+            stroke: var(--animal-text-color-disabled);
         }
 
         .animal-checkbox__label {
-            color: #c4b89e;
+            color: var(--animal-text-color-disabled);
         }
     }
 }

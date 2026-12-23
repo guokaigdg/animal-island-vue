@@ -110,7 +110,7 @@ const code = `import { NoData, Button } from 'animal-island-vue';
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            :style="{ marginTop: '12px', fontSize: '14px', color: '#725d42' }"
+            :style="{ marginTop: '12px', fontSize: '14px', color: 'var(--animal-text-color-container)' }"
         >
             {{ islands.length ? `找到 ${islands.length} 个岛屿` : `没有找到“${query}”相关的岛屿` }}
         </div>

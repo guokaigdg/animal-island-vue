@@ -337,7 +337,7 @@ export function cartesianScene({ props, points, width, height, format, candleFea
                     r: radius,
                     fill: p.color,
                     'fill-opacity': mode === 'bubble' ? 0.55 : 1,
-                    stroke: mode === 'bubble' ? p.color : '#fffdf7',
+                    stroke: mode === 'bubble' ? p.color : 'var(--animal-chart-separator)',
                     'stroke-width': 2,
                 });
             }

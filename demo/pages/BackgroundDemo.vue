@@ -31,19 +31,19 @@ const previewBox: CSSProperties = {
     borderRadius: '16px',
     marginBottom: '16px',
     overflow: 'hidden',
-    color: '#725d42',
+    color: 'var(--animal-text-color-container)',
     fontWeight: 600,
     fontSize: '15px',
 };
 
 // 全部 18 种类型（type / 中文名 / 文字色），dots-* 底色对应 Card pattern-* 系列，文字色与 Card pattern 系列保持一致
 const CARD_COLORS: ReadonlyArray<[BackgroundType, string, string]> = [
-    ['default', '奶油色波点（默认）', '#725d42'],
-    ['grid', '网格', '#725d42'],
+    ['default', '奶油色波点（默认）', 'var(--animal-text-color-container)'],
+    ['grid', '网格', 'var(--animal-text-color-container)'],
     ['dots-dark-green', '深绿波点', '#3a6b3a'],
-    ['sprinkles', '彩色针糖', '#725d42'],
-    ['sweet-corner', '甜点街角', '#725d42'],
-    ['coffee-break', '咖啡时光', '#725d42'],
+    ['sprinkles', '彩色针糖', 'var(--animal-text-color-container)'],
+    ['sweet-corner', '甜点街角', 'var(--animal-text-color-container)'],
+    ['coffee-break', '咖啡时光', 'var(--animal-text-color-container)'],
     ['dots-pink', '应用粉', '#a85565'],
     ['dots-purple', '紫色', '#6a3a9a'],
     ['dots-blue', '应用蓝', '#4a5a8a'],
@@ -111,7 +111,7 @@ import { Background } from 'animal-island-vue';
                     display: 'grid',
                     placeItems: 'center',
                     fontWeight: 600,
-                    color,
+                    color: `color-mix(in srgb, ${color}, var(--animal-text-color) var(--animal-pattern-text-tint))`,
                 }"
                 @mouseenter="dispatchPageBg(type)"
                 @mouseleave="dispatchPageBg('reset')"

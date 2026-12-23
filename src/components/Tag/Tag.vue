@@ -128,102 +128,102 @@ function handleClose(event: MouseEvent) {
 
     // ---------- Variant ----------
     &--solid {
-        background: rgb(247, 243, 223);
-        color: #8f734f;
-        border-color: #d4c4a8;
+        background: var(--animal-tag-background);
+        color: var(--animal-tag-text);
+        border-color: var(--animal-border-color-strong);
     }
     &--outlined {
         background: transparent;
-        color: #8f734f;
-        border-color: #c4b89e;
+        color: var(--animal-tag-text);
+        border-color: var(--animal-tag-border-color);
     }
     &--dashed {
         background: transparent;
-        color: #8f734f;
+        color: var(--animal-tag-text);
         border-style: dashed;
-        border-color: #c4b89e;
+        border-color: var(--animal-tag-border-color);
     }
     &--soft {
-        background: #f5f0e6;
-        color: #8f734f;
+        background: var(--animal-tag-soft-bg-default);
+        color: var(--animal-tag-text);
         border-color: transparent;
     }
 
     // ---------- Color tokens ----------
     &--app-pink {
         --animal-tag-color: #f8a6b2;
-        --animal-tag-soft-bg: #fce4ec;
-        --animal-tag-soft-text: #c2185b;
+        --animal-tag-soft-bg: color-mix(in srgb, #fce4ec, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #c2185b, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--purple {
         --animal-tag-color: #b77dee;
-        --animal-tag-soft-bg: #f3e5f5;
-        --animal-tag-soft-text: #7b1fa2;
+        --animal-tag-soft-bg: color-mix(in srgb, #f3e5f5, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #7b1fa2, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--app-blue {
         --animal-tag-color: #889df0;
-        --animal-tag-soft-bg: #e6f0ff;
-        --animal-tag-soft-text: #1565c0;
+        --animal-tag-soft-bg: color-mix(in srgb, #e6f0ff, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #1565c0, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--app-yellow {
         --animal-tag-color: #f7cd67;
-        --animal-tag-soft-bg: #fff8e1;
-        --animal-tag-soft-text: #f9a825;
+        --animal-tag-soft-bg: color-mix(in srgb, #fff8e1, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #f9a825, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--app-orange {
         --animal-tag-color: #e59266;
-        --animal-tag-soft-bg: #fff3e0;
-        --animal-tag-soft-text: #e65100;
+        --animal-tag-soft-bg: color-mix(in srgb, #fff3e0, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #e65100, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--app-teal {
         --animal-tag-color: #82d5bb;
-        --animal-tag-soft-bg: #e0f2f1;
-        --animal-tag-soft-text: #00695c;
+        --animal-tag-soft-bg: color-mix(in srgb, #e0f2f1, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #00695c, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--app-green {
         --animal-tag-color: #8ac68a;
-        --animal-tag-soft-bg: #e8f5e9;
-        --animal-tag-soft-text: #2e7d32;
+        --animal-tag-soft-bg: color-mix(in srgb, #e8f5e9, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #2e7d32, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--app-red {
         --animal-tag-color: #fc736d;
-        --animal-tag-soft-bg: #ffebee;
-        --animal-tag-soft-text: #c62828;
+        --animal-tag-soft-bg: color-mix(in srgb, #ffebee, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #c62828, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--lime-green {
         --animal-tag-color: #d1da49;
-        --animal-tag-soft-bg: #f1f8e9;
-        --animal-tag-soft-text: #558b2f;
+        --animal-tag-soft-bg: color-mix(in srgb, #f1f8e9, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #558b2f, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--yellow-green {
         --animal-tag-color: #ecdf52;
-        --animal-tag-soft-bg: #f9fbe7;
-        --animal-tag-soft-text: #827717;
+        --animal-tag-soft-bg: color-mix(in srgb, #f9fbe7, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #827717, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--brown {
         --animal-tag-color: #9a835a;
-        --animal-tag-soft-bg: #efebe9;
-        --animal-tag-soft-text: #4e342e;
+        --animal-tag-soft-bg: color-mix(in srgb, #efebe9, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #4e342e, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
     &--warm-peach-pink {
         --animal-tag-color: #e18c6f;
-        --animal-tag-soft-bg: #fbe9e7;
-        --animal-tag-soft-text: #bf360c;
+        --animal-tag-soft-bg: color-mix(in srgb, #fbe9e7, var(--animal-bg-color) var(--animal-pattern-tint));
+        --animal-tag-soft-text: color-mix(in srgb, #bf360c, var(--animal-text-color) var(--animal-pattern-text-tint));
     }
 
     // ---------- Color applied per variant ----------
     &--colored.animal-tag--solid {
         background: var(--animal-tag-color);
         border-color: var(--animal-tag-color);
-        color: #fff;
+        color: var(--animal-text-on-accent);
     }
     &--colored.animal-tag--outlined {
-        color: var(--animal-tag-color);
+        color: color-mix(in srgb, var(--animal-tag-color), var(--animal-tag-soft-text) var(--animal-pattern-text-tint));
         border-color: var(--animal-tag-color);
         background: transparent;
     }
     &--colored.animal-tag--dashed {
-        color: var(--animal-tag-color);
+        color: color-mix(in srgb, var(--animal-tag-color), var(--animal-tag-soft-text) var(--animal-pattern-text-tint));
         border-color: var(--animal-tag-color);
         background: transparent;
     }
@@ -278,7 +278,7 @@ function handleClose(event: MouseEvent) {
             transform: translateY(0);
         }
         &:focus-visible {
-            outline: 2px solid var(--animal-focus-yellow, #f5c31c);
+            outline: 2px solid var(--animal-focus-yellow, var(--animal-focus-warning));
             outline-offset: 2px;
         }
     }

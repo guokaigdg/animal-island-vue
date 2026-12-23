@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useThemeScope } from '../../theme/context';
 import { ref, watch, nextTick, computed, useAttrs } from 'vue';
 import type { CSSProperties } from 'vue';
 import type { ImageColor } from './types';
@@ -154,6 +155,8 @@ const frameStyle = computed<CSSProperties>(() => {
 
 const dialogAriaLabel = computed(() => (props.alt ? `查看图片：${props.alt}` : '图片预览'));
 const errorAriaLabel = computed(() => props.alt || '图片加载失败');
+
+const themeScope = useThemeScope();
 </script>
 
 <template>
@@ -208,7 +211,7 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
 
     <!-- 大图预览弹层 -->
     <Teleport v-if="preview" to="body">
-        <div v-if="previewOpen" class="animal-image__mask" @click="closePreview">
+        <div v-if="previewOpen" v-bind="themeScope" class="animal-image__mask" @click="closePreview">
             <div class="animal-image__dialog" role="dialog" aria-modal="true" :aria-label="dialogAriaLabel" @click.stop>
                 <button
                     ref="closeBtnRef"
@@ -229,7 +232,7 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
 // 不使用 scoped，与 Drawer 一致：预览弹层经 Teleport 渲染到 body，全局样式保证命中。
 // 类名采用 BEM（animal-image*）避免冲突。
 
-@frame-bg: #fff; // 默认背景白色
+@frame-bg: var(--animal-image-background); // 默认背景白色
 
 // ---------- Frame ----------
 .animal-image {
@@ -266,7 +269,7 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
         line-height: 1.5;
         flex-direction: column;
         gap: 8px;
-        color: #c4b89e;
+        color: var(--animal-text-color-disabled);
         font-size: 13px;
         font-weight: 500;
     }
@@ -279,68 +282,68 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
 
 // Default — 奶油色
 .animal-image--default {
-    background: rgb(247, 243, 223);
-    color: #725d42;
+    background: var(--animal-bg-container);
+    color: var(--animal-text-color-container);
 }
 // App Pink — 应用粉
 .animal-image--app-pink {
-    background: #fde4e8;
-    color: #a85565;
+    background: color-mix(in srgb, #fde4e8, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #a85565, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // Purple — 紫色
 .animal-image--purple {
-    background: #f0e8ff;
-    color: #6a3a9a;
+    background: color-mix(in srgb, #f0e8ff, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #6a3a9a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // App Blue — 应用蓝
 .animal-image--app-blue {
-    background: #e8edff;
-    color: #4a5a8a;
+    background: color-mix(in srgb, #e8edff, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #4a5a8a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // App Yellow — 应用黄
 .animal-image--app-yellow {
-    background: #fff8e0;
-    color: #7a6528;
+    background: color-mix(in srgb, #fff8e0, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #7a6528, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // App Orange — 应用橙
 .animal-image--app-orange {
-    background: #fff0e8;
-    color: #8a4a2a;
+    background: color-mix(in srgb, #fff0e8, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #8a4a2a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // App Teal — 应用青
 .animal-image--app-teal {
-    background: #e8faf5;
-    color: #2a6b5a;
+    background: color-mix(in srgb, #e8faf5, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #2a6b5a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // App Green — 应用绿
 .animal-image--app-green {
-    background: #e8f5e8;
-    color: #3a6b3a;
+    background: color-mix(in srgb, #e8f5e8, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #3a6b3a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // App Red — 应用红
 .animal-image--app-red {
-    background: #ffe8e8;
-    color: #9a3a3a;
+    background: color-mix(in srgb, #ffe8e8, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #9a3a3a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // Lime Green — 青柠绿
 .animal-image--lime-green {
-    background: #f5f8e0;
-    color: #5a6b28;
+    background: color-mix(in srgb, #f5f8e0, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #5a6b28, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // Yellow-Green — 黄绿色
 .animal-image--yellow-green {
-    background: #fffde8;
-    color: #6a5a28;
+    background: color-mix(in srgb, #fffde8, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #6a5a28, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // Brown — 棕色
 .animal-image--brown {
-    background: #f5f0e0;
-    color: #5a4a2a;
+    background: color-mix(in srgb, #f5f0e0, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #5a4a2a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 // Warm Peach Pink — 暖桃粉
 .animal-image--warm-peach-pink {
-    background: #fff0e8;
-    color: #8a4a2a;
+    background: color-mix(in srgb, #fff0e8, var(--animal-bg-color) var(--animal-pattern-tint));
+    color: color-mix(in srgb, #8a4a2a, var(--animal-text-color) var(--animal-pattern-text-tint));
 }
 
 // ---------- Preview trigger (点击预览) ----------
@@ -352,7 +355,7 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
     cursor: zoom-in;
 
     &:focus-visible {
-        outline: 2px solid #ffcc00;
+        outline: 2px solid var(--animal-focus);
         outline-offset: 2px;
     }
 }
@@ -395,9 +398,9 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
     align-items: center;
     justify-content: center;
     padding: 0;
-    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    border: 1.5px solid var(--animal-image-close-border);
     border-radius: 50%;
-    background: rgba(216, 220, 226, 0.9); // 浅灰背景
+    background: var(--animal-image-close-bg);
     color: #fff; // 白色叉号
     cursor: pointer;
     transition:
@@ -405,12 +408,12 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
         transform 0.15s ease;
 
     &:hover {
-        background: rgba(196, 201, 208, 0.95);
+        background: var(--animal-image-close-hover);
         transform: scale(1.06);
     }
 
     &:focus-visible {
-        outline: 2px solid #ffcc00;
+        outline: 2px solid var(--animal-focus);
         outline-offset: 2px;
     }
 }
@@ -482,7 +485,7 @@ const errorAriaLabel = computed(() => props.alt || '图片加载失败');
 .animal-image--variant-stamp {
     border: none;
     padding: 14px; // 齿孔内侧照片内缩
-    background: #fbfaf5; // 邮票底纸暖白
+    background: var(--animal-image-stamp-bg);
     border-radius: 0;
     box-shadow: none;
 
